@@ -153,6 +153,17 @@ class SystemBootstrap:
         # Config
         config_path = self.data_dir / "config.yaml"
         self.config = load_config(config_path)
+        # Only an explicit opt-out may start the retired engine.
+        if not self.config.v2.enabled and (
+            "v2" not in self.config.model_fields_set
+            or "enabled" not in self.config.v2.model_fields_set
+        ):
+            raise SystemExit(
+                "Tharwa needs a config file that sets v2.enabled. "
+                f"Copy config.example.yaml to {config_path}, or rename the data folder "
+                f"({self.data_dir}) and run 'python -m mrmrktkt' again to repeat setup."
+            )
+
         # Reject unsafe account settings before opening any broker or data source.
         await self._check_live_gate()
         if self.config.v2.enabled and self.config.v2.crypto_swing.enabled:
@@ -335,6 +346,8 @@ class SystemBootstrap:
 
     async def _check_first_run(self) -> None:
         """Run first-run setup wizard if needed."""
+        from keyring.errors import KeyringError
+
         from mrmrktkt.core.setup import SetupWizard, is_first_run
 
         if is_first_run(self.data_dir):
@@ -347,11 +360,13 @@ class SystemBootstrap:
                         "First run detected but no terminal. "
                         "Run 'python -m mrmrktkt' interactively first."
                     )
-            except (RuntimeError, OSError):
-                logger.warning(
-                    "First run detected but cannot access terminal. "
-                    "Run 'python -m mrmrktkt' interactively first."
-                )
+            except (RuntimeError, OSError, EOFError, KeyringError):
+                raise SystemExit(
+                    "Setup did not finish. Run 'python -m mrmrktkt' again in a terminal. "
+                    f"Alternatively, copy config.example.yaml to {self.data_dir / 'config.yaml'} "
+                    "and set the MRMRKTKT_ALPACA_API_KEY and MRMRKTKT_ALPACA_API_SECRET "
+                    "environment variables."
+                ) from None
 
     async def _clean_stale_records(self) -> None:
         """Clean up stale/invalid records from previous runs."""

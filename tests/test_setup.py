@@ -5,7 +5,9 @@ from unittest.mock import patch
 
 import pytest
 import yaml
+from keyring.errors import NoKeyringError
 
+from mrmrktkt.core.bootstrap import SystemBootstrap
 from mrmrktkt.core.config import load_config
 from mrmrktkt.core.setup import SetupWizard, is_first_run
 
@@ -38,6 +40,77 @@ def test_is_first_run_db_exists(data_dir):
     data_dir.mkdir(parents=True, exist_ok=True)
     (data_dir / "mrmrktkt.db").touch()
     assert is_first_run(data_dir) is False
+
+
+@pytest.mark.parametrize("contents", [
+    pytest.param(None, id="missing"),
+    pytest.param("", id="empty"),
+    pytest.param("execution: {mode: paper}", id="no-v2"),
+    pytest.param("v2: {flatten_legacy_on_launch: false}", id="no-enabled"),
+])
+async def test_startup_rejects_implicit_legacy_engine(data_dir, contents):
+    data_dir.mkdir()
+    (data_dir / "mrmrktkt.db").touch()
+    path = data_dir / "config.yaml"
+    if contents is not None:
+        path.write_text(contents)
+    bootstrap = SystemBootstrap(data_dir)
+
+    with (
+        patch("mrmrktkt.core.bootstrap.Database", side_effect=AssertionError("opened database")),
+        pytest.raises(SystemExit) as error,
+    ):
+        await bootstrap.initialize()
+
+    message = str(error.value)
+    assert str(path) in message and "config.example.yaml" in message
+    assert "rename" in message and "python -m mrmrktkt" in message
+    assert bootstrap.db is None and bootstrap.broker is None
+    assert bootstrap.yahoo is None and bootstrap.news is None and bootstrap.social is None
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+async def test_headless_startup_accepts_explicit_engine_choice(data_dir, enabled):
+    data_dir.mkdir()
+    (data_dir / "config.yaml").write_text(yaml.safe_dump({"v2": {"enabled": enabled}}))
+    bootstrap = SystemBootstrap(data_dir)
+
+    with (
+        patch("sys.stdin", None),
+        patch("mrmrktkt.core.bootstrap.Database", side_effect=RuntimeError("reached database")),
+        pytest.raises(RuntimeError, match="reached database"),
+    ):
+        await bootstrap.initialize()
+
+    assert bootstrap.config.v2.enabled is enabled
+
+
+async def test_keyring_failure_stops_startup_and_allows_retry(data_dir, credentials):
+    with (
+        patch("sys.stdin.isatty", return_value=True),
+        patch("getpass.getpass", side_effect=["paper-key", "paper-secret"]),
+        patch("mrmrktkt.core.setup.keyring.set_password",
+              side_effect=[None, NoKeyringError("paper-secret")]),
+        pytest.raises(SystemExit, match="Setup did not finish") as error,
+    ):
+        await SystemBootstrap(data_dir).initialize()
+
+    message = str(error.value)
+    assert "paper-secret" not in message and "paper-key" not in message
+    assert "terminal" in message and "config.example.yaml" in message
+    assert "MRMRKTKT_ALPACA_API_KEY" in message and "MRMRKTKT_ALPACA_API_SECRET" in message
+    assert is_first_run(data_dir)
+    assert not (data_dir / "config.yaml").exists()
+
+    with (
+        patch("sys.stdin.isatty", return_value=True),
+        patch("getpass.getpass", side_effect=["new-key", "new-secret"]),
+        patch("builtins.input", return_value=""),
+    ):
+        await SystemBootstrap(data_dir)._check_first_run()
+
+    assert credentials["mrmrktkt", "alpaca_api_secret"] == "new-secret"
+    assert load_config(data_dir / "config.yaml").v2.enabled is True
 
 
 def test_create_config_yaml(data_dir):

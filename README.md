@@ -16,7 +16,7 @@ A trading bot that runs on your own computer with **practice money**. It buys on
 
 You need:
 
-- Python 3.12 or newer
+- **Python 3.13** (3.12 also works; 3.14 does not yet). On Windows, get it from [python.org](https://www.python.org/downloads/).
 - [Git](https://git-scm.com/downloads)
 - A GitHub account that has been invited to this private repo
 - A free [Alpaca](https://alpaca.markets) account. Use a **new paper account** with nothing in it.
@@ -35,8 +35,8 @@ The download is about 170 MB because of the optional database in `history-data/`
 **Mac**
 
 ```bash
-brew install libomp
-python3 -m venv .venv
+brew install python@3.13 libomp
+python3.13 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.lock
 pip install -e .
@@ -45,7 +45,7 @@ pip install -e .
 **Windows (PowerShell)**
 
 ```powershell
-py -m venv .venv
+py -3.13 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.lock
 pip install -e .
@@ -102,6 +102,8 @@ Hunting sends requests to Claude, which **costs real money** on your Anthropic a
 | `Library not loaded: libomp.dylib` | Mac only: run `brew install libomp` |
 | `V2 requires Alpaca credentials` | The keys are missing or incomplete. Start over and enter them again. |
 | `Legacy positions exist and flattening is disabled` | Your Alpaca paper account already has stocks in it. Use a new paper account. |
+| Windows says running scripts is disabled | Run `Set-ExecutionPolicy -Scope Process RemoteSigned`, then activate again |
+| `Setup did not finish` or `Tharwa needs a config file` | Follow the steps in the message. The bot won't trade until its settings are complete. |
 | Port 9000 is already in use | Change `dashboard.port` in `config.yaml` |
 
 Logs are in `~/.mrmrktkt/logs/`.
