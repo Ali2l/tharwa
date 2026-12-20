@@ -1,6 +1,7 @@
 # tests/test_setup.py
 """Tests for first-run setup with temporary files and an in-memory keyring."""
 from pathlib import Path
+from shutil import copyfile
 from unittest.mock import patch
 
 import pytest
@@ -85,7 +86,7 @@ async def test_headless_startup_accepts_explicit_engine_choice(data_dir, enabled
     assert bootstrap.config.v2.enabled is enabled
 
 
-async def test_keyring_failure_stops_startup_and_allows_retry(data_dir, credentials):
+async def test_keyring_failure_allows_manual_setup_on_retry(data_dir, monkeypatch):
     with (
         patch("sys.stdin.isatty", return_value=True),
         patch("getpass.getpass", side_effect=["paper-key", "paper-secret"]),
@@ -101,6 +102,31 @@ async def test_keyring_failure_stops_startup_and_allows_retry(data_dir, credenti
     assert "MRMRKTKT_ALPACA_API_KEY" in message and "MRMRKTKT_ALPACA_API_SECRET" in message
     assert is_first_run(data_dir)
     assert not (data_dir / "config.yaml").exists()
+
+    copyfile(Path(__file__).resolve().parents[1] / "config.example.yaml", data_dir / "config.yaml")
+    monkeypatch.setenv("MRMRKTKT_ALPACA_API_KEY", "paper-key")
+    monkeypatch.setenv("MRMRKTKT_ALPACA_API_SECRET", "paper-secret")
+    bootstrap = SystemBootstrap(data_dir)
+    with (
+        patch("sys.stdin.isatty", return_value=True),
+        patch.object(SetupWizard, "run_interactive", side_effect=AssertionError("ran setup wizard")),
+        patch("mrmrktkt.core.bootstrap.Database", side_effect=RuntimeError("reached database")),
+        pytest.raises(RuntimeError, match="reached database"),
+    ):
+        await bootstrap.initialize()
+
+    assert bootstrap.config.v2.enabled is True
+
+
+@pytest.mark.parametrize("missing", ["secret", "config"])
+async def test_incomplete_manual_setup_runs_wizard(data_dir, credentials, monkeypatch, missing):
+    data_dir.mkdir()
+    monkeypatch.setenv("MRMRKTKT_ALPACA_API_KEY", "paper-key")
+    if missing == "secret":
+        (data_dir / "config.yaml").write_text("v2: {enabled: true}")
+        monkeypatch.delenv("MRMRKTKT_ALPACA_API_SECRET", raising=False)
+    else:
+        monkeypatch.setenv("MRMRKTKT_ALPACA_API_SECRET", "paper-secret")
 
     with (
         patch("sys.stdin.isatty", return_value=True),

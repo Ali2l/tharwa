@@ -101,6 +101,7 @@ Hunting sends requests to Claude, which **costs real money** on your Anthropic a
 |---|---|
 | `Library not loaded: libomp.dylib` | Mac only: run `brew install libomp` |
 | `V2 requires Alpaca credentials` | The keys are missing or incomplete. Start over and enter them again. |
+| `Failed to connect AlpacaBroker` | Check your internet. If that is fine, a key is probably wrong or not a paper key: start over and enter them again. |
 | `Legacy positions exist and flattening is disabled` | Your Alpaca paper account already has stocks in it. Use a new paper account. |
 | Windows says running scripts is disabled | Run `Set-ExecutionPolicy -Scope Process RemoteSigned`, then activate again |
 | `Setup did not finish` or `Tharwa needs a config file` | Follow the steps in the message. The bot won't trade until its settings are complete. |

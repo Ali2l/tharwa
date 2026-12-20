@@ -352,6 +352,14 @@ class SystemBootstrap:
 
         if is_first_run(self.data_dir):
             try:
+                if (
+                    (self.data_dir / "config.yaml").is_file()
+                    and os.environ.get("MRMRKTKT_ALPACA_API_KEY", "").strip()
+                    and os.environ.get("MRMRKTKT_ALPACA_API_SECRET", "").strip()
+                ):
+                    logger.info("Using prepared config.yaml and Alpaca credentials from the environment")
+                    return
+
                 if sys.stdin is not None and sys.stdin.isatty():
                     wizard = SetupWizard(self.data_dir)
                     await wizard.run_interactive()
