@@ -1,0 +1,6734 @@
+{
+  "overview": {
+    "account_type": "paper",
+    "as_of": "2026-11-25T21:00:00Z",
+    "bot": {
+      "state": "running",
+      "market_phase": "AFTER_HOURS",
+      "v2_enabled": true
+    },
+    "total": {
+      "value": 105310,
+      "day_change": 5.63,
+      "day_change_pct": 0.0053,
+      "return_pct_since_start": 5.31,
+      "benchmark_return_pct": 5.274,
+      "started_at": "2026-08-28T13:30:00Z"
+    },
+    "sleeves": [
+      {
+        "name": "hold",
+        "enabled": true,
+        "state": "active",
+        "state_reason": "",
+        "value": 64020,
+        "cash": 2140,
+        "share_pct": 60.7919,
+        "return_pct": 6.7,
+        "benchmark_return_pct": 4.8,
+        "relative_pts": 1.9,
+        "drawdown_pct": 0,
+        "positions_count": 25,
+        "sparkline": [
+          60903.6,
+          60969.05,
+          61048.26,
+          61140.53,
+          61244.7,
+          61359.17,
+          61481.92,
+          61610.65,
+          61742.76,
+          61875.56,
+          62006.24,
+          62132.08,
+          62250.47,
+          62359.06,
+          62455.79,
+          62539.03,
+          62607.56,
+          62660.71,
+          62698.27,
+          62720.61,
+          62728.56,
+          62723.48,
+          62707.11,
+          62681.56,
+          62649.25,
+          62612.75,
+          62574.74,
+          62537.91,
+          62504.84,
+          62477.9,
+          62459.23,
+          62450.57,
+          62453.3,
+          62468.32,
+          62496.09,
+          62536.59,
+          62589.32,
+          62653.36,
+          62727.44,
+          62809.92,
+          62898.96,
+          62992.52,
+          63088.51,
+          63184.83,
+          63279.49,
+          63370.65,
+          63456.76,
+          63536.53,
+          63609.05,
+          63673.77,
+          63730.54,
+          63779.6,
+          63821.54,
+          63857.3,
+          63888.08,
+          63915.29,
+          63940.48,
+          63965.27,
+          63991.28,
+          64020
+        ]
+      },
+      {
+        "name": "hunt",
+        "enabled": true,
+        "state": "active",
+        "state_reason": "",
+        "value": 24400,
+        "cash": 22200,
+        "share_pct": 23.1697,
+        "return_pct": -2.4,
+        "benchmark_return_pct": 3.8,
+        "relative_pts": -6.2,
+        "drawdown_pct": 2.6685,
+        "positions_count": 5,
+        "sparkline": [
+          24623.34,
+          24582.82,
+          24544.76,
+          24509.87,
+          24478.81,
+          24452.17,
+          24430.45,
+          24414.04,
+          24403.23,
+          24398.18,
+          24398.94,
+          24405.41,
+          24417.4,
+          24434.56,
+          24456.47,
+          24482.57,
+          24512.24,
+          24544.76,
+          24579.35,
+          24615.22,
+          24651.53,
+          24687.43,
+          24722.11,
+          24754.77,
+          24784.7,
+          24811.21,
+          24833.73,
+          24851.78,
+          24864.97,
+          24873.05,
+          24875.88,
+          24873.43,
+          24865.8,
+          24853.21,
+          24835.97,
+          24814.52,
+          24789.35,
+          24761.06,
+          24730.28,
+          24697.69,
+          24663.99,
+          24629.88,
+          24596.06,
+          24563.19,
+          24531.86,
+          24502.64,
+          24475.99,
+          24452.29,
+          24431.82,
+          24414.76,
+          24401.2,
+          24391.09,
+          24384.3,
+          24380.59,
+          24379.65,
+          24381.06,
+          24384.34,
+          24388.97,
+          24394.39,
+          24400
+        ]
+      },
+      {
+        "name": "crypto",
+        "enabled": true,
+        "state": "active",
+        "state_reason": "",
+        "value": 16890,
+        "cash": 6080,
+        "share_pct": 16.0384,
+        "return_pct": 12.6,
+        "benchmark_return_pct": 9.2,
+        "relative_pts": 3.4,
+        "drawdown_pct": 4.334,
+        "positions_count": 6,
+        "sparkline": [
+          14467.57,
+          14559.43,
+          14644.14,
+          14709.72,
+          14753.28,
+          14781.79,
+          14810.84,
+          14861.37,
+          14955.14,
+          15109.82,
+          15334.62,
+          15627.51,
+          15974.46,
+          16351.13,
+          16726.43,
+          17067.63,
+          null,
+          17540.04,
+          17641.91,
+          17655.17,
+          17595.17,
+          17485.27,
+          17352.18,
+          17220.72,
+          17109.36,
+          17027.09,
+          16972.5,
+          16934.91,
+          16897.49,
+          16841.53,
+          16751.06,
+          16616.74,
+          16438.37,
+          16225.44,
+          15995.72,
+          15772.12,
+          15578.61,
+          15435.93,
+          15358.08,
+          15350.07,
+          15407.56,
+          15518.11,
+          15663.98,
+          15825.58,
+          15985.03,
+          16128.99,
+          16250.3,
+          16348.11,
+          16426.74,
+          16493.49,
+          16556.01,
+          16620.01,
+          16687.59,
+          16756.8,
+          16822.27,
+          16876.8,
+          16913.48,
+          16927.71,
+          16918.7,
+          16890
+        ]
+      }
+    ]
+  },
+  "history": {
+    "points": [
+      {
+        "date": "2026-08-28",
+        "total": 100000,
+        "sleeves": {
+          "hold": 60000,
+          "hunt": 25000,
+          "crypto": 15000
+        },
+        "benchmark_value": 100000
+      },
+      {
+        "date": "2026-08-29",
+        "total": 100077.38,
+        "sleeves": {
+          "hold": 60048.33,
+          "hunt": 24994.8,
+          "crypto": 15034.25
+        },
+        "benchmark_value": 100067.39
+      },
+      {
+        "date": "2026-08-30",
+        "total": 100187.72,
+        "sleeves": {
+          "hold": 60102.8,
+          "hunt": 24992.62,
+          "crypto": 15092.3
+        },
+        "benchmark_value": 100152.31
+      },
+      {
+        "date": "2026-08-31",
+        "total": 100324.16,
+        "sleeves": {
+          "hold": 60162.87,
+          "hunt": 24993.33,
+          "crypto": 15167.96
+        },
+        "benchmark_value": 100253.77
+      },
+      {
+        "date": "2026-09-01",
+        "total": 100476.9,
+        "sleeves": {
+          "hold": 60227.67,
+          "hunt": 24996.65,
+          "crypto": 15252.58
+        },
+        "benchmark_value": 100370.46
+      },
+      {
+        "date": "2026-09-02",
+        "total": 100635.36,
+        "sleeves": {
+          "hold": 60296.02,
+          "hunt": 25002.25,
+          "crypto": 15337.09
+        },
+        "benchmark_value": 100500.06
+      },
+      {
+        "date": "2026-09-03",
+        "total": 100790.34,
+        "sleeves": {
+          "hold": 60366.53,
+          "hunt": 25009.7,
+          "crypto": 15414.11
+        },
+        "benchmark_value": 100639.99
+      },
+      {
+        "date": "2026-09-04",
+        "total": 100935.72,
+        "sleeves": {
+          "hold": 60437.62,
+          "hunt": 25018.51,
+          "crypto": 15479.59
+        },
+        "benchmark_value": 100786.96
+      },
+      {
+        "date": "2026-09-05",
+        "total": 101069.29,
+        "sleeves": {
+          "hold": 60507.6,
+          "hunt": 25028.13,
+          "crypto": 15533.56
+        },
+        "benchmark_value": 100937.44
+      },
+      {
+        "date": "2026-09-06",
+        "total": 101192.47,
+        "sleeves": {
+          "hold": 60574.78,
+          "hunt": 25037.97,
+          "crypto": 15579.72
+        },
+        "benchmark_value": 101087.76
+      },
+      {
+        "date": "2026-09-07",
+        "total": 101308.98,
+        "sleeves": {
+          "hold": 60637.51,
+          "hunt": 25047.41,
+          "crypto": 15624.06
+        },
+        "benchmark_value": 101234.19
+      },
+      {
+        "date": "2026-09-08",
+        "total": 101422.79,
+        "sleeves": {
+          "hold": 60694.29,
+          "hunt": 25055.82,
+          "crypto": 15672.68
+        },
+        "benchmark_value": 101373.12
+      },
+      {
+        "date": "2026-09-09",
+        "total": 101535.89,
+        "sleeves": {
+          "hold": 60743.85,
+          "hunt": 25062.6,
+          "crypto": 15729.44
+        },
+        "benchmark_value": 101500.93
+      },
+      {
+        "date": "2026-09-10",
+        "total": 101646.31,
+        "sleeves": {
+          "hold": 60785.16,
+          "hunt": 25067.16,
+          "crypto": 15793.99
+        },
+        "benchmark_value": 101614.35
+      },
+      {
+        "date": "2026-09-11",
+        "total": 101747.24,
+        "sleeves": {
+          "hold": 60817.56,
+          "hunt": 25068.97,
+          "crypto": 15860.71
+        },
+        "benchmark_value": 101710.1
+      },
+      {
+        "date": "2026-09-12",
+        "total": 101827.29,
+        "sleeves": {
+          "hold": 60840.76,
+          "hunt": 25067.54,
+          "crypto": 15918.99
+        },
+        "benchmark_value": 101785.37
+      },
+      {
+        "date": "2026-09-13",
+        "total": 101872.11,
+        "sleeves": {
+          "hold": 60854.86,
+          "hunt": 25062.47,
+          "crypto": 15954.78
+        },
+        "benchmark_value": 101837.64
+      },
+      {
+        "date": "2026-09-14",
+        "total": 101867.06,
+        "sleeves": {
+          "hold": 60860.38,
+          "hunt": 25053.46,
+          "crypto": 15953.22
+        },
+        "benchmark_value": 101865.25
+      },
+      {
+        "date": "2026-09-15",
+        "total": 101800.43,
+        "sleeves": {
+          "hold": 60858.26,
+          "hunt": 25040.27,
+          "crypto": 15901.9
+        },
+        "benchmark_value": 101867.42
+      },
+      {
+        "date": "2026-09-16",
+        "total": 101666.54,
+        "sleeves": {
+          "hold": 60849.79,
+          "hunt": 25022.81,
+          "crypto": 15793.94
+        },
+        "benchmark_value": 101844.61
+      },
+      {
+        "date": "2026-09-17",
+        "total": 101467.91,
+        "sleeves": {
+          "hold": 60836.61,
+          "hunt": 25001.06,
+          "crypto": 15630.24
+        },
+        "benchmark_value": 101798.3
+      },
+      {
+        "date": "2026-09-18",
+        "total": 101216.2,
+        "sleeves": {
+          "hold": 60820.64,
+          "hunt": 24975.16,
+          "crypto": 15420.4
+        },
+        "benchmark_value": 101730.97
+      },
+      {
+        "date": "2026-09-19",
+        "total": 100931.14,
+        "sleeves": {
+          "hold": 60804,
+          "hunt": 24945.3,
+          "crypto": 15181.84
+        },
+        "benchmark_value": 101645.8
+      },
+      {
+        "date": "2026-09-20",
+        "total": 100638.28,
+        "sleeves": {
+          "hold": 60788.95,
+          "hunt": 24911.85,
+          "crypto": 14937.48
+        },
+        "benchmark_value": 101546.23
+      },
+      {
+        "date": "2026-09-21",
+        "total": 100364.99,
+        "sleeves": {
+          "hold": 60777.78,
+          "hunt": 24875.22,
+          "crypto": 14711.99
+        },
+        "benchmark_value": 101435.65
+      },
+      {
+        "date": "2026-09-22",
+        "total": 100136.41,
+        "sleeves": {
+          "hold": 60772.74,
+          "hunt": 24835.95,
+          "crypto": 14527.72
+        },
+        "benchmark_value": 101317.42
+      },
+      {
+        "date": "2026-09-23",
+        "total": 99971.37,
+        "sleeves": {
+          "hold": 60775.93,
+          "hunt": 24794.64,
+          "crypto": 14400.8
+        },
+        "benchmark_value": 101194.59
+      },
+      {
+        "date": "2026-09-24",
+        "total": 99879.62,
+        "sleeves": {
+          "hold": 60789.24,
+          "hunt": 24751.99,
+          "crypto": 14338.39
+        },
+        "benchmark_value": 101070.15
+      },
+      {
+        "date": "2026-09-25",
+        "total": 99860.62,
+        "sleeves": {
+          "hold": 60814.22,
+          "hunt": 24708.7,
+          "crypto": 14337.7
+        },
+        "benchmark_value": 100947.63
+      },
+      {
+        "date": "2026-09-26",
+        "total": 99904.48,
+        "sleeves": {
+          "hold": 60852.09,
+          "hunt": 24665.56,
+          "crypto": 14386.83
+        },
+        "benchmark_value": 100830.76
+      },
+      {
+        "date": "2026-09-27",
+        "total": 99994.51,
+        "sleeves": {
+          "hold": 60903.6,
+          "hunt": 24623.34,
+          "crypto": 14467.57
+        },
+        "benchmark_value": 100723.96
+      },
+      {
+        "date": "2026-09-28",
+        "total": 100111.3,
+        "sleeves": {
+          "hold": 60969.05,
+          "hunt": 24582.82,
+          "crypto": 14559.43
+        },
+        "benchmark_value": 100631.87
+      },
+      {
+        "date": "2026-09-29",
+        "total": 100237.16,
+        "sleeves": {
+          "hold": 61048.26,
+          "hunt": 24544.76,
+          "crypto": 14644.14
+        },
+        "benchmark_value": 100558.93
+      },
+      {
+        "date": "2026-09-30",
+        "total": 100360.12,
+        "sleeves": {
+          "hold": 61140.53,
+          "hunt": 24509.87,
+          "crypto": 14709.72
+        },
+        "benchmark_value": 100509.03
+      },
+      {
+        "date": "2026-10-01",
+        "total": 100476.79,
+        "sleeves": {
+          "hold": 61244.7,
+          "hunt": 24478.81,
+          "crypto": 14753.28
+        },
+        "benchmark_value": 100485.19
+      },
+      {
+        "date": "2026-10-02",
+        "total": 100593.13,
+        "sleeves": {
+          "hold": 61359.17,
+          "hunt": 24452.17,
+          "crypto": 14781.79
+        },
+        "benchmark_value": 100489.33
+      },
+      {
+        "date": "2026-10-03",
+        "total": 100723.21,
+        "sleeves": {
+          "hold": 61481.92,
+          "hunt": 24430.45,
+          "crypto": 14810.84
+        },
+        "benchmark_value": 100522.26
+      },
+      {
+        "date": "2026-10-04",
+        "total": 100886.06,
+        "sleeves": {
+          "hold": 61610.65,
+          "hunt": 24414.04,
+          "crypto": 14861.37
+        },
+        "benchmark_value": 100584.18
+      },
+      {
+        "date": "2026-10-05",
+        "total": 101101.13,
+        "sleeves": {
+          "hold": 61742.76,
+          "hunt": 24403.23,
+          "crypto": 14955.14
+        },
+        "benchmark_value": 100675.15
+      },
+      {
+        "date": "2026-10-06",
+        "total": 101383.56,
+        "sleeves": {
+          "hold": 61875.56,
+          "hunt": 24398.18,
+          "crypto": 15109.82
+        },
+        "benchmark_value": 100794.99
+      },
+      {
+        "date": "2026-10-07",
+        "total": 101739.8,
+        "sleeves": {
+          "hold": 62006.24,
+          "hunt": 24398.94,
+          "crypto": 15334.62
+        },
+        "benchmark_value": 100943.66
+      },
+      {
+        "date": "2026-10-08",
+        "total": 102165,
+        "sleeves": {
+          "hold": 62132.08,
+          "hunt": 24405.41,
+          "crypto": 15627.51
+        },
+        "benchmark_value": 101120.93
+      },
+      {
+        "date": "2026-10-09",
+        "total": 102642.33,
+        "sleeves": {
+          "hold": 62250.47,
+          "hunt": 24417.4,
+          "crypto": 15974.46
+        },
+        "benchmark_value": 101325.83
+      },
+      {
+        "date": "2026-10-10",
+        "total": 103144.75,
+        "sleeves": {
+          "hold": 62359.06,
+          "hunt": 24434.56,
+          "crypto": 16351.13
+        },
+        "benchmark_value": 101556.12
+      },
+      {
+        "date": "2026-10-11",
+        "total": 103638.69,
+        "sleeves": {
+          "hold": 62455.79,
+          "hunt": 24456.47,
+          "crypto": 16726.43
+        },
+        "benchmark_value": 101808
+      },
+      {
+        "date": "2026-10-12",
+        "total": 104089.23,
+        "sleeves": {
+          "hold": 62539.03,
+          "hunt": 24482.57,
+          "crypto": 17067.63
+        },
+        "benchmark_value": 102075.95
+      },
+      {
+        "date": "2026-10-13",
+        "total": null,
+        "sleeves": {
+          "hold": 62607.56,
+          "hunt": 24512.24,
+          "crypto": null
+        },
+        "benchmark_value": null
+      },
+      {
+        "date": "2026-10-14",
+        "total": 104745.51,
+        "sleeves": {
+          "hold": 62660.71,
+          "hunt": 24544.76,
+          "crypto": 17540.04
+        },
+        "benchmark_value": 102632.61
+      },
+      {
+        "date": "2026-10-15",
+        "total": 104919.53,
+        "sleeves": {
+          "hold": 62698.27,
+          "hunt": 24579.35,
+          "crypto": 17641.91
+        },
+        "benchmark_value": 102906.6
+      },
+      {
+        "date": "2026-10-16",
+        "total": 104991,
+        "sleeves": {
+          "hold": 62720.61,
+          "hunt": 24615.22,
+          "crypto": 17655.17
+        },
+        "benchmark_value": 103169.13
+      },
+      {
+        "date": "2026-10-17",
+        "total": 104975.26,
+        "sleeves": {
+          "hold": 62728.56,
+          "hunt": 24651.53,
+          "crypto": 17595.17
+        },
+        "benchmark_value": 103415.41
+      },
+      {
+        "date": "2026-10-18",
+        "total": 104896.18,
+        "sleeves": {
+          "hold": 62723.48,
+          "hunt": 24687.43,
+          "crypto": 17485.27
+        },
+        "benchmark_value": 103642.22
+      },
+      {
+        "date": "2026-10-19",
+        "total": 104781.4,
+        "sleeves": {
+          "hold": 62707.11,
+          "hunt": 24722.11,
+          "crypto": 17352.18
+        },
+        "benchmark_value": 103847.97
+      },
+      {
+        "date": "2026-10-20",
+        "total": 104657.05,
+        "sleeves": {
+          "hold": 62681.56,
+          "hunt": 24754.77,
+          "crypto": 17220.72
+        },
+        "benchmark_value": 104031.8
+      },
+      {
+        "date": "2026-10-21",
+        "total": 104543.31,
+        "sleeves": {
+          "hold": 62649.25,
+          "hunt": 24784.7,
+          "crypto": 17109.36
+        },
+        "benchmark_value": 104193.42
+      },
+      {
+        "date": "2026-10-22",
+        "total": 104451.05,
+        "sleeves": {
+          "hold": 62612.75,
+          "hunt": 24811.21,
+          "crypto": 17027.09
+        },
+        "benchmark_value": 104332.27
+      },
+      {
+        "date": "2026-10-23",
+        "total": 104380.97,
+        "sleeves": {
+          "hold": 62574.74,
+          "hunt": 24833.73,
+          "crypto": 16972.5
+        },
+        "benchmark_value": 104447.63
+      },
+      {
+        "date": "2026-10-24",
+        "total": 104324.6,
+        "sleeves": {
+          "hold": 62537.91,
+          "hunt": 24851.78,
+          "crypto": 16934.91
+        },
+        "benchmark_value": 104538.4
+      },
+      {
+        "date": "2026-10-25",
+        "total": 104267.3,
+        "sleeves": {
+          "hold": 62504.84,
+          "hunt": 24864.97,
+          "crypto": 16897.49
+        },
+        "benchmark_value": 104603.93
+      },
+      {
+        "date": "2026-10-26",
+        "total": 104192.48,
+        "sleeves": {
+          "hold": 62477.9,
+          "hunt": 24873.05,
+          "crypto": 16841.53
+        },
+        "benchmark_value": 104644.25
+      },
+      {
+        "date": "2026-10-27",
+        "total": 104086.17,
+        "sleeves": {
+          "hold": 62459.23,
+          "hunt": 24875.88,
+          "crypto": 16751.06
+        },
+        "benchmark_value": 104660.34
+      },
+      {
+        "date": "2026-10-28",
+        "total": 103940.74,
+        "sleeves": {
+          "hold": 62450.57,
+          "hunt": 24873.43,
+          "crypto": 16616.74
+        },
+        "benchmark_value": 104654.67
+      },
+      {
+        "date": "2026-10-29",
+        "total": 103757.47,
+        "sleeves": {
+          "hold": 62453.3,
+          "hunt": 24865.8,
+          "crypto": 16438.37
+        },
+        "benchmark_value": 104630.76
+      },
+      {
+        "date": "2026-10-30",
+        "total": 103546.97,
+        "sleeves": {
+          "hold": 62468.32,
+          "hunt": 24853.21,
+          "crypto": 16225.44
+        },
+        "benchmark_value": 104592.73
+      },
+      {
+        "date": "2026-10-31",
+        "total": 103327.78,
+        "sleeves": {
+          "hold": 62496.09,
+          "hunt": 24835.97,
+          "crypto": 15995.72
+        },
+        "benchmark_value": 104545.23
+      },
+      {
+        "date": "2026-11-01",
+        "total": 103123.23,
+        "sleeves": {
+          "hold": 62536.59,
+          "hunt": 24814.52,
+          "crypto": 15772.12
+        },
+        "benchmark_value": 104492.39
+      },
+      {
+        "date": "2026-11-02",
+        "total": 102957.28,
+        "sleeves": {
+          "hold": 62589.32,
+          "hunt": 24789.35,
+          "crypto": 15578.61
+        },
+        "benchmark_value": 104437.76
+      },
+      {
+        "date": "2026-11-03",
+        "total": 102850.35,
+        "sleeves": {
+          "hold": 62653.36,
+          "hunt": 24761.06,
+          "crypto": 15435.93
+        },
+        "benchmark_value": 104384.3
+      },
+      {
+        "date": "2026-11-04",
+        "total": 102815.8,
+        "sleeves": {
+          "hold": 62727.44,
+          "hunt": 24730.28,
+          "crypto": 15358.08
+        },
+        "benchmark_value": 104334.06
+      },
+      {
+        "date": "2026-11-05",
+        "total": 102857.68,
+        "sleeves": {
+          "hold": 62809.92,
+          "hunt": 24697.69,
+          "crypto": 15350.07
+        },
+        "benchmark_value": 104288.98
+      },
+      {
+        "date": "2026-11-06",
+        "total": 102970.51,
+        "sleeves": {
+          "hold": 62898.96,
+          "hunt": 24663.99,
+          "crypto": 15407.56
+        },
+        "benchmark_value": 104250.68
+      },
+      {
+        "date": "2026-11-07",
+        "total": 103140.51,
+        "sleeves": {
+          "hold": 62992.52,
+          "hunt": 24629.88,
+          "crypto": 15518.11
+        },
+        "benchmark_value": 104220.66
+      },
+      {
+        "date": "2026-11-08",
+        "total": 103348.55,
+        "sleeves": {
+          "hold": 63088.51,
+          "hunt": 24596.06,
+          "crypto": 15663.98
+        },
+        "benchmark_value": 104200.71
+      },
+      {
+        "date": "2026-11-09",
+        "total": 103573.6,
+        "sleeves": {
+          "hold": 63184.83,
+          "hunt": 24563.19,
+          "crypto": 15825.58
+        },
+        "benchmark_value": 104192.21
+      },
+      {
+        "date": "2026-11-10",
+        "total": 103796.38,
+        "sleeves": {
+          "hold": 63279.49,
+          "hunt": 24531.86,
+          "crypto": 15985.03
+        },
+        "benchmark_value": 104196.38
+      },
+      {
+        "date": "2026-11-11",
+        "total": 104002.28,
+        "sleeves": {
+          "hold": 63370.65,
+          "hunt": 24502.64,
+          "crypto": 16128.99
+        },
+        "benchmark_value": 104213.86
+      },
+      {
+        "date": "2026-11-12",
+        "total": 104183.05,
+        "sleeves": {
+          "hold": 63456.76,
+          "hunt": 24475.99,
+          "crypto": 16250.3
+        },
+        "benchmark_value": 104244.79
+      },
+      {
+        "date": "2026-11-13",
+        "total": 104336.93,
+        "sleeves": {
+          "hold": 63536.53,
+          "hunt": 24452.29,
+          "crypto": 16348.11
+        },
+        "benchmark_value": 104288.8
+      },
+      {
+        "date": "2026-11-14",
+        "total": 104467.61,
+        "sleeves": {
+          "hold": 63609.05,
+          "hunt": 24431.82,
+          "crypto": 16426.74
+        },
+        "benchmark_value": 104344.82
+      },
+      {
+        "date": "2026-11-15",
+        "total": 104582.02,
+        "sleeves": {
+          "hold": 63673.77,
+          "hunt": 24414.76,
+          "crypto": 16493.49
+        },
+        "benchmark_value": 104411.65
+      },
+      {
+        "date": "2026-11-16",
+        "total": 104687.75,
+        "sleeves": {
+          "hold": 63730.54,
+          "hunt": 24401.2,
+          "crypto": 16556.01
+        },
+        "benchmark_value": 104487.88
+      },
+      {
+        "date": "2026-11-17",
+        "total": 104790.7,
+        "sleeves": {
+          "hold": 63779.6,
+          "hunt": 24391.09,
+          "crypto": 16620.01
+        },
+        "benchmark_value": 104571.63
+      },
+      {
+        "date": "2026-11-18",
+        "total": 104893.43,
+        "sleeves": {
+          "hold": 63821.54,
+          "hunt": 24384.3,
+          "crypto": 16687.59
+        },
+        "benchmark_value": 104661.15
+      },
+      {
+        "date": "2026-11-19",
+        "total": 104994.69,
+        "sleeves": {
+          "hold": 63857.3,
+          "hunt": 24380.59,
+          "crypto": 16756.8
+        },
+        "benchmark_value": 104754.33
+      },
+      {
+        "date": "2026-11-20",
+        "total": 105090,
+        "sleeves": {
+          "hold": 63888.08,
+          "hunt": 24379.65,
+          "crypto": 16822.27
+        },
+        "benchmark_value": 104849.07
+      },
+      {
+        "date": "2026-11-21",
+        "total": 105173.15,
+        "sleeves": {
+          "hold": 63915.29,
+          "hunt": 24381.06,
+          "crypto": 16876.8
+        },
+        "benchmark_value": 104943.01
+      },
+      {
+        "date": "2026-11-22",
+        "total": 105238.3,
+        "sleeves": {
+          "hold": 63940.48,
+          "hunt": 24384.34,
+          "crypto": 16913.48
+        },
+        "benchmark_value": 105034.05
+      },
+      {
+        "date": "2026-11-23",
+        "total": 105281.95,
+        "sleeves": {
+          "hold": 63965.27,
+          "hunt": 24388.97,
+          "crypto": 16927.71
+        },
+        "benchmark_value": 105120.41
+      },
+      {
+        "date": "2026-11-24",
+        "total": 105304.37,
+        "sleeves": {
+          "hold": 63991.28,
+          "hunt": 24394.39,
+          "crypto": 16918.7
+        },
+        "benchmark_value": 105200.65
+      },
+      {
+        "date": "2026-11-25",
+        "total": 105310,
+        "sleeves": {
+          "hold": 64020,
+          "hunt": 24400,
+          "crypto": 16890
+        },
+        "benchmark_value": 105273.99
+      }
+    ]
+  },
+  "sleeveHistory": {
+    "hold": {
+      "name": "hold",
+      "points": [
+        {
+          "date": "2026-08-28",
+          "value": 60000,
+          "cash": 2140,
+          "benchmark_index": 100,
+          "btc_index": null
+        },
+        {
+          "date": "2026-08-29",
+          "value": 60048.33,
+          "cash": 2140.38,
+          "benchmark_index": 100.0582,
+          "btc_index": null
+        },
+        {
+          "date": "2026-08-30",
+          "value": 60102.8,
+          "cash": 2141.47,
+          "benchmark_index": 100.125,
+          "btc_index": null
+        },
+        {
+          "date": "2026-08-31",
+          "value": 60162.87,
+          "cash": 2143.19,
+          "benchmark_index": 100.1998,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-01",
+          "value": 60227.67,
+          "cash": 2145.4,
+          "benchmark_index": 100.2823,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-02",
+          "value": 60296.02,
+          "cash": 2147.9,
+          "benchmark_index": 100.3715,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-03",
+          "value": 60366.53,
+          "cash": 2150.48,
+          "benchmark_index": 100.4666,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-04",
+          "value": 60437.62,
+          "cash": 2152.89,
+          "benchmark_index": 100.5663,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-05",
+          "value": 60507.6,
+          "cash": 2154.9,
+          "benchmark_index": 100.6694,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-06",
+          "value": 60574.78,
+          "cash": 2156.27,
+          "benchmark_index": 100.7745,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-07",
+          "value": 60637.51,
+          "cash": 2156.82,
+          "benchmark_index": 100.8801,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-08",
+          "value": 60694.29,
+          "cash": 2156.38,
+          "benchmark_index": 100.9847,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-09",
+          "value": 60743.85,
+          "cash": 2154.85,
+          "benchmark_index": 101.0866,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-10",
+          "value": 60785.16,
+          "cash": 2152.22,
+          "benchmark_index": 101.1845,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-11",
+          "value": 60817.56,
+          "cash": 2148.5,
+          "benchmark_index": 101.2767,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-12",
+          "value": 60840.76,
+          "cash": 2143.81,
+          "benchmark_index": 101.362,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-13",
+          "value": 60854.86,
+          "cash": 2138.33,
+          "benchmark_index": 101.4391,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-14",
+          "value": 60860.38,
+          "cash": 2132.28,
+          "benchmark_index": 101.5069,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-15",
+          "value": 60858.26,
+          "cash": 2125.95,
+          "benchmark_index": 101.5644,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-16",
+          "value": 60849.79,
+          "cash": 2119.66,
+          "benchmark_index": 101.611,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-17",
+          "value": 60836.61,
+          "cash": 2113.73,
+          "benchmark_index": 101.6462,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-18",
+          "value": 60820.64,
+          "cash": 2108.51,
+          "benchmark_index": 101.6697,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-19",
+          "value": 60804,
+          "cash": 2104.32,
+          "benchmark_index": 101.6815,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-20",
+          "value": 60788.95,
+          "cash": 2101.43,
+          "benchmark_index": 101.6819,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-21",
+          "value": 60777.78,
+          "cash": 2100.06,
+          "benchmark_index": 101.6713,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-22",
+          "value": 60772.74,
+          "cash": 2100.38,
+          "benchmark_index": 101.6506,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-23",
+          "value": 60775.93,
+          "cash": 2102.46,
+          "benchmark_index": 101.6207,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-24",
+          "value": 60789.24,
+          "cash": 2106.3,
+          "benchmark_index": 101.5827,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-25",
+          "value": 60814.22,
+          "cash": 2111.8,
+          "benchmark_index": 101.5381,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-26",
+          "value": 60852.09,
+          "cash": 2118.77,
+          "benchmark_index": 101.4884,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-27",
+          "value": 60903.6,
+          "cash": 2126.97,
+          "benchmark_index": 101.4352,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-28",
+          "value": 60969.05,
+          "cash": 2136.05,
+          "benchmark_index": 101.3804,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-29",
+          "value": 61048.26,
+          "cash": 2145.64,
+          "benchmark_index": 101.3258,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-30",
+          "value": 61140.53,
+          "cash": 2155.31,
+          "benchmark_index": 101.2732,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-01",
+          "value": 61244.7,
+          "cash": 2164.64,
+          "benchmark_index": 101.2245,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-02",
+          "value": 61359.17,
+          "cash": 2173.19,
+          "benchmark_index": 101.1817,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-03",
+          "value": 61481.92,
+          "cash": 2180.56,
+          "benchmark_index": 101.1463,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-04",
+          "value": 61610.65,
+          "cash": 2186.41,
+          "benchmark_index": 101.12,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-05",
+          "value": 61742.76,
+          "cash": 2190.43,
+          "benchmark_index": 101.1044,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-06",
+          "value": 61875.56,
+          "cash": 2192.42,
+          "benchmark_index": 101.1007,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-07",
+          "value": 62006.24,
+          "cash": 2192.26,
+          "benchmark_index": 101.1099,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-08",
+          "value": 62132.08,
+          "cash": 2189.95,
+          "benchmark_index": 101.133,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-09",
+          "value": 62250.47,
+          "cash": 2185.54,
+          "benchmark_index": 101.1706,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-10",
+          "value": 62359.06,
+          "cash": 2179.24,
+          "benchmark_index": 101.223,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-11",
+          "value": 62455.79,
+          "cash": 2171.29,
+          "benchmark_index": 101.2903,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-12",
+          "value": 62539.03,
+          "cash": 2162.04,
+          "benchmark_index": 101.3723,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-13",
+          "value": 62607.56,
+          "cash": 2151.91,
+          "benchmark_index": 101.4686,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-14",
+          "value": 62660.71,
+          "cash": 2141.32,
+          "benchmark_index": 101.5785,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-15",
+          "value": 62698.27,
+          "cash": 2130.74,
+          "benchmark_index": 101.7009,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-16",
+          "value": 62720.61,
+          "cash": 2120.64,
+          "benchmark_index": 101.8348,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-17",
+          "value": 62728.56,
+          "cash": 2111.44,
+          "benchmark_index": 101.9788,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-18",
+          "value": 62723.48,
+          "cash": 2103.54,
+          "benchmark_index": 102.1312,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-19",
+          "value": 62707.11,
+          "cash": 2097.25,
+          "benchmark_index": 102.2905,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-20",
+          "value": 62681.56,
+          "cash": 2092.84,
+          "benchmark_index": 102.4547,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-21",
+          "value": 62649.25,
+          "cash": 2090.44,
+          "benchmark_index": 102.6221,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-22",
+          "value": 62612.75,
+          "cash": 2090.13,
+          "benchmark_index": 102.7907,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-23",
+          "value": 62574.74,
+          "cash": 2091.87,
+          "benchmark_index": 102.9587,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-24",
+          "value": 62537.91,
+          "cash": 2095.53,
+          "benchmark_index": 103.124,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-25",
+          "value": 62504.84,
+          "cash": 2100.88,
+          "benchmark_index": 103.285,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-26",
+          "value": 62477.9,
+          "cash": 2107.65,
+          "benchmark_index": 103.44,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-27",
+          "value": 62459.23,
+          "cash": 2115.48,
+          "benchmark_index": 103.5874,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-28",
+          "value": 62450.57,
+          "cash": 2123.99,
+          "benchmark_index": 103.7259,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-29",
+          "value": 62453.3,
+          "cash": 2132.78,
+          "benchmark_index": 103.8544,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-30",
+          "value": 62468.32,
+          "cash": 2141.43,
+          "benchmark_index": 103.9717,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-31",
+          "value": 62496.09,
+          "cash": 2149.57,
+          "benchmark_index": 104.0774,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-01",
+          "value": 62536.59,
+          "cash": 2156.85,
+          "benchmark_index": 104.1709,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-02",
+          "value": 62589.32,
+          "cash": 2162.98,
+          "benchmark_index": 104.2519,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-03",
+          "value": 62653.36,
+          "cash": 2167.76,
+          "benchmark_index": 104.3207,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-04",
+          "value": 62727.44,
+          "cash": 2171.04,
+          "benchmark_index": 104.3773,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-05",
+          "value": 62809.92,
+          "cash": 2172.76,
+          "benchmark_index": 104.4225,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-06",
+          "value": 62898.96,
+          "cash": 2172.94,
+          "benchmark_index": 104.457,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-07",
+          "value": 62992.52,
+          "cash": 2171.69,
+          "benchmark_index": 104.4816,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-08",
+          "value": 63088.51,
+          "cash": 2169.17,
+          "benchmark_index": 104.4977,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-09",
+          "value": 63184.83,
+          "cash": 2165.62,
+          "benchmark_index": 104.5065,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-10",
+          "value": 63279.49,
+          "cash": 2161.3,
+          "benchmark_index": 104.5094,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-11",
+          "value": 63370.65,
+          "cash": 2156.5,
+          "benchmark_index": 104.5079,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-12",
+          "value": 63456.76,
+          "cash": 2151.53,
+          "benchmark_index": 104.5036,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-13",
+          "value": 63536.53,
+          "cash": 2146.67,
+          "benchmark_index": 104.4982,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-14",
+          "value": 63609.05,
+          "cash": 2142.18,
+          "benchmark_index": 104.4931,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-15",
+          "value": 63673.77,
+          "cash": 2138.3,
+          "benchmark_index": 104.4899,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-16",
+          "value": 63730.54,
+          "cash": 2135.19,
+          "benchmark_index": 104.4901,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-17",
+          "value": 63779.6,
+          "cash": 2132.96,
+          "benchmark_index": 104.4949,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-18",
+          "value": 63821.54,
+          "cash": 2131.65,
+          "benchmark_index": 104.5055,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-19",
+          "value": 63857.3,
+          "cash": 2131.25,
+          "benchmark_index": 104.5229,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-20",
+          "value": 63888.08,
+          "cash": 2131.66,
+          "benchmark_index": 104.548,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-21",
+          "value": 63915.29,
+          "cash": 2132.76,
+          "benchmark_index": 104.5812,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-22",
+          "value": 63940.48,
+          "cash": 2134.36,
+          "benchmark_index": 104.623,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-23",
+          "value": 63965.27,
+          "cash": 2136.25,
+          "benchmark_index": 104.6735,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-24",
+          "value": 63991.28,
+          "cash": 2138.21,
+          "benchmark_index": 104.7326,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-25",
+          "value": 64020,
+          "cash": 2140,
+          "benchmark_index": 104.8,
+          "btc_index": null
+        }
+      ]
+    },
+    "hunt": {
+      "name": "hunt",
+      "points": [
+        {
+          "date": "2026-08-28",
+          "value": 25000,
+          "cash": 22200,
+          "benchmark_index": 100,
+          "btc_index": null
+        },
+        {
+          "date": "2026-08-29",
+          "value": 24994.8,
+          "cash": 22203.89,
+          "benchmark_index": 100.0467,
+          "btc_index": null
+        },
+        {
+          "date": "2026-08-30",
+          "value": 24992.62,
+          "cash": 22215.25,
+          "benchmark_index": 100.1011,
+          "btc_index": null
+        },
+        {
+          "date": "2026-08-31",
+          "value": 24993.33,
+          "cash": 22233.12,
+          "benchmark_index": 100.1629,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-01",
+          "value": 24996.65,
+          "cash": 22256.03,
+          "benchmark_index": 100.2315,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-02",
+          "value": 25002.25,
+          "cash": 22282,
+          "benchmark_index": 100.3059,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-03",
+          "value": 25009.7,
+          "cash": 22308.74,
+          "benchmark_index": 100.3851,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-04",
+          "value": 25018.51,
+          "cash": 22333.77,
+          "benchmark_index": 100.4678,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-05",
+          "value": 25028.13,
+          "cash": 22354.59,
+          "benchmark_index": 100.5526,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-06",
+          "value": 25037.97,
+          "cash": 22368.83,
+          "benchmark_index": 100.6379,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-07",
+          "value": 25047.41,
+          "cash": 22374.46,
+          "benchmark_index": 100.7222,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-08",
+          "value": 25055.82,
+          "cash": 22369.89,
+          "benchmark_index": 100.8039,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-09",
+          "value": 25062.6,
+          "cash": 22354.09,
+          "benchmark_index": 100.8814,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-10",
+          "value": 25067.16,
+          "cash": 22326.73,
+          "benchmark_index": 100.9531,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-11",
+          "value": 25068.97,
+          "cash": 22288.18,
+          "benchmark_index": 101.0178,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-12",
+          "value": 25067.54,
+          "cash": 22239.56,
+          "benchmark_index": 101.0742,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-13",
+          "value": 25062.47,
+          "cash": 22182.66,
+          "benchmark_index": 101.1212,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-14",
+          "value": 25053.46,
+          "cash": 22119.91,
+          "benchmark_index": 101.158,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-15",
+          "value": 25040.27,
+          "cash": 22054.24,
+          "benchmark_index": 101.1841,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-16",
+          "value": 25022.81,
+          "cash": 21988.94,
+          "benchmark_index": 101.1993,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-17",
+          "value": 25001.06,
+          "cash": 21927.5,
+          "benchmark_index": 101.2034,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-18",
+          "value": 24975.16,
+          "cash": 21873.38,
+          "benchmark_index": 101.1968,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-19",
+          "value": 24945.3,
+          "cash": 21829.86,
+          "benchmark_index": 101.1801,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-20",
+          "value": 24911.85,
+          "cash": 21799.85,
+          "benchmark_index": 101.1541,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-21",
+          "value": 24875.22,
+          "cash": 21785.67,
+          "benchmark_index": 101.1199,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-22",
+          "value": 24835.95,
+          "cash": 21788.97,
+          "benchmark_index": 101.0789,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-23",
+          "value": 24794.64,
+          "cash": 21810.57,
+          "benchmark_index": 101.0328,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-24",
+          "value": 24751.99,
+          "cash": 21850.38,
+          "benchmark_index": 100.9831,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-25",
+          "value": 24708.7,
+          "cash": 21907.41,
+          "benchmark_index": 100.9319,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-26",
+          "value": 24665.56,
+          "cash": 21979.79,
+          "benchmark_index": 100.8809,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-27",
+          "value": 24623.34,
+          "cash": 22064.8,
+          "benchmark_index": 100.8324,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-28",
+          "value": 24582.82,
+          "cash": 22159.02,
+          "benchmark_index": 100.7883,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-29",
+          "value": 24544.76,
+          "cash": 22258.49,
+          "benchmark_index": 100.7504,
+          "btc_index": null
+        },
+        {
+          "date": "2026-09-30",
+          "value": 24509.87,
+          "cash": 22358.85,
+          "benchmark_index": 100.7207,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-01",
+          "value": 24478.81,
+          "cash": 22455.61,
+          "benchmark_index": 100.7009,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-02",
+          "value": 24452.17,
+          "cash": 22544.32,
+          "benchmark_index": 100.6924,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-03",
+          "value": 24430.45,
+          "cash": 22620.81,
+          "benchmark_index": 100.6966,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-04",
+          "value": 24414.04,
+          "cash": 22681.41,
+          "benchmark_index": 100.7144,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-05",
+          "value": 24403.23,
+          "cash": 22723.12,
+          "benchmark_index": 100.7467,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-06",
+          "value": 24398.18,
+          "cash": 22743.78,
+          "benchmark_index": 100.7937,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-07",
+          "value": 24398.94,
+          "cash": 22742.18,
+          "benchmark_index": 100.8557,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-08",
+          "value": 24405.41,
+          "cash": 22718.13,
+          "benchmark_index": 100.9324,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-09",
+          "value": 24417.4,
+          "cash": 22672.46,
+          "benchmark_index": 101.0232,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-10",
+          "value": 24434.56,
+          "cash": 22607.02,
+          "benchmark_index": 101.1274,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-11",
+          "value": 24456.47,
+          "cash": 22524.58,
+          "benchmark_index": 101.2438,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-12",
+          "value": 24482.57,
+          "cash": 22428.69,
+          "benchmark_index": 101.3709,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-13",
+          "value": 24512.24,
+          "cash": 22323.53,
+          "benchmark_index": 101.5072,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-14",
+          "value": 24544.76,
+          "cash": 22213.7,
+          "benchmark_index": 101.6509,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-15",
+          "value": 24579.35,
+          "cash": 22103.99,
+          "benchmark_index": 101.7999,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-16",
+          "value": 24615.22,
+          "cash": 21999.16,
+          "benchmark_index": 101.9521,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-17",
+          "value": 24651.53,
+          "cash": 21903.74,
+          "benchmark_index": 102.1055,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-18",
+          "value": 24687.43,
+          "cash": 21821.75,
+          "benchmark_index": 102.2579,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-19",
+          "value": 24722.11,
+          "cash": 21756.56,
+          "benchmark_index": 102.4071,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-20",
+          "value": 24754.77,
+          "cash": 21710.74,
+          "benchmark_index": 102.5511,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-21",
+          "value": 24784.7,
+          "cash": 21685.91,
+          "benchmark_index": 102.6881,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-22",
+          "value": 24811.21,
+          "cash": 21682.69,
+          "benchmark_index": 102.8163,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-23",
+          "value": 24833.73,
+          "cash": 21700.72,
+          "benchmark_index": 102.9342,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-24",
+          "value": 24851.78,
+          "cash": 21738.64,
+          "benchmark_index": 103.0407,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-25",
+          "value": 24864.97,
+          "cash": 21794.21,
+          "benchmark_index": 103.1346,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-26",
+          "value": 24873.05,
+          "cash": 21864.42,
+          "benchmark_index": 103.2155,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-27",
+          "value": 24875.88,
+          "cash": 21945.67,
+          "benchmark_index": 103.2828,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-28",
+          "value": 24873.43,
+          "cash": 22033.96,
+          "benchmark_index": 103.3365,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-29",
+          "value": 24865.8,
+          "cash": 22125.08,
+          "benchmark_index": 103.3769,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-30",
+          "value": 24853.21,
+          "cash": 22214.82,
+          "benchmark_index": 103.4046,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-31",
+          "value": 24835.97,
+          "cash": 22299.23,
+          "benchmark_index": 103.4203,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-01",
+          "value": 24814.52,
+          "cash": 22374.76,
+          "benchmark_index": 103.4251,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-02",
+          "value": 24789.35,
+          "cash": 22438.43,
+          "benchmark_index": 103.4205,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-03",
+          "value": 24761.06,
+          "cash": 22487.98,
+          "benchmark_index": 103.4077,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-04",
+          "value": 24730.28,
+          "cash": 22521.97,
+          "benchmark_index": 103.3886,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-05",
+          "value": 24697.69,
+          "cash": 22539.8,
+          "benchmark_index": 103.3648,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-06",
+          "value": 24663.99,
+          "cash": 22541.7,
+          "benchmark_index": 103.3382,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-07",
+          "value": 24629.88,
+          "cash": 22528.73,
+          "benchmark_index": 103.3105,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-08",
+          "value": 24596.06,
+          "cash": 22502.65,
+          "benchmark_index": 103.2836,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-09",
+          "value": 24563.19,
+          "cash": 22465.8,
+          "benchmark_index": 103.2591,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-10",
+          "value": 24531.86,
+          "cash": 22420.97,
+          "benchmark_index": 103.2386,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-11",
+          "value": 24502.64,
+          "cash": 22371.18,
+          "benchmark_index": 103.2235,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-12",
+          "value": 24475.99,
+          "cash": 22319.57,
+          "benchmark_index": 103.215,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-13",
+          "value": 24452.29,
+          "cash": 22269.15,
+          "benchmark_index": 103.2141,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-14",
+          "value": 24431.82,
+          "cash": 22222.64,
+          "benchmark_index": 103.2215,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-15",
+          "value": 24414.76,
+          "cash": 22182.37,
+          "benchmark_index": 103.2376,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-16",
+          "value": 24401.2,
+          "cash": 22150.09,
+          "benchmark_index": 103.2628,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-17",
+          "value": 24391.09,
+          "cash": 22126.94,
+          "benchmark_index": 103.2968,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-18",
+          "value": 24384.3,
+          "cash": 22113.38,
+          "benchmark_index": 103.3394,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-19",
+          "value": 24380.59,
+          "cash": 22109.19,
+          "benchmark_index": 103.3899,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-20",
+          "value": 24379.65,
+          "cash": 22113.51,
+          "benchmark_index": 103.4475,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-21",
+          "value": 24381.06,
+          "cash": 22124.91,
+          "benchmark_index": 103.5112,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-22",
+          "value": 24384.34,
+          "cash": 22141.52,
+          "benchmark_index": 103.5796,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-23",
+          "value": 24388.97,
+          "cash": 22161.14,
+          "benchmark_index": 103.6516,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-24",
+          "value": 24394.39,
+          "cash": 22181.42,
+          "benchmark_index": 103.7255,
+          "btc_index": null
+        },
+        {
+          "date": "2026-11-25",
+          "value": 24400,
+          "cash": 22200,
+          "benchmark_index": 103.8,
+          "btc_index": null
+        }
+      ]
+    },
+    "crypto": {
+      "name": "crypto",
+      "points": [
+        {
+          "date": "2026-08-28",
+          "value": 15000,
+          "cash": 6080,
+          "benchmark_index": 100,
+          "btc_index": 100
+        },
+        {
+          "date": "2026-08-29",
+          "value": 15034.25,
+          "cash": 6081.07,
+          "benchmark_index": 100.1385,
+          "btc_index": 100.2106
+        },
+        {
+          "date": "2026-08-30",
+          "value": 15092.3,
+          "cash": 6084.18,
+          "benchmark_index": 100.3459,
+          "btc_index": 100.4948
+        },
+        {
+          "date": "2026-08-31",
+          "value": 15167.96,
+          "cash": 6089.07,
+          "benchmark_index": 100.6176,
+          "btc_index": 100.8484
+        },
+        {
+          "date": "2026-09-01",
+          "value": 15252.58,
+          "cash": 6095.34,
+          "benchmark_index": 100.9463,
+          "btc_index": 101.2645
+        },
+        {
+          "date": "2026-09-02",
+          "value": 15337.09,
+          "cash": 6102.46,
+          "benchmark_index": 101.322,
+          "btc_index": 101.7338
+        },
+        {
+          "date": "2026-09-03",
+          "value": 15414.11,
+          "cash": 6109.78,
+          "benchmark_index": 101.7326,
+          "btc_index": 102.2446
+        },
+        {
+          "date": "2026-09-04",
+          "value": 15479.59,
+          "cash": 6116.64,
+          "benchmark_index": 102.1643,
+          "btc_index": 102.7836
+        },
+        {
+          "date": "2026-09-05",
+          "value": 15533.56,
+          "cash": 6122.34,
+          "benchmark_index": 102.6016,
+          "btc_index": 103.3362
+        },
+        {
+          "date": "2026-09-06",
+          "value": 15579.72,
+          "cash": 6126.24,
+          "benchmark_index": 103.0287,
+          "btc_index": 103.8864
+        },
+        {
+          "date": "2026-09-07",
+          "value": 15624.06,
+          "cash": 6127.78,
+          "benchmark_index": 103.4292,
+          "btc_index": 104.4184
+        },
+        {
+          "date": "2026-09-08",
+          "value": 15672.68,
+          "cash": 6126.53,
+          "benchmark_index": 103.7873,
+          "btc_index": 104.9158
+        },
+        {
+          "date": "2026-09-09",
+          "value": 15729.44,
+          "cash": 6122.2,
+          "benchmark_index": 104.0881,
+          "btc_index": 105.3633
+        },
+        {
+          "date": "2026-09-10",
+          "value": 15793.99,
+          "cash": 6114.71,
+          "benchmark_index": 104.3182,
+          "btc_index": 105.7463
+        },
+        {
+          "date": "2026-09-11",
+          "value": 15860.71,
+          "cash": 6104.15,
+          "benchmark_index": 104.4662,
+          "btc_index": 106.0521
+        },
+        {
+          "date": "2026-09-12",
+          "value": 15918.99,
+          "cash": 6090.83,
+          "benchmark_index": 104.5233,
+          "btc_index": 106.2697
+        },
+        {
+          "date": "2026-09-13",
+          "value": 15954.78,
+          "cash": 6075.25,
+          "benchmark_index": 104.4832,
+          "btc_index": 106.3906
+        },
+        {
+          "date": "2026-09-14",
+          "value": 15953.22,
+          "cash": 6058.07,
+          "benchmark_index": 104.343,
+          "btc_index": 106.4089
+        },
+        {
+          "date": "2026-09-15",
+          "value": 15901.9,
+          "cash": 6040.08,
+          "benchmark_index": 104.1031,
+          "btc_index": 106.3216
+        },
+        {
+          "date": "2026-09-16",
+          "value": 15793.94,
+          "cash": 6022.2,
+          "benchmark_index": 103.767,
+          "btc_index": 106.1289
+        },
+        {
+          "date": "2026-09-17",
+          "value": 15630.24,
+          "cash": 6005.37,
+          "benchmark_index": 103.3419,
+          "btc_index": 105.834
+        },
+        {
+          "date": "2026-09-18",
+          "value": 15420.4,
+          "cash": 5990.55,
+          "benchmark_index": 102.8378,
+          "btc_index": 105.4433
+        },
+        {
+          "date": "2026-09-19",
+          "value": 15181.84,
+          "cash": 5978.63,
+          "benchmark_index": 102.268,
+          "btc_index": 104.966
+        },
+        {
+          "date": "2026-09-20",
+          "value": 14937.48,
+          "cash": 5970.41,
+          "benchmark_index": 101.6481,
+          "btc_index": 104.4143
+        },
+        {
+          "date": "2026-09-21",
+          "value": 14711.99,
+          "cash": 5966.53,
+          "benchmark_index": 100.996,
+          "btc_index": 103.8028
+        },
+        {
+          "date": "2026-09-22",
+          "value": 14527.72,
+          "cash": 5967.43,
+          "benchmark_index": 100.3314,
+          "btc_index": 103.1484
+        },
+        {
+          "date": "2026-09-23",
+          "value": 14400.8,
+          "cash": 5973.34,
+          "benchmark_index": 99.6748,
+          "btc_index": 102.4695
+        },
+        {
+          "date": "2026-09-24",
+          "value": 14338.39,
+          "cash": 5984.25,
+          "benchmark_index": 99.0474,
+          "btc_index": 101.786
+        },
+        {
+          "date": "2026-09-25",
+          "value": 14337.7,
+          "cash": 5999.87,
+          "benchmark_index": 98.4702,
+          "btc_index": 101.1182
+        },
+        {
+          "date": "2026-09-26",
+          "value": 14386.83,
+          "cash": 6019.69,
+          "benchmark_index": 97.9632,
+          "btc_index": 100.4869
+        },
+        {
+          "date": "2026-09-27",
+          "value": 14467.57,
+          "cash": 6042.97,
+          "benchmark_index": 97.5453,
+          "btc_index": 99.9125
+        },
+        {
+          "date": "2026-09-28",
+          "value": 14559.43,
+          "cash": 6068.78,
+          "benchmark_index": 97.2332,
+          "btc_index": 99.4142
+        },
+        {
+          "date": "2026-09-29",
+          "value": 14644.14,
+          "cash": 6096.02,
+          "benchmark_index": 97.0411,
+          "btc_index": 99.01
+        },
+        {
+          "date": "2026-09-30",
+          "value": 14709.72,
+          "cash": 6123.51,
+          "benchmark_index": 96.9801,
+          "btc_index": 98.716
+        },
+        {
+          "date": "2026-10-01",
+          "value": 14753.28,
+          "cash": 6150.01,
+          "benchmark_index": 97.0582,
+          "btc_index": 98.5456
+        },
+        {
+          "date": "2026-10-02",
+          "value": 14781.79,
+          "cash": 6174.3,
+          "benchmark_index": 97.2794,
+          "btc_index": 98.5097
+        },
+        {
+          "date": "2026-10-03",
+          "value": 14810.84,
+          "cash": 6195.25,
+          "benchmark_index": 97.6442,
+          "btc_index": 98.6159
+        },
+        {
+          "date": "2026-10-04",
+          "value": 14861.37,
+          "cash": 6211.84,
+          "benchmark_index": 98.1489,
+          "btc_index": 98.8687
+        },
+        {
+          "date": "2026-10-05",
+          "value": 14955.14,
+          "cash": 6223.27,
+          "benchmark_index": 98.7862,
+          "btc_index": 99.2687
+        },
+        {
+          "date": "2026-10-06",
+          "value": 15109.82,
+          "cash": 6228.93,
+          "benchmark_index": 99.5452,
+          "btc_index": 99.8135
+        },
+        {
+          "date": "2026-10-07",
+          "value": 15334.62,
+          "cash": 6228.49,
+          "benchmark_index": 100.4114,
+          "btc_index": 100.4966
+        },
+        {
+          "date": "2026-10-08",
+          "value": 15627.51,
+          "cash": 6221.9,
+          "benchmark_index": 101.3674,
+          "btc_index": 101.3087
+        },
+        {
+          "date": "2026-10-09",
+          "value": 15974.46,
+          "cash": 6209.39,
+          "benchmark_index": 102.3933,
+          "btc_index": 102.2369
+        },
+        {
+          "date": "2026-10-10",
+          "value": 16351.13,
+          "cash": 6191.47,
+          "benchmark_index": 103.4672,
+          "btc_index": 103.2658
+        },
+        {
+          "date": "2026-10-11",
+          "value": 16726.43,
+          "cash": 6168.89,
+          "benchmark_index": 104.566,
+          "btc_index": 104.3774
+        },
+        {
+          "date": "2026-10-12",
+          "value": 17067.63,
+          "cash": 6142.63,
+          "benchmark_index": 105.6656,
+          "btc_index": 105.5515
+        },
+        {
+          "date": "2026-10-13",
+          "value": null,
+          "cash": 6113.83,
+          "benchmark_index": null,
+          "btc_index": null
+        },
+        {
+          "date": "2026-10-14",
+          "value": 17540.04,
+          "cash": 6083.75,
+          "benchmark_index": 107.7721,
+          "btc_index": 108.001
+        },
+        {
+          "date": "2026-10-15",
+          "value": 17641.91,
+          "cash": 6053.7,
+          "benchmark_index": 108.7335,
+          "btc_index": 109.2309
+        },
+        {
+          "date": "2026-10-16",
+          "value": 17655.17,
+          "cash": 6025,
+          "benchmark_index": 109.6062,
+          "btc_index": 110.4341
+        },
+        {
+          "date": "2026-10-17",
+          "value": 17595.17,
+          "cash": 5998.86,
+          "benchmark_index": 110.3723,
+          "btc_index": 111.5887
+        },
+        {
+          "date": "2026-10-18",
+          "value": 17485.27,
+          "cash": 5976.41,
+          "benchmark_index": 111.0171,
+          "btc_index": 112.674
+        },
+        {
+          "date": "2026-10-19",
+          "value": 17352.18,
+          "cash": 5958.55,
+          "benchmark_index": 111.5292,
+          "btc_index": 113.6715
+        },
+        {
+          "date": "2026-10-20",
+          "value": 17220.72,
+          "cash": 5946,
+          "benchmark_index": 111.9008,
+          "btc_index": 114.5646
+        },
+        {
+          "date": "2026-10-21",
+          "value": 17109.36,
+          "cash": 5939.2,
+          "benchmark_index": 112.1277,
+          "btc_index": 115.3395
+        },
+        {
+          "date": "2026-10-22",
+          "value": 17027.09,
+          "cash": 5938.32,
+          "benchmark_index": 112.21,
+          "btc_index": 115.9856
+        },
+        {
+          "date": "2026-10-23",
+          "value": 16972.5,
+          "cash": 5943.26,
+          "benchmark_index": 112.1515,
+          "btc_index": 116.4953
+        },
+        {
+          "date": "2026-10-24",
+          "value": 16934.91,
+          "cash": 5953.65,
+          "benchmark_index": 111.9594,
+          "btc_index": 116.8647
+        },
+        {
+          "date": "2026-10-25",
+          "value": 16897.49,
+          "cash": 5968.86,
+          "benchmark_index": 111.6449,
+          "btc_index": 117.093
+        },
+        {
+          "date": "2026-10-26",
+          "value": 16841.53,
+          "cash": 5988.09,
+          "benchmark_index": 111.2218,
+          "btc_index": 117.1832
+        },
+        {
+          "date": "2026-10-27",
+          "value": 16751.06,
+          "cash": 6010.35,
+          "benchmark_index": 110.7067,
+          "btc_index": 117.1415
+        },
+        {
+          "date": "2026-10-28",
+          "value": 16616.74,
+          "cash": 6034.53,
+          "benchmark_index": 110.1184,
+          "btc_index": 116.9771
+        },
+        {
+          "date": "2026-10-29",
+          "value": 16438.37,
+          "cash": 6059.48,
+          "benchmark_index": 109.477,
+          "btc_index": 116.7022
+        },
+        {
+          "date": "2026-10-30",
+          "value": 16225.44,
+          "cash": 6084.06,
+          "benchmark_index": 108.8036,
+          "btc_index": 116.3312
+        },
+        {
+          "date": "2026-10-31",
+          "value": 15995.72,
+          "cash": 6107.18,
+          "benchmark_index": 108.1197,
+          "btc_index": 115.8809
+        },
+        {
+          "date": "2026-11-01",
+          "value": 15772.12,
+          "cash": 6127.86,
+          "benchmark_index": 107.4463,
+          "btc_index": 115.3693
+        },
+        {
+          "date": "2026-11-02",
+          "value": 15578.61,
+          "cash": 6145.3,
+          "benchmark_index": 106.8032,
+          "btc_index": 114.8154
+        },
+        {
+          "date": "2026-11-03",
+          "value": 15435.93,
+          "cash": 6158.87,
+          "benchmark_index": 106.209,
+          "btc_index": 114.2391
+        },
+        {
+          "date": "2026-11-04",
+          "value": 15358.08,
+          "cash": 6168.18,
+          "benchmark_index": 105.6799,
+          "btc_index": 113.6597
+        },
+        {
+          "date": "2026-11-05",
+          "value": 15350.07,
+          "cash": 6173.06,
+          "benchmark_index": 105.2296,
+          "btc_index": 113.0962
+        },
+        {
+          "date": "2026-11-06",
+          "value": 15407.56,
+          "cash": 6173.58,
+          "benchmark_index": 104.8691,
+          "btc_index": 112.5664
+        },
+        {
+          "date": "2026-11-07",
+          "value": 15518.11,
+          "cash": 6170.03,
+          "benchmark_index": 104.606,
+          "btc_index": 112.0866
+        },
+        {
+          "date": "2026-11-08",
+          "value": 15663.98,
+          "cash": 6162.89,
+          "benchmark_index": 104.4446,
+          "btc_index": 111.6709
+        },
+        {
+          "date": "2026-11-09",
+          "value": 15825.58,
+          "cash": 6152.8,
+          "benchmark_index": 104.3857,
+          "btc_index": 111.3311
+        },
+        {
+          "date": "2026-11-10",
+          "value": 15985.03,
+          "cash": 6140.52,
+          "benchmark_index": 104.4271,
+          "btc_index": 111.0765
+        },
+        {
+          "date": "2026-11-11",
+          "value": 16128.99,
+          "cash": 6126.88,
+          "benchmark_index": 104.5631,
+          "btc_index": 110.9132
+        },
+        {
+          "date": "2026-11-12",
+          "value": 16250.3,
+          "cash": 6112.75,
+          "benchmark_index": 104.7852,
+          "btc_index": 110.8446
+        },
+        {
+          "date": "2026-11-13",
+          "value": 16348.11,
+          "cash": 6098.94,
+          "benchmark_index": 105.0824,
+          "btc_index": 110.8709
+        },
+        {
+          "date": "2026-11-14",
+          "value": 16426.74,
+          "cash": 6086.2,
+          "benchmark_index": 105.4414,
+          "btc_index": 110.9893
+        },
+        {
+          "date": "2026-11-15",
+          "value": 16493.49,
+          "cash": 6075.17,
+          "benchmark_index": 105.8475,
+          "btc_index": 111.1943
+        },
+        {
+          "date": "2026-11-16",
+          "value": 16556.01,
+          "cash": 6066.33,
+          "benchmark_index": 106.2849,
+          "btc_index": 111.4777
+        },
+        {
+          "date": "2026-11-17",
+          "value": 16620.01,
+          "cash": 6059.99,
+          "benchmark_index": 106.737,
+          "btc_index": 111.829
+        },
+        {
+          "date": "2026-11-18",
+          "value": 16687.59,
+          "cash": 6056.28,
+          "benchmark_index": 107.1878,
+          "btc_index": 112.2359
+        },
+        {
+          "date": "2026-11-19",
+          "value": 16756.8,
+          "cash": 6055.13,
+          "benchmark_index": 107.6215,
+          "btc_index": 112.6843
+        },
+        {
+          "date": "2026-11-20",
+          "value": 16822.27,
+          "cash": 6056.31,
+          "benchmark_index": 108.0237,
+          "btc_index": 113.1594
+        },
+        {
+          "date": "2026-11-21",
+          "value": 16876.8,
+          "cash": 6059.44,
+          "benchmark_index": 108.3817,
+          "btc_index": 113.6457
+        },
+        {
+          "date": "2026-11-22",
+          "value": 16913.48,
+          "cash": 6063.98,
+          "benchmark_index": 108.6849,
+          "btc_index": 114.1274
+        },
+        {
+          "date": "2026-11-23",
+          "value": 16927.71,
+          "cash": 6069.36,
+          "benchmark_index": 108.9254,
+          "btc_index": 114.5896
+        },
+        {
+          "date": "2026-11-24",
+          "value": 16918.7,
+          "cash": 6074.91,
+          "benchmark_index": 109.0979,
+          "btc_index": 115.018
+        },
+        {
+          "date": "2026-11-25",
+          "value": 16890,
+          "cash": 6080,
+          "benchmark_index": 109.2,
+          "btc_index": 115.4
+        }
+      ]
+    }
+  },
+  "hold": {
+    "positions": [
+      {
+        "symbol": "MSFT",
+        "quantity": 5.416857,
+        "avg_cost": 402.8649,
+        "last_price": 447.18,
+        "value": 2422.31,
+        "weight_pct": 3.7837,
+        "pnl": 240.05,
+        "pnl_pct": 11,
+        "rank": 1,
+        "roe": 0.39,
+        "momentum": 0.54,
+        "flags": []
+      },
+      {
+        "symbol": "NVDA",
+        "quantity": 14.532297,
+        "avg_cost": 155.2164,
+        "last_price": 174.32,
+        "value": 2533.27,
+        "weight_pct": 3.957,
+        "pnl": 277.62,
+        "pnl_pct": 12.3077,
+        "rank": 2,
+        "roe": 0.401,
+        "momentum": 0.5321,
+        "flags": []
+      },
+      {
+        "symbol": "AAPL",
+        "quantity": 9.79389,
+        "avg_cost": 237.5163,
+        "last_price": 268.74,
+        "value": 2632.01,
+        "weight_pct": 4.1112,
+        "pnl": 305.8,
+        "pnl_pct": 13.1459,
+        "rank": 3,
+        "roe": 0.3982,
+        "momentum": 0.5223,
+        "flags": []
+      },
+      {
+        "symbol": "GOOGL",
+        "quantity": 12.396054,
+        "avg_cost": 193.0276,
+        "last_price": 218.43,
+        "value": 2707.67,
+        "weight_pct": 4.2294,
+        "pnl": 314.89,
+        "pnl_pct": 13.16,
+        "rank": 4,
+        "roe": 0.3802,
+        "momentum": 0.511,
+        "flags": []
+      },
+      {
+        "symbol": "CSCO",
+        "quantity": 42.454644,
+        "avg_cost": 57.7732,
+        "last_price": 64.82,
+        "value": 2751.91,
+        "weight_pct": 4.2985,
+        "pnl": 299.17,
+        "pnl_pct": 12.1974,
+        "rank": 5,
+        "roe": 0.36,
+        "momentum": 0.4982,
+        "flags": []
+      },
+      {
+        "symbol": "AVGO",
+        "quantity": 7.502705,
+        "avg_cost": 333.3669,
+        "last_price": 367.85,
+        "value": 2759.87,
+        "weight_pct": 4.3109,
+        "pnl": 258.72,
+        "pnl_pct": 10.3439,
+        "rank": 6,
+        "roe": 0.3522,
+        "momentum": 0.4845,
+        "flags": []
+      },
+      {
+        "symbol": "TSM",
+        "quantity": 10.041443,
+        "avg_cost": 252.0191,
+        "last_price": 271.94,
+        "value": 2730.67,
+        "weight_pct": 4.2653,
+        "pnl": 200.03,
+        "pnl_pct": 7.9045,
+        "rank": 7,
+        "roe": 0.3604,
+        "momentum": 0.4701,
+        "flags": []
+      },
+      {
+        "symbol": "LIN",
+        "quantity": 5.871585,
+        "avg_cost": 431.3333,
+        "last_price": 454.31,
+        "value": 2667.52,
+        "weight_pct": 4.1667,
+        "pnl": 134.91,
+        "pnl_pct": 5.3269,
+        "rank": 8,
+        "roe": 0.3731,
+        "momentum": 0.4557,
+        "flags": []
+      },
+      {
+        "symbol": "LLY",
+        "quantity": 3.173879,
+        "avg_cost": 787.6981,
+        "last_price": 812.06,
+        "value": 2577.38,
+        "weight_pct": 4.0259,
+        "pnl": 77.32,
+        "pnl_pct": 3.0928,
+        "rank": 9,
+        "roe": 0.375,
+        "momentum": 0.4415,
+        "flags": []
+      },
+      {
+        "symbol": "UNP",
+        "quantity": 10.239854,
+        "avg_cost": 237.4311,
+        "last_price": 241.23,
+        "value": 2470.16,
+        "weight_pct": 3.8584,
+        "pnl": 38.9,
+        "pnl_pct": 1.6,
+        "rank": 10,
+        "roe": 0.3605,
+        "momentum": 0.4282,
+        "flags": []
+      },
+      {
+        "symbol": "TJX",
+        "quantity": 18.683572,
+        "avg_cost": 124.861,
+        "last_price": 126.19,
+        "value": 2357.68,
+        "weight_pct": 3.6827,
+        "pnl": 24.83,
+        "pnl_pct": 1.0644,
+        "rank": 11,
+        "roe": 0.3392,
+        "momentum": 0.416,
+        "flags": []
+      },
+      {
+        "symbol": "AMD",
+        "quantity": 10.543535,
+        "avg_cost": 210.5298,
+        "last_price": 213.62,
+        "value": 2252.31,
+        "weight_pct": 3.5181,
+        "pnl": 32.58,
+        "pnl_pct": 1.4678,
+        "rank": 12,
+        "roe": 0.3269,
+        "momentum": 0.4053,
+        "flags": []
+      },
+      {
+        "symbol": "ADBE",
+        "quantity": 6.103373,
+        "avg_cost": 345.9653,
+        "last_price": 354.83,
+        "value": 2165.66,
+        "weight_pct": 3.3828,
+        "pnl": 54.1,
+        "pnl_pct": 2.5623,
+        "rank": 13,
+        "roe": 0.3311,
+        "momentum": 0.3963,
+        "flags": []
+      },
+      {
+        "symbol": "CRM",
+        "quantity": 7.060917,
+        "avg_cost": 287.1534,
+        "last_price": 298.44,
+        "value": 2107.26,
+        "weight_pct": 3.2916,
+        "pnl": 79.69,
+        "pnl_pct": 3.9305,
+        "rank": 14,
+        "roe": 0.3443,
+        "momentum": 0.3892,
+        "flags": []
+      },
+      {
+        "symbol": "NOW",
+        "quantity": 2.006182,
+        "avg_cost": 988.2774,
+        "last_price": 1038.56,
+        "value": 2083.54,
+        "weight_pct": 3.2545,
+        "pnl": 100.88,
+        "pnl_pct": 5.0879,
+        "rank": 15,
+        "roe": 0.3504,
+        "momentum": 0.3839,
+        "flags": []
+      },
+      {
+        "symbol": "AMAT",
+        "quantity": 10.621505,
+        "avg_cost": 186.9662,
+        "last_price": 197.44,
+        "value": 2097.11,
+        "weight_pct": 3.2757,
+        "pnl": 111.25,
+        "pnl_pct": 5.602,
+        "rank": 16,
+        "roe": 0.3402,
+        "momentum": 0.3804,
+        "flags": []
+      },
+      {
+        "symbol": "LRCX",
+        "quantity": 14.94562,
+        "avg_cost": 136.5243,
+        "last_price": 143.62,
+        "value": 2146.49,
+        "weight_pct": 3.3528,
+        "pnl": 106.05,
+        "pnl_pct": 5.1974,
+        "rank": 17,
+        "roe": 0.3192,
+        "momentum": 0.3784,
+        "flags": []
+      },
+      {
+        "symbol": "QCOM",
+        "quantity": 12.49007,
+        "avg_cost": 171.6753,
+        "last_price": 178.24,
+        "value": 2226.23,
+        "weight_pct": 3.4774,
+        "pnl": 81.99,
+        "pnl_pct": 3.8239,
+        "rank": 18,
+        "roe": null,
+        "momentum": 0.3776,
+        "flags": [
+          "no_roe"
+        ]
+      },
+      {
+        "symbol": "TXN",
+        "quantity": 12.258651,
+        "avg_cost": 186.754,
+        "last_price": 189.87,
+        "value": 2327.55,
+        "weight_pct": 3.6357,
+        "pnl": 38.2,
+        "pnl_pct": 1.6685,
+        "rank": 19,
+        "roe": 0.3027,
+        "momentum": 0.3777,
+        "flags": []
+      },
+      {
+        "symbol": "INTU",
+        "quantity": 3.520741,
+        "avg_cost": 699.0659,
+        "last_price": 692.84,
+        "value": 2439.31,
+        "weight_pct": 3.8102,
+        "pnl": -21.92,
+        "pnl_pct": -0.8906,
+        "rank": 20,
+        "roe": 0.3148,
+        "momentum": 0.3781,
+        "flags": []
+      },
+      {
+        "symbol": "ISRG",
+        "quantity": 4.743473,
+        "avg_cost": 556.1874,
+        "last_price": 537.41,
+        "value": 2549.19,
+        "weight_pct": 3.9819,
+        "pnl": -89.07,
+        "pnl_pct": -3.3761,
+        "rank": 21,
+        "roe": 0.3244,
+        "momentum": 0.3785,
+        "flags": []
+      },
+      {
+        "symbol": "KLAC",
+        "quantity": 2.353594,
+        "avg_cost": 1187.1192,
+        "last_price": 1123.86,
+        "value": 2645.11,
+        "weight_pct": 4.1317,
+        "pnl": -148.89,
+        "pnl_pct": -5.3288,
+        "rank": 22,
+        "roe": 0.319,
+        "momentum": 0.3784,
+        "flags": []
+      },
+      {
+        "symbol": "ASML",
+        "quantity": 2.958302,
+        "avg_cost": 981.2567,
+        "last_price": 918.26,
+        "value": 2716.49,
+        "weight_pct": 4.2432,
+        "pnl": -186.36,
+        "pnl_pct": -6.42,
+        "rank": 23,
+        "roe": null,
+        "momentum": 0.3773,
+        "flags": [
+          "no_roe"
+        ]
+      },
+      {
+        "symbol": "ORCL",
+        "quantity": 11.601128,
+        "avg_cost": 254.1185,
+        "last_price": 237.52,
+        "value": 2755.5,
+        "weight_pct": 4.3041,
+        "pnl": -192.56,
+        "pnl_pct": -6.5318,
+        "rank": 24,
+        "roe": 0.2805,
+        "momentum": 0.3748,
+        "flags": []
+      },
+      {
+        "symbol": "PANW",
+        "quantity": 12.54581,
+        "avg_cost": 233.3206,
+        "last_price": 219.82,
+        "value": 2757.82,
+        "weight_pct": 4.3077,
+        "pnl": -169.38,
+        "pnl_pct": -5.7863,
+        "rank": 25,
+        "roe": 0.2753,
+        "momentum": 0.3708,
+        "flags": []
+      }
+    ],
+    "next_rebalance_date": "2026-12-01",
+    "last_rebalance": {
+      "date": "2026-11-02",
+      "bought": [
+        {
+          "symbol": "PANW",
+          "side": "buy",
+          "quantity": 10.842,
+          "price": 215.84,
+          "client_order_id": "v2-hold-20261102-1-PANW"
+        },
+        {
+          "symbol": "ORCL",
+          "side": "buy",
+          "quantity": 10.36,
+          "price": 229.18,
+          "client_order_id": "v2-hold-20261102-2-ORCL"
+        },
+        {
+          "symbol": "ASML",
+          "side": "buy",
+          "quantity": 2.66,
+          "price": 890.11,
+          "client_order_id": "v2-hold-20261102-3-ASML"
+        },
+        {
+          "symbol": "KLAC",
+          "side": "buy",
+          "quantity": 2.15,
+          "price": 1084.22,
+          "client_order_id": "v2-hold-20261102-4-KLAC"
+        }
+      ],
+      "sold": [
+        {
+          "symbol": "HD",
+          "side": "sell",
+          "quantity": 5.3,
+          "price": 407.82,
+          "client_order_id": "v2-hold-20261102-5-HD"
+        },
+        {
+          "symbol": "PG",
+          "side": "sell",
+          "quantity": 13.9,
+          "price": 161.44,
+          "client_order_id": "v2-hold-20261102-6-PG"
+        },
+        {
+          "symbol": "ABT",
+          "side": "sell",
+          "quantity": 17.4,
+          "price": 126.18,
+          "client_order_id": "v2-hold-20261102-7-ABT"
+        }
+      ],
+      "unfilled": [
+        {
+          "symbol": "MSFT",
+          "side": "buy",
+          "quantity": 0.12,
+          "reason": "Remainder below broker minimum notional"
+        }
+      ],
+      "notes": [
+        "Retained 21 holdings within the keep-rank threshold of 40.",
+        "ASML and QCOM retained with missing ROE; momentum ranks remain eligible.",
+        "Cash retained after a small rebalance remainder could not be filled."
+      ]
+    },
+    "ranking": [
+      {
+        "rank": 1,
+        "symbol": "MSFT",
+        "weight_pct": 4,
+        "roe": 0.39,
+        "momentum": 0.54,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 2,
+        "symbol": "NVDA",
+        "weight_pct": 4,
+        "roe": 0.401,
+        "momentum": 0.5321,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 3,
+        "symbol": "AAPL",
+        "weight_pct": 4,
+        "roe": 0.3982,
+        "momentum": 0.5223,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 4,
+        "symbol": "GOOGL",
+        "weight_pct": 4,
+        "roe": 0.3802,
+        "momentum": 0.511,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 5,
+        "symbol": "CSCO",
+        "weight_pct": 4,
+        "roe": 0.36,
+        "momentum": 0.4982,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 6,
+        "symbol": "AVGO",
+        "weight_pct": 4,
+        "roe": 0.3522,
+        "momentum": 0.4845,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 7,
+        "symbol": "TSM",
+        "weight_pct": 4,
+        "roe": 0.3604,
+        "momentum": 0.4701,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 8,
+        "symbol": "LIN",
+        "weight_pct": 4,
+        "roe": 0.3731,
+        "momentum": 0.4557,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 9,
+        "symbol": "LLY",
+        "weight_pct": 4,
+        "roe": 0.375,
+        "momentum": 0.4415,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 10,
+        "symbol": "UNP",
+        "weight_pct": 4,
+        "roe": 0.3605,
+        "momentum": 0.4282,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 11,
+        "symbol": "TJX",
+        "weight_pct": 4,
+        "roe": 0.3392,
+        "momentum": 0.416,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 12,
+        "symbol": "AMD",
+        "weight_pct": 4,
+        "roe": 0.3269,
+        "momentum": 0.4053,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 13,
+        "symbol": "ADBE",
+        "weight_pct": 4,
+        "roe": 0.3311,
+        "momentum": 0.3963,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 14,
+        "symbol": "CRM",
+        "weight_pct": 4,
+        "roe": 0.3443,
+        "momentum": 0.3892,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 15,
+        "symbol": "NOW",
+        "weight_pct": 4,
+        "roe": 0.3504,
+        "momentum": 0.3839,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 16,
+        "symbol": "AMAT",
+        "weight_pct": 4,
+        "roe": 0.3402,
+        "momentum": 0.3804,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 17,
+        "symbol": "LRCX",
+        "weight_pct": 4,
+        "roe": 0.3192,
+        "momentum": 0.3784,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 18,
+        "symbol": "QCOM",
+        "weight_pct": 4,
+        "roe": null,
+        "momentum": 0.3776,
+        "flags": [
+          "no_roe"
+        ],
+        "held": true
+      },
+      {
+        "rank": 19,
+        "symbol": "TXN",
+        "weight_pct": 4,
+        "roe": 0.3027,
+        "momentum": 0.3777,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 20,
+        "symbol": "INTU",
+        "weight_pct": 4,
+        "roe": 0.3148,
+        "momentum": 0.3781,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 21,
+        "symbol": "ISRG",
+        "weight_pct": 4,
+        "roe": 0.3244,
+        "momentum": 0.3785,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 22,
+        "symbol": "KLAC",
+        "weight_pct": 4,
+        "roe": 0.319,
+        "momentum": 0.3784,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 23,
+        "symbol": "ASML",
+        "weight_pct": 4,
+        "roe": null,
+        "momentum": 0.3773,
+        "flags": [
+          "no_roe"
+        ],
+        "held": true
+      },
+      {
+        "rank": 24,
+        "symbol": "ORCL",
+        "weight_pct": 4,
+        "roe": 0.2805,
+        "momentum": 0.3748,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 25,
+        "symbol": "PANW",
+        "weight_pct": 4,
+        "roe": 0.2753,
+        "momentum": 0.3708,
+        "flags": [],
+        "held": true
+      },
+      {
+        "rank": 26,
+        "symbol": "MU",
+        "weight_pct": 0,
+        "roe": 0.2851,
+        "momentum": 0.365,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 27,
+        "symbol": "SNPS",
+        "weight_pct": 0,
+        "roe": 0.2971,
+        "momentum": 0.3573,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 28,
+        "symbol": "CDNS",
+        "weight_pct": 0,
+        "roe": 0.2965,
+        "momentum": 0.3478,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 29,
+        "symbol": "ANET",
+        "weight_pct": 0,
+        "roe": 0.2801,
+        "momentum": 0.3366,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 30,
+        "symbol": "CRWD",
+        "weight_pct": 0,
+        "roe": 0.2592,
+        "momentum": 0.324,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 31,
+        "symbol": "FTNT",
+        "weight_pct": 0,
+        "roe": 0.2492,
+        "momentum": 0.3104,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 32,
+        "symbol": "TEAM",
+        "weight_pct": 0,
+        "roe": 0.2556,
+        "momentum": 0.2961,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 33,
+        "symbol": "DDOG",
+        "weight_pct": 0,
+        "roe": 0.2687,
+        "momentum": 0.2816,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 34,
+        "symbol": "NET",
+        "weight_pct": 0,
+        "roe": 0.2727,
+        "momentum": 0.2674,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 35,
+        "symbol": "ZS",
+        "weight_pct": 0,
+        "roe": 0.2601,
+        "momentum": 0.2539,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 36,
+        "symbol": "WDAY",
+        "weight_pct": 0,
+        "roe": 0.2388,
+        "momentum": 0.2416,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 37,
+        "symbol": "SHOP",
+        "weight_pct": 0,
+        "roe": 0.2245,
+        "momentum": 0.2307,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 38,
+        "symbol": "MELI",
+        "weight_pct": 0,
+        "roe": 0.2267,
+        "momentum": 0.2215,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 39,
+        "symbol": "UBER",
+        "weight_pct": 0,
+        "roe": 0.2395,
+        "momentum": 0.2141,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 40,
+        "symbol": "MCHP",
+        "weight_pct": 0,
+        "roe": 0.2474,
+        "momentum": 0.2086,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 41,
+        "symbol": "TER",
+        "weight_pct": 0,
+        "roe": 0.2394,
+        "momentum": 0.2048,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 42,
+        "symbol": "DE",
+        "weight_pct": 0,
+        "roe": 0.219,
+        "momentum": 0.2026,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 43,
+        "symbol": "CAT",
+        "weight_pct": 0,
+        "roe": 0.2013,
+        "momentum": 0.2017,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 44,
+        "symbol": "FAST",
+        "weight_pct": 0,
+        "roe": 0.1987,
+        "momentum": 0.2017,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 45,
+        "symbol": "WM",
+        "weight_pct": 0,
+        "roe": 0.2099,
+        "momentum": 0.2021,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 46,
+        "symbol": "ADI",
+        "weight_pct": 0,
+        "roe": 0.2208,
+        "momentum": 0.2026,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 47,
+        "symbol": "APD",
+        "weight_pct": 0,
+        "roe": 0.2176,
+        "momentum": 0.2025,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 48,
+        "symbol": "SHW",
+        "weight_pct": 0,
+        "roe": 0.1995,
+        "momentum": 0.2015,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 49,
+        "symbol": "ECL",
+        "weight_pct": 0,
+        "roe": 0.1794,
+        "momentum": 0.1993,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 50,
+        "symbol": "PG",
+        "weight_pct": 0,
+        "roe": 0.1719,
+        "momentum": 0.1955,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 51,
+        "symbol": "HD",
+        "weight_pct": 0,
+        "roe": 0.1803,
+        "momentum": 0.1899,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 52,
+        "symbol": "LOW",
+        "weight_pct": 0,
+        "roe": 0.193,
+        "momentum": 0.1825,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 53,
+        "symbol": "NKE",
+        "weight_pct": 0,
+        "roe": 0.1946,
+        "momentum": 0.1732,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 54,
+        "symbol": "ROP",
+        "weight_pct": 0,
+        "roe": 0.1798,
+        "momentum": 0.1623,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 55,
+        "symbol": "SBUX",
+        "weight_pct": 0,
+        "roe": 0.1585,
+        "momentum": 0.1498,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 56,
+        "symbol": "CMG",
+        "weight_pct": 0,
+        "roe": 0.1465,
+        "momentum": 0.1363,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 57,
+        "symbol": "MCD",
+        "weight_pct": 0,
+        "roe": 0.151,
+        "momentum": 0.1221,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 58,
+        "symbol": "ABT",
+        "weight_pct": 0,
+        "roe": 0.1642,
+        "momentum": 0.1076,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 59,
+        "symbol": "DHR",
+        "weight_pct": 0,
+        "roe": 0.1701,
+        "momentum": 0.0934,
+        "flags": [],
+        "held": false
+      },
+      {
+        "rank": 60,
+        "symbol": "TMO",
+        "weight_pct": 0,
+        "roe": 0.1596,
+        "momentum": 0.0797,
+        "flags": [],
+        "held": false
+      }
+    ]
+  },
+  "crypto": {
+    "enabled": true,
+    "positions": [
+      {
+        "pair": "BTC/USDT",
+        "quantity": 0.01574542,
+        "avg_cost": 85310.989492,
+        "last_price": 97425.15,
+        "value": 1534,
+        "pnl_pct": 14.2
+      },
+      {
+        "pair": "ETH/USDT",
+        "quantity": 0.49644464,
+        "avg_cost": 2996.141659,
+        "last_price": 3214.86,
+        "value": 1596,
+        "pnl_pct": 7.3
+      },
+      {
+        "pair": "SOL/USDT",
+        "quantity": 9.14809093,
+        "avg_cost": 190.378151,
+        "last_price": 181.24,
+        "value": 1658,
+        "pnl_pct": -4.8
+      },
+      {
+        "pair": "BNB/USDT",
+        "quantity": 2.63423898,
+        "avg_cost": 618.314394,
+        "last_price": 652.94,
+        "value": 1720,
+        "pnl_pct": 5.6
+      },
+      {
+        "pair": "XRP/USDT",
+        "quantity": 832.71028037,
+        "avg_cost": 2.185904,
+        "last_price": 2.14,
+        "value": 1782,
+        "pnl_pct": -2.1
+      },
+      {
+        "pair": "LINK/USDT",
+        "quantity": 99.83757445,
+        "avg_cost": 16.882998,
+        "last_price": null,
+        "value": null,
+        "pnl_pct": null
+      }
+    ],
+    "universe": [
+      {
+        "pair": "BTC/USDT",
+        "state": "bull",
+        "days_since_flip": 2,
+        "held": true,
+        "volume_rank": 1
+      },
+      {
+        "pair": "ETH/USDT",
+        "state": "bull",
+        "days_since_flip": 5,
+        "held": true,
+        "volume_rank": 2
+      },
+      {
+        "pair": "SOL/USDT",
+        "state": "bull",
+        "days_since_flip": 8,
+        "held": true,
+        "volume_rank": 3
+      },
+      {
+        "pair": "BNB/USDT",
+        "state": "bull",
+        "days_since_flip": 11,
+        "held": true,
+        "volume_rank": 4
+      },
+      {
+        "pair": "XRP/USDT",
+        "state": "bull",
+        "days_since_flip": 14,
+        "held": true,
+        "volume_rank": 5
+      },
+      {
+        "pair": "LINK/USDT",
+        "state": "bull",
+        "days_since_flip": 17,
+        "held": true,
+        "volume_rank": 6
+      },
+      {
+        "pair": "ADA/USDT",
+        "state": "bear",
+        "days_since_flip": 20,
+        "held": false,
+        "volume_rank": 7
+      },
+      {
+        "pair": "AVAX/USDT",
+        "state": "bear",
+        "days_since_flip": 23,
+        "held": false,
+        "volume_rank": 8
+      },
+      {
+        "pair": "DOGE/USDT",
+        "state": "bear",
+        "days_since_flip": 2,
+        "held": false,
+        "volume_rank": 9
+      },
+      {
+        "pair": "DOT/USDT",
+        "state": "bull",
+        "days_since_flip": 5,
+        "held": false,
+        "volume_rank": 10
+      },
+      {
+        "pair": "LTC/USDT",
+        "state": "bear",
+        "days_since_flip": 8,
+        "held": false,
+        "volume_rank": 11
+      },
+      {
+        "pair": "BCH/USDT",
+        "state": "bear",
+        "days_since_flip": 11,
+        "held": false,
+        "volume_rank": 12
+      },
+      {
+        "pair": "NEAR/USDT",
+        "state": "bull",
+        "days_since_flip": 14,
+        "held": false,
+        "volume_rank": 13
+      },
+      {
+        "pair": "ATOM/USDT",
+        "state": "bear",
+        "days_since_flip": 17,
+        "held": false,
+        "volume_rank": 14
+      },
+      {
+        "pair": "UNI/USDT",
+        "state": "bear",
+        "days_since_flip": 20,
+        "held": false,
+        "volume_rank": 15
+      },
+      {
+        "pair": "AAVE/USDT",
+        "state": "bull",
+        "days_since_flip": 23,
+        "held": false,
+        "volume_rank": 16
+      },
+      {
+        "pair": "SUI/USDT",
+        "state": "bear",
+        "days_since_flip": 2,
+        "held": false,
+        "volume_rank": 17
+      },
+      {
+        "pair": "INJ/USDT",
+        "state": "bear",
+        "days_since_flip": 5,
+        "held": false,
+        "volume_rank": 18
+      },
+      {
+        "pair": "APT/USDT",
+        "state": "bull",
+        "days_since_flip": null,
+        "held": false,
+        "volume_rank": 19
+      },
+      {
+        "pair": "FIL/USDT",
+        "state": null,
+        "days_since_flip": null,
+        "held": false,
+        "volume_rank": 20
+      }
+    ],
+    "last_run": {
+      "date": "2026-11-25",
+      "sells": [
+        {
+          "symbol": "AVAX/USDT",
+          "quantity": 22.5,
+          "price": 31.42,
+          "client_order_id": "v2-crypto-20261125-1-AVAX",
+          "fees": 0.707
+        }
+      ],
+      "buys": [
+        {
+          "symbol": "LINK/USDT",
+          "quantity": 88.4,
+          "price": 18.47,
+          "client_order_id": "v2-crypto-20261125-2-LINK",
+          "fees": 1.6327
+        }
+      ],
+      "skipped": {
+        "FIL/USDT": "Daily candles unavailable; retained prior holdings.",
+        "APT/USDT": "No new bullish transition.",
+        "ADA/USDT": "Bearish daily state."
+      },
+      "attempts": 1,
+      "universe_skipped": {
+        "count": 2,
+        "examples": {
+          "XYZ/USDT": "Young listing: not enough daily candles.",
+          "OLD/USDT": "Unsupported symbol."
+        }
+      },
+      "aborted_reason": null
+    }
+  },
+  "reports": {
+    "weekly": [
+      {
+        "week_start": "2026-11-16",
+        "week_end": "2026-11-20",
+        "generated_at": "2026-11-20T21:15:00Z",
+        "missed_opportunities": [
+          {
+            "symbol": "ANET",
+            "ret_5d": 0.142,
+            "had_thesis": true,
+            "held_hunt": true,
+            "held_hold": false,
+            "why_not": "held"
+          },
+          {
+            "symbol": "MU",
+            "ret_5d": -0.126,
+            "had_thesis": true,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "rejected:Forward contract-price expectations weakened"
+          },
+          {
+            "symbol": "AMAT",
+            "ret_5d": 0.118,
+            "had_thesis": true,
+            "held_hunt": false,
+            "held_hold": true,
+            "why_not": "held"
+          },
+          {
+            "symbol": "LRCX",
+            "ret_5d": 0.109,
+            "had_thesis": true,
+            "held_hunt": false,
+            "held_hold": true,
+            "why_not": "held"
+          },
+          {
+            "symbol": "APP",
+            "ret_5d": 0.103,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "not_seen"
+          },
+          {
+            "symbol": "CRWD",
+            "ret_5d": 0.097,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "seen_not_chosen"
+          },
+          {
+            "symbol": "NKE",
+            "ret_5d": -0.092,
+            "had_thesis": true,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "rejected:Demand confirmation was insufficient"
+          },
+          {
+            "symbol": "AVGO",
+            "ret_5d": 0.088,
+            "had_thesis": true,
+            "held_hunt": true,
+            "held_hold": true,
+            "why_not": "held"
+          },
+          {
+            "symbol": "SHOP",
+            "ret_5d": 0.081,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "seen_not_chosen"
+          },
+          {
+            "symbol": "PLTR",
+            "ret_5d": 0.078,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "not_seen"
+          },
+          {
+            "symbol": "NET",
+            "ret_5d": -0.074,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "seen_not_chosen"
+          },
+          {
+            "symbol": "TER",
+            "ret_5d": 0.069,
+            "had_thesis": true,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "thesis_waiting"
+          },
+          {
+            "symbol": "DDOG",
+            "ret_5d": 0.064,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "not_seen"
+          },
+          {
+            "symbol": "NVDA",
+            "ret_5d": 0.061,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": true,
+            "why_not": "held"
+          },
+          {
+            "symbol": "MCHP",
+            "ret_5d": -0.058,
+            "had_thesis": true,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "thesis_waiting"
+          },
+          {
+            "symbol": "SNPS",
+            "ret_5d": 0.053,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "seen_not_chosen"
+          },
+          {
+            "symbol": "TSM",
+            "ret_5d": 0.049,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": true,
+            "why_not": "held"
+          },
+          {
+            "symbol": "MELI",
+            "ret_5d": 0.046,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "not_seen"
+          },
+          {
+            "symbol": "DE",
+            "ret_5d": -0.042,
+            "had_thesis": true,
+            "held_hunt": false,
+            "held_hold": false,
+            "why_not": "rejected:Per-stock allocation limit reached"
+          },
+          {
+            "symbol": "PANW",
+            "ret_5d": 0.038,
+            "had_thesis": false,
+            "held_hunt": false,
+            "held_hold": true,
+            "why_not": "held"
+          }
+        ],
+        "opened": [
+          {
+            "id": 107,
+            "title": "Grid investment supports power-management orders"
+          }
+        ],
+        "closed": [
+          {
+            "id": 104,
+            "title": "Networking demand catches up with compute investment",
+            "return": 0.12
+          }
+        ],
+        "track_record": {
+          "count": 4,
+          "hit_rate": 0.5,
+          "mean_excess": -0.0075,
+          "by_conviction": {
+            "low": {
+              "count": 1,
+              "hit_rate": 0,
+              "mean_excess": -0.025
+            },
+            "medium": {
+              "count": 1,
+              "hit_rate": 1,
+              "mean_excess": 0.015
+            },
+            "high": {
+              "count": 2,
+              "hit_rate": 0.5,
+              "mean_excess": -0.01
+            }
+          }
+        },
+        "judge_spend_usd": 21.86,
+        "judge_runs": 15
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2026-11",
+        "sleeve": "crypto",
+        "return_pct": 5.5907,
+        "benchmark_return_pct": 0.9992,
+        "max_drawdown_pct": 4.0364
+      },
+      {
+        "month": "2026-11",
+        "sleeve": "hold",
+        "return_pct": 2.4384,
+        "benchmark_return_pct": 0.6943,
+        "max_drawdown_pct": 0
+      },
+      {
+        "month": "2026-11",
+        "sleeve": "hunt",
+        "return_pct": -1.7554,
+        "benchmark_return_pct": 0.3671,
+        "max_drawdown_pct": 1.8373
+      },
+      {
+        "month": "2026-10",
+        "sleeve": "crypto",
+        "return_pct": 8.7425,
+        "benchmark_return_pct": 11.4865,
+        "max_drawdown_pct": null
+      },
+      {
+        "month": "2026-10",
+        "sleeve": "hold",
+        "return_pct": 2.2171,
+        "benchmark_return_pct": 2.7689,
+        "max_drawdown_pct": 0.4432
+      },
+      {
+        "month": "2026-10",
+        "sleeve": "hunt",
+        "return_pct": 1.3305,
+        "benchmark_return_pct": 2.6803,
+        "max_drawdown_pct": 0.4557
+      },
+      {
+        "month": "2026-09",
+        "sleeve": "crypto",
+        "return_pct": -3.0211,
+        "benchmark_return_pct": -3.6152,
+        "max_drawdown_pct": 10.1354
+      },
+      {
+        "month": "2026-09",
+        "sleeve": "hold",
+        "return_pct": 1.625,
+        "benchmark_return_pct": 1.0713,
+        "max_drawdown_pct": 0.144
+      },
+      {
+        "month": "2026-09",
+        "sleeve": "hunt",
+        "return_pct": -1.9344,
+        "benchmark_return_pct": 0.5569,
+        "max_drawdown_pct": 2.2302
+      },
+      {
+        "month": "2026-08",
+        "sleeve": "crypto",
+        "return_pct": 1.1197,
+        "benchmark_return_pct": 0.6176,
+        "max_drawdown_pct": 0
+      },
+      {
+        "month": "2026-08",
+        "sleeve": "hold",
+        "return_pct": 0.2714,
+        "benchmark_return_pct": 0.1998,
+        "max_drawdown_pct": 0
+      },
+      {
+        "month": "2026-08",
+        "sleeve": "hunt",
+        "return_pct": -0.0267,
+        "benchmark_return_pct": 0.1629,
+        "max_drawdown_pct": 0.0295
+      }
+    ]
+  },
+  "settings": {
+    "enabled": true,
+    "fractional_shares": true,
+    "hold_share_pct": 60,
+    "hunt_share_pct": 25,
+    "crypto_share_pct": 15,
+    "flatten_legacy_on_launch": true,
+    "sec_user_agent": "mrmrktkt/2.0",
+    "sec_cik_fallbacks": {
+      "XOM": 34088
+    },
+    "hold": {
+      "enabled": true,
+      "size_group": 60,
+      "holdings": 25,
+      "keep_rank": 40,
+      "drift_low": 0.5,
+      "drift_high": 1.5,
+      "momentum_lookback_days": 252,
+      "momentum_skip_days": 21,
+      "max_fundamentals_age_days": 460,
+      "drawdown_pause_pct": 15,
+      "underperform_pause_pts": 5,
+      "underperform_after_days": 182
+    },
+    "hunt": {
+      "enabled": true,
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "run_times_et": [
+        "10:15",
+        "13:00",
+        "15:15"
+      ],
+      "daily_spend_cap_usd": 5,
+      "input_usd_per_mtok": 4,
+      "output_usd_per_mtok": 20,
+      "web_search_usd_per_use": 0.01,
+      "max_web_searches": 8,
+      "conviction_pct": {
+        "low": 1,
+        "medium": 2,
+        "high": 3
+      },
+      "max_thesis_pct": 5,
+      "max_stock_pct": 3,
+      "max_open_theses": 8,
+      "min_hold_days": 5,
+      "max_hold_days": 60,
+      "max_picks_per_scenario": 4,
+      "drawdown_pause_pct": 10,
+      "underperform_pause_pts": 5,
+      "underperform_after_days": 182
+    },
+    "crypto_swing": {
+      "enabled": true,
+      "mode": "paper",
+      "key_value": 2,
+      "atr_period": 10,
+      "heikin_ashi": true,
+      "min_candles": 365,
+      "universe_size": 20,
+      "min_history_days": 180,
+      "max_positions": 10,
+      "slot_pct": 10,
+      "cost_bps": 10,
+      "run_after_utc": "00:05",
+      "missing_data_exit_days": 3,
+      "drawdown_pause_pct": 20,
+      "underperform_pause_pts": 5,
+      "underperform_after_days": 182
+    }
+  },
+  "system": {
+    "regime": null,
+    "vix": null,
+    "market_phase": "AFTER_HOURS",
+    "trading_style": "auto",
+    "ml_status": "cold_start",
+    "ml_samples": 0,
+    "paused": false,
+    "mode": "paper",
+    "last_scan_time": null,
+    "symbols_scanned": 0,
+    "uptime_start": "2026-11-22T08:12:00Z",
+    "health": {
+      "disk": true,
+      "memory": true,
+      "internet": true,
+      "database": true,
+      "broker": true
+    },
+    "ml": {
+      "status": "cold_start",
+      "samples": 0,
+      "last_retrain": "Never",
+      "direction_trained": false,
+      "volatility_trained": false
+    },
+    "market": {
+      "regime_label": "Unknown",
+      "regime_score": null,
+      "vix": null,
+      "phase": "UNKNOWN",
+      "trading_style": "auto"
+    },
+    "info": {
+      "version": "v0.1.0",
+      "mode": "paper",
+      "uptime": "0h 0m",
+      "watchlist": {
+        "tier1": 50,
+        "tier2": 460
+      }
+    },
+    "crypto": {
+      "ml_status": "cold_start",
+      "direction_trained": false,
+      "volatility_trained": false
+    }
+  },
+  "theses": [
+    {
+      "id": 110,
+      "proposal": {
+        "kind": "wait_for_trigger",
+        "title": "Demand confirmation in retail",
+        "story": "Foundry customers have increased spending on advanced packaging, but equipment orders have not yet confirmed the broader recovery. The thesis is that sustained improvement in leading-edge utilisation will reach deposition and etch suppliers before it appears in reported revenue.\n\nWait for evidence from customer guidance. A single bullish headline is insufficient: the demand signal must be supported by order commentary and a stable gross-margin outlook. The allocation stays in cash until the trigger is met.",
+        "scenarios": [
+          {
+            "name": "Orders broaden",
+            "description": "Capacity expansion spreads beyond the largest AI customers into memory and packaging.",
+            "picks": [
+              {
+                "symbol": "AMAT",
+                "reason": "Direct exposure to the catalyst with a liquid listed market."
+              },
+              {
+                "symbol": "LRCX",
+                "reason": "Diversifies execution risk while retaining exposure to the same demand driver."
+              }
+            ]
+          },
+          {
+            "name": "Services lead the recovery",
+            "description": "Customers improve existing-fab utilisation before committing to new equipment capacity.",
+            "picks": [
+              {
+                "symbol": "AMAT",
+                "reason": "Recurring service demand benefits as installed equipment utilisation rises."
+              }
+            ]
+          }
+        ],
+        "trigger": "A major foundry raises its next-quarter capital-spending outlook and both picks close above their 20-day highs.",
+        "deadline": "2026-12-11",
+        "proven_wrong_if": "The next two customer updates cut advanced-node utilisation or suppliers lower service-revenue guidance.",
+        "conviction": "low",
+        "holding_days": 30
+      },
+      "status": "rejected",
+      "active_scenario": null,
+      "opened_at": null,
+      "closed_at": null,
+      "renewed_until_day": null,
+      "run_id": 1110,
+      "created_at": "2026-11-23T15:20:00Z",
+      "updated_at": "2026-11-24T20:16:00Z",
+      "score": null,
+      "events": [
+        {
+          "id": 11002,
+          "thesis_id": 110,
+          "kind": "status",
+          "detail": {
+            "from": "waiting",
+            "to": "rejected"
+          },
+          "at": "2026-11-24T20:16:00Z"
+        },
+        {
+          "id": 11001,
+          "thesis_id": 110,
+          "kind": "created",
+          "detail": {
+            "status": "waiting",
+            "run_id": 1110
+          },
+          "at": "2026-11-23T15:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "proposal": {
+        "kind": "wait_for_trigger",
+        "title": "Semiconductor capacity meets a new demand cycle",
+        "story": "Foundry customers have increased spending on advanced packaging, but equipment orders have not yet confirmed the broader recovery. The thesis is that sustained improvement in leading-edge utilisation will reach deposition and etch suppliers before it appears in reported revenue.\n\nWait for evidence from customer guidance. A single bullish headline is insufficient: the demand signal must be supported by order commentary and a stable gross-margin outlook. The allocation stays in cash until the trigger is met.",
+        "scenarios": [
+          {
+            "name": "Orders broaden",
+            "description": "Capacity expansion spreads beyond the largest AI customers into memory and packaging.",
+            "picks": [
+              {
+                "symbol": "AMAT",
+                "reason": "Direct exposure to the catalyst with a liquid listed market."
+              },
+              {
+                "symbol": "LRCX",
+                "reason": "Diversifies execution risk while retaining exposure to the same demand driver."
+              }
+            ]
+          },
+          {
+            "name": "Services lead the recovery",
+            "description": "Customers improve existing-fab utilisation before committing to new equipment capacity.",
+            "picks": [
+              {
+                "symbol": "AMAT",
+                "reason": "Recurring service demand benefits as installed equipment utilisation rises."
+              }
+            ]
+          }
+        ],
+        "trigger": "A major foundry raises its next-quarter capital-spending outlook and both picks close above their 20-day highs.",
+        "deadline": "2026-12-11",
+        "proven_wrong_if": "The next two customer updates cut advanced-node utilisation or suppliers lower service-revenue guidance.",
+        "conviction": "high",
+        "holding_days": 30
+      },
+      "status": "waiting",
+      "active_scenario": null,
+      "opened_at": null,
+      "closed_at": null,
+      "renewed_until_day": null,
+      "run_id": 1109,
+      "created_at": "2026-11-24T15:20:00Z",
+      "updated_at": "2026-11-25T18:05:00Z",
+      "score": null,
+      "events": [
+        {
+          "id": 10902,
+          "thesis_id": 109,
+          "kind": "review",
+          "detail": {
+            "thesis_id": 109,
+            "verdict": "trigger_not_yet",
+            "scenario": null,
+            "reason": "The required confirmation has not arrived. Continue waiting within the deadline."
+          },
+          "at": "2026-11-25T18:05:00Z"
+        },
+        {
+          "id": 10901,
+          "thesis_id": 109,
+          "kind": "created",
+          "detail": {
+            "status": "waiting",
+            "run_id": 1109
+          },
+          "at": "2026-11-24T15:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "proposal": {
+        "kind": "wait_for_trigger",
+        "title": "Industrial chip demand improves as inventories clear",
+        "story": "Industrial customers are reducing excess chip inventories while order cancellations have slowed. A recovery in microcontroller demand could support both embedded-chip shipments and the test equipment used to qualify new devices.\n\nThe evidence remains mixed: improving distributor orders must be supported by customer utilisation and a stable margin outlook. Entry requires a confirmed order update rather than one favourable headline.",
+        "scenarios": [
+          {
+            "name": "Orders recover",
+            "description": "Industrial chip replenishment supports embedded-device shipments and semiconductor testing demand.",
+            "picks": [
+              {
+                "symbol": "TER",
+                "reason": "Semiconductor test equipment benefits as customers qualify and ramp new devices."
+              },
+              {
+                "symbol": "MCHP",
+                "reason": "Industrial microcontrollers benefit as customer inventory normalises."
+              }
+            ]
+          },
+          {
+            "name": "Embedded demand leads",
+            "description": "Customers replenish existing embedded designs before increasing test-equipment capacity.",
+            "picks": [
+              {
+                "symbol": "MCHP",
+                "reason": "Microcontroller shipments recover before new equipment investment."
+              }
+            ]
+          }
+        ],
+        "trigger": "An industry update shows two consecutive months of improving industrial chip orders and stable distributor inventory.",
+        "deadline": "2026-12-08",
+        "proven_wrong_if": "Distributor inventory rises again or either company cuts its industrial demand outlook.",
+        "conviction": "medium",
+        "holding_days": 20
+      },
+      "status": "waiting",
+      "active_scenario": null,
+      "opened_at": null,
+      "closed_at": null,
+      "renewed_until_day": null,
+      "run_id": 1108,
+      "created_at": "2026-11-23T15:20:00Z",
+      "updated_at": "2026-11-25T18:05:00Z",
+      "score": null,
+      "events": [
+        {
+          "id": 10802,
+          "thesis_id": 108,
+          "kind": "review",
+          "detail": {
+            "thesis_id": 108,
+            "verdict": "trigger_not_yet",
+            "scenario": null,
+            "reason": "The required confirmation has not arrived. Continue waiting within the deadline."
+          },
+          "at": "2026-11-25T18:05:00Z"
+        },
+        {
+          "id": 10801,
+          "thesis_id": 108,
+          "kind": "created",
+          "detail": {
+            "status": "waiting",
+            "run_id": 1108
+          },
+          "at": "2026-11-23T15:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "proposal": {
+        "kind": "enter_now",
+        "title": "Grid investment supports power-management orders",
+        "story": "Utility and data-centre customers are adding electrical capacity on longer procurement schedules. Backlog visibility gives power-management suppliers a route to earnings growth even if broader industrial production stays modest.\n\nThe position focuses on suppliers with diversified end markets and pricing discipline. The expected edge is a positive order-to-revenue conversion. Watch delivery lead times and cancellations for signs that demand was brought forward.",
+        "scenarios": [
+          {
+            "name": "Backlog converts",
+            "description": "Existing electrical backlog ships on schedule and quarterly margins remain stable.",
+            "picks": [
+              {
+                "symbol": "ETN",
+                "reason": "Direct exposure to the catalyst with a liquid listed market."
+              },
+              {
+                "symbol": "HUBB",
+                "reason": "Diversifies execution risk while retaining exposure to the same demand driver."
+              }
+            ]
+          }
+        ],
+        "trigger": "Enter after the next regular session opens with confirmed liquidity.",
+        "deadline": "2026-12-30",
+        "proven_wrong_if": "Backlog cancellations exceed new orders or management cuts the electrical segment margin outlook.",
+        "conviction": "high",
+        "holding_days": 30
+      },
+      "status": "open",
+      "active_scenario": "Backlog converts",
+      "opened_at": "2026-11-18T14:35:00Z",
+      "closed_at": null,
+      "renewed_until_day": null,
+      "run_id": 1107,
+      "created_at": "2026-11-17T15:20:00Z",
+      "updated_at": "2026-11-25T18:05:00Z",
+      "score": null,
+      "events": [
+        {
+          "id": 10706,
+          "thesis_id": 107,
+          "kind": "review",
+          "detail": {
+            "thesis_id": 107,
+            "verdict": "keep",
+            "scenario": "Backlog converts",
+            "reason": "Latest evidence remains consistent with the active scenario; maintain the position."
+          },
+          "at": "2026-11-25T18:05:00Z"
+        },
+        {
+          "id": 10705,
+          "thesis_id": 107,
+          "kind": "status",
+          "detail": {
+            "from": "pending_entry",
+            "to": "open",
+            "reason": "Entry orders filled.",
+            "active_scenario": "Backlog converts",
+            "opened_at": "2026-11-18T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-11-18T14:35:00Z"
+        },
+        {
+          "id": 10704,
+          "thesis_id": 107,
+          "kind": "fill",
+          "detail": {
+            "symbol": "HUBB",
+            "side": "buy",
+            "shares": 0.889185,
+            "average_price": 435.7,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-107-entry-HUBB"
+          },
+          "at": "2026-11-18T14:35:00Z"
+        },
+        {
+          "id": 10703,
+          "thesis_id": 107,
+          "kind": "fill",
+          "detail": {
+            "symbol": "ETN",
+            "side": "buy",
+            "shares": 1.112904,
+            "average_price": 346.12,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-107-entry-ETN"
+          },
+          "at": "2026-11-18T14:35:00Z"
+        },
+        {
+          "id": 10702,
+          "thesis_id": 107,
+          "kind": "entry_plan",
+          "detail": {
+            "orders": [
+              {
+                "symbol": "ETN",
+                "side": "buy",
+                "shares": 1.112904,
+                "client_order_id": "v2-hunt-107-entry-ETN"
+              },
+              {
+                "symbol": "HUBB",
+                "side": "buy",
+                "shares": 0.889185,
+                "client_order_id": "v2-hunt-107-entry-HUBB"
+              }
+            ]
+          },
+          "at": "2026-11-18T14:30:00Z"
+        },
+        {
+          "id": 10701,
+          "thesis_id": 107,
+          "kind": "created",
+          "detail": {
+            "status": "pending_entry",
+            "run_id": 1107
+          },
+          "at": "2026-11-17T15:20:00Z"
+        }
+      ],
+      "marked_return_pct": 3.5443,
+      "benchmark_return_pct": 1.18,
+      "relative_pts": 2.3643
+    },
+    {
+      "id": 106,
+      "proposal": {
+        "kind": "enter_now",
+        "title": "Cloud migration restores software operating leverage",
+        "story": "Enterprise customers are consolidating software spend around a smaller number of platforms. Renewal data and committed spending suggest workflow and cloud leaders may grow without a proportional increase in sales costs.\n\nThe thesis needs paid deployments to continue. The main risk is that optimisation savings offset new adoption. Position size reflects medium conviction because procurement decisions can shift across quarters.",
+        "scenarios": [
+          {
+            "name": "Paid adoption",
+            "description": "Cloud and workflow deployments expand at existing enterprise customers.",
+            "picks": [
+              {
+                "symbol": "MSFT",
+                "reason": "Direct exposure to the catalyst with a liquid listed market."
+              },
+              {
+                "symbol": "NOW",
+                "reason": "Diversifies execution risk while retaining exposure to the same demand driver."
+              }
+            ]
+          }
+        ],
+        "trigger": "Enter on the next liquid regular-session quote.",
+        "deadline": "2026-12-22",
+        "proven_wrong_if": "Committed contract growth slows below reported revenue growth or net retention deteriorates.",
+        "conviction": "medium",
+        "holding_days": 25
+      },
+      "status": "open",
+      "active_scenario": "Paid adoption",
+      "opened_at": "2026-11-13T14:35:00Z",
+      "closed_at": null,
+      "renewed_until_day": null,
+      "run_id": 1106,
+      "created_at": "2026-11-12T15:20:00Z",
+      "updated_at": "2026-11-25T18:05:00Z",
+      "score": null,
+      "events": [
+        {
+          "id": 10606,
+          "thesis_id": 106,
+          "kind": "review",
+          "detail": {
+            "thesis_id": 106,
+            "verdict": "keep",
+            "scenario": "Paid adoption",
+            "reason": "Latest evidence remains consistent with the active scenario; maintain the position."
+          },
+          "at": "2026-11-25T18:05:00Z"
+        },
+        {
+          "id": 10605,
+          "thesis_id": 106,
+          "kind": "status",
+          "detail": {
+            "from": "pending_entry",
+            "to": "open",
+            "reason": "Entry orders filled.",
+            "active_scenario": "Paid adoption",
+            "opened_at": "2026-11-13T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-11-13T14:35:00Z"
+        },
+        {
+          "id": 10604,
+          "thesis_id": 106,
+          "kind": "fill",
+          "detail": {
+            "symbol": "NOW",
+            "side": "buy",
+            "shares": 0.433292,
+            "average_price": 1004.12,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-106-entry-NOW"
+          },
+          "at": "2026-11-13T14:35:00Z"
+        },
+        {
+          "id": 10603,
+          "thesis_id": 106,
+          "kind": "fill",
+          "detail": {
+            "symbol": "MSFT",
+            "side": "buy",
+            "shares": 1.006306,
+            "average_price": 430.24,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-106-entry-MSFT"
+          },
+          "at": "2026-11-13T14:35:00Z"
+        },
+        {
+          "id": 10602,
+          "thesis_id": 106,
+          "kind": "entry_plan",
+          "detail": {
+            "orders": [
+              {
+                "symbol": "MSFT",
+                "side": "buy",
+                "shares": 1.006306,
+                "client_order_id": "v2-hunt-106-entry-MSFT"
+              },
+              {
+                "symbol": "NOW",
+                "side": "buy",
+                "shares": 0.433292,
+                "client_order_id": "v2-hunt-106-entry-NOW"
+              }
+            ]
+          },
+          "at": "2026-11-13T14:30:00Z"
+        },
+        {
+          "id": 10601,
+          "thesis_id": 106,
+          "kind": "created",
+          "detail": {
+            "status": "pending_entry",
+            "run_id": 1106
+          },
+          "at": "2026-11-12T15:20:00Z"
+        }
+      ],
+      "marked_return_pct": 3.683,
+      "benchmark_return_pct": 2.15,
+      "relative_pts": 1.533
+    },
+    {
+      "id": 105,
+      "proposal": {
+        "kind": "enter_now",
+        "title": "Medical procedures recover with stable reimbursement",
+        "story": "Procedure volumes are recovering across elective care as hospital staffing constraints ease. Installed surgical systems can generate recurring instrument revenue without requiring a new capital-spending cycle.\n\nNear-term valuation leaves limited room for an execution miss. This is a small position sized for low conviction. Reimbursement changes and hospital purchasing delays remain the most important risks to the expected recovery.",
+        "scenarios": [
+          {
+            "name": "Procedures recover",
+            "description": "Existing installed systems support a sustained rise in procedure volume.",
+            "picks": [
+              {
+                "symbol": "ISRG",
+                "reason": "Direct exposure to the catalyst with a liquid listed market."
+              }
+            ]
+          }
+        ],
+        "trigger": "Enter only while the spread remains within the execution limit.",
+        "deadline": "2026-12-28",
+        "proven_wrong_if": "Procedure growth falls below the lower outlook or reimbursement reduces instrument economics.",
+        "conviction": "low",
+        "holding_days": 35
+      },
+      "status": "open",
+      "active_scenario": "Procedures recover",
+      "opened_at": "2026-11-06T14:35:00Z",
+      "closed_at": null,
+      "renewed_until_day": null,
+      "run_id": 1105,
+      "created_at": "2026-11-05T15:20:00Z",
+      "updated_at": "2026-11-25T18:05:00Z",
+      "score": null,
+      "events": [
+        {
+          "id": 10505,
+          "thesis_id": 105,
+          "kind": "review",
+          "detail": {
+            "thesis_id": 105,
+            "verdict": "keep",
+            "scenario": "Procedures recover",
+            "reason": "Latest evidence remains consistent with the active scenario; maintain the position."
+          },
+          "at": "2026-11-25T18:05:00Z"
+        },
+        {
+          "id": 10504,
+          "thesis_id": 105,
+          "kind": "status",
+          "detail": {
+            "from": "pending_entry",
+            "to": "open",
+            "reason": "Entry orders filled.",
+            "active_scenario": "Procedures recover",
+            "opened_at": "2026-11-06T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-11-06T14:35:00Z"
+        },
+        {
+          "id": 10503,
+          "thesis_id": 105,
+          "kind": "fill",
+          "detail": {
+            "symbol": "ISRG",
+            "side": "buy",
+            "shares": 0.930388,
+            "average_price": 551.18,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-105-entry-ISRG"
+          },
+          "at": "2026-11-06T14:35:00Z"
+        },
+        {
+          "id": 10502,
+          "thesis_id": 105,
+          "kind": "entry_plan",
+          "detail": {
+            "orders": [
+              {
+                "symbol": "ISRG",
+                "side": "buy",
+                "shares": 0.930388,
+                "client_order_id": "v2-hunt-105-entry-ISRG"
+              }
+            ]
+          },
+          "at": "2026-11-06T14:30:00Z"
+        },
+        {
+          "id": 10501,
+          "thesis_id": 105,
+          "kind": "created",
+          "detail": {
+            "status": "pending_entry",
+            "run_id": 1105
+          },
+          "at": "2026-11-05T15:20:00Z"
+        }
+      ],
+      "marked_return_pct": -2.4983,
+      "benchmark_return_pct": 1.72,
+      "relative_pts": -4.2183
+    },
+    {
+      "id": 104,
+      "proposal": {
+        "kind": "enter_now",
+        "title": "Networking demand catches up with compute investment",
+        "story": "AI clusters require faster switching as deployment scales beyond initial training installations. The proposal targeted networking suppliers with evidence of higher-speed product adoption and improving customer order visibility.\n\nThe expected demand arrived during the holding period. Both picks benefited from customer deployment updates. The thesis closed at its planned deadline after the catalyst had been reflected in prices.",
+        "scenarios": [
+          {
+            "name": "Deployment broadens",
+            "description": "Higher-speed switching expands into more customer clusters.",
+            "picks": [
+              {
+                "symbol": "ANET",
+                "reason": "Direct exposure to the catalyst with a liquid listed market."
+              },
+              {
+                "symbol": "AVGO",
+                "reason": "Diversifies execution risk while retaining exposure to the same demand driver."
+              }
+            ]
+          }
+        ],
+        "trigger": "Enter at the next liquid regular-session quote.",
+        "deadline": "2026-11-20",
+        "proven_wrong_if": "Cloud customers defer high-speed network deployments or supplier order growth reverses.",
+        "conviction": "high",
+        "holding_days": 22
+      },
+      "status": "closed",
+      "active_scenario": "Deployment broadens",
+      "opened_at": "2026-10-21T14:35:00Z",
+      "closed_at": "2026-11-20T20:45:00Z",
+      "renewed_until_day": null,
+      "run_id": 1104,
+      "created_at": "2026-10-20T15:20:00Z",
+      "updated_at": "2026-11-20T21:05:00Z",
+      "score": {
+        "thesis_id": 104,
+        "return": 0.12,
+        "benchmark_return": 0.035,
+        "excess": 0.085,
+        "scenario_happened": true,
+        "days_held": 22
+      },
+      "events": [
+        {
+          "id": 10411,
+          "thesis_id": 104,
+          "kind": "score",
+          "detail": {
+            "thesis_id": 104,
+            "return": 0.12,
+            "benchmark_return": 0.035,
+            "excess": 0.085,
+            "scenario_happened": true,
+            "days_held": 22
+          },
+          "at": "2026-11-20T21:05:00Z"
+        },
+        {
+          "id": 10410,
+          "thesis_id": 104,
+          "kind": "status",
+          "detail": {
+            "from": "closing",
+            "to": "closed",
+            "reason": "Planned holding period completed; demand catalyst was reflected in prices.",
+            "active_scenario": "Deployment broadens",
+            "opened_at": "2026-10-21T14:35:00Z",
+            "closed_at": "2026-11-20T20:45:00Z",
+            "renewed_until_day": null
+          },
+          "at": "2026-11-20T20:45:00Z"
+        },
+        {
+          "id": 10409,
+          "thesis_id": 104,
+          "kind": "fill",
+          "detail": {
+            "symbol": "AVGO",
+            "side": "sell",
+            "shares": 4.2,
+            "average_price": 329.28,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-104-close-AVGO"
+          },
+          "at": "2026-11-20T20:45:00Z"
+        },
+        {
+          "id": 10408,
+          "thesis_id": 104,
+          "kind": "fill",
+          "detail": {
+            "symbol": "ANET",
+            "side": "sell",
+            "shares": 3.4,
+            "average_price": 280,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-104-close-ANET"
+          },
+          "at": "2026-11-20T20:45:00Z"
+        },
+        {
+          "id": 10406,
+          "thesis_id": 104,
+          "kind": "review",
+          "detail": {
+            "thesis_id": 104,
+            "verdict": "scenario_happened",
+            "scenario": "Deployment broadens",
+            "reason": "Planned holding period completed; demand catalyst was reflected in prices."
+          },
+          "at": "2026-11-20T20:45:00Z"
+        },
+        {
+          "id": 10407,
+          "thesis_id": 104,
+          "kind": "status",
+          "detail": {
+            "from": "open",
+            "to": "closing",
+            "reason": "Planned holding period completed; demand catalyst was reflected in prices.",
+            "active_scenario": "Deployment broadens",
+            "opened_at": "2026-10-21T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-11-20T20:40:00Z"
+        },
+        {
+          "id": 10405,
+          "thesis_id": 104,
+          "kind": "status",
+          "detail": {
+            "from": "pending_entry",
+            "to": "open",
+            "reason": "Entry orders filled.",
+            "active_scenario": "Deployment broadens",
+            "opened_at": "2026-10-21T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-10-21T14:35:00Z"
+        },
+        {
+          "id": 10404,
+          "thesis_id": 104,
+          "kind": "fill",
+          "detail": {
+            "symbol": "AVGO",
+            "side": "buy",
+            "shares": 4.2,
+            "average_price": 294,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-104-entry-AVGO"
+          },
+          "at": "2026-10-21T14:35:00Z"
+        },
+        {
+          "id": 10403,
+          "thesis_id": 104,
+          "kind": "fill",
+          "detail": {
+            "symbol": "ANET",
+            "side": "buy",
+            "shares": 3.4,
+            "average_price": 250,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-104-entry-ANET"
+          },
+          "at": "2026-10-21T14:35:00Z"
+        },
+        {
+          "id": 10402,
+          "thesis_id": 104,
+          "kind": "entry_plan",
+          "detail": {
+            "orders": [
+              {
+                "symbol": "ANET",
+                "side": "buy",
+                "shares": 3.4,
+                "client_order_id": "v2-hunt-104-entry-ANET"
+              },
+              {
+                "symbol": "AVGO",
+                "side": "buy",
+                "shares": 4.2,
+                "client_order_id": "v2-hunt-104-entry-AVGO"
+              }
+            ]
+          },
+          "at": "2026-10-21T14:30:00Z"
+        },
+        {
+          "id": 10401,
+          "thesis_id": 104,
+          "kind": "created",
+          "detail": {
+            "status": "pending_entry",
+            "run_id": 1104
+          },
+          "at": "2026-10-20T15:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "proposal": {
+        "kind": "wait_for_trigger",
+        "title": "Memory pricing recovery fails to sustain",
+        "story": "Contract memory prices improved while inventories appeared to normalise. The thesis waited for two successive price updates before taking a position in a producer with operating leverage to firmer pricing.\n\nAfter entry, customer inventory rebuilding slowed and forward price expectations weakened. A negative channel update met the invalidation condition. The position closed with a loss before its maximum holding period.",
+        "scenarios": [
+          {
+            "name": "Pricing recovers",
+            "description": "Sustained contract-price gains improve the producer's margin outlook.",
+            "picks": [
+              {
+                "symbol": "MU",
+                "reason": "Direct exposure to the catalyst with a liquid listed market."
+              }
+            ]
+          },
+          {
+            "name": "Equipment investment leads",
+            "description": "Foundry spending improves before memory contract pricing confirms a recovery.",
+            "picks": [
+              {
+                "symbol": "AMAT",
+                "reason": "Equipment orders provide a separate route to the capital-spending recovery."
+              }
+            ]
+          }
+        ],
+        "trigger": "Two consecutive contract-price updates are positive and inventory commentary improves.",
+        "deadline": "2026-11-20",
+        "proven_wrong_if": "Forward contract prices turn negative or customer inventory days rise materially.",
+        "conviction": "high",
+        "holding_days": 18
+      },
+      "status": "closed",
+      "active_scenario": "Pricing recovers",
+      "opened_at": "2026-10-21T14:35:00Z",
+      "closed_at": "2026-11-12T20:45:00Z",
+      "renewed_until_day": null,
+      "run_id": 1103,
+      "created_at": "2026-10-15T15:20:00Z",
+      "updated_at": "2026-11-12T21:05:00Z",
+      "score": {
+        "thesis_id": 103,
+        "return": -0.08,
+        "benchmark_return": 0.025,
+        "excess": -0.105,
+        "scenario_happened": false,
+        "days_held": 18
+      },
+      "events": [
+        {
+          "id": 10310,
+          "thesis_id": 103,
+          "kind": "score",
+          "detail": {
+            "thesis_id": 103,
+            "return": -0.08,
+            "benchmark_return": 0.025,
+            "excess": -0.105,
+            "scenario_happened": false,
+            "days_held": 18
+          },
+          "at": "2026-11-12T21:05:00Z"
+        },
+        {
+          "id": 10309,
+          "thesis_id": 103,
+          "kind": "status",
+          "detail": {
+            "from": "closing",
+            "to": "closed",
+            "reason": "Proven wrong: forward contract-price expectations turned negative.",
+            "active_scenario": "Pricing recovers",
+            "opened_at": "2026-10-21T14:35:00Z",
+            "closed_at": "2026-11-12T20:45:00Z",
+            "renewed_until_day": null
+          },
+          "at": "2026-11-12T20:45:00Z"
+        },
+        {
+          "id": 10308,
+          "thesis_id": 103,
+          "kind": "fill",
+          "detail": {
+            "symbol": "MU",
+            "side": "sell",
+            "shares": 3.4,
+            "average_price": 246.56,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-103-close-MU"
+          },
+          "at": "2026-11-12T20:45:00Z"
+        },
+        {
+          "id": 10306,
+          "thesis_id": 103,
+          "kind": "review",
+          "detail": {
+            "thesis_id": 103,
+            "verdict": "proven_wrong",
+            "scenario": "Pricing recovers",
+            "reason": "Proven wrong: forward contract-price expectations turned negative."
+          },
+          "at": "2026-11-12T20:45:00Z"
+        },
+        {
+          "id": 10307,
+          "thesis_id": 103,
+          "kind": "status",
+          "detail": {
+            "from": "open",
+            "to": "closing",
+            "reason": "Proven wrong: forward contract-price expectations turned negative.",
+            "active_scenario": "Pricing recovers",
+            "opened_at": "2026-10-21T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-11-12T20:40:00Z"
+        },
+        {
+          "id": 10305,
+          "thesis_id": 103,
+          "kind": "status",
+          "detail": {
+            "from": "pending_entry",
+            "to": "open",
+            "reason": "Entry orders filled.",
+            "active_scenario": "Pricing recovers",
+            "opened_at": "2026-10-21T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-10-21T14:35:00Z"
+        },
+        {
+          "id": 10304,
+          "thesis_id": 103,
+          "kind": "fill",
+          "detail": {
+            "symbol": "MU",
+            "side": "buy",
+            "shares": 3.4,
+            "average_price": 268,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-103-entry-MU"
+          },
+          "at": "2026-10-21T14:35:00Z"
+        },
+        {
+          "id": 10303,
+          "thesis_id": 103,
+          "kind": "entry_plan",
+          "detail": {
+            "orders": [
+              {
+                "symbol": "MU",
+                "side": "buy",
+                "shares": 3.4,
+                "client_order_id": "v2-hunt-103-entry-MU"
+              }
+            ]
+          },
+          "at": "2026-10-21T14:30:00Z"
+        },
+        {
+          "id": 10399,
+          "thesis_id": 103,
+          "kind": "status",
+          "detail": {
+            "from": "waiting",
+            "to": "pending_entry",
+            "reason": "Two consecutive updates confirmed the trigger.",
+            "active_scenario": "Pricing recovers",
+            "opened_at": null,
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-10-21T14:25:00Z"
+        },
+        {
+          "id": 10302,
+          "thesis_id": 103,
+          "kind": "review",
+          "detail": {
+            "thesis_id": 103,
+            "verdict": "scenario_happened",
+            "scenario": "Pricing recovers",
+            "reason": "Two consecutive updates confirmed the trigger."
+          },
+          "at": "2026-10-21T14:20:00Z"
+        },
+        {
+          "id": 10301,
+          "thesis_id": 103,
+          "kind": "created",
+          "detail": {
+            "status": "waiting",
+            "run_id": 1103
+          },
+          "at": "2026-10-15T15:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "proposal": {
+        "kind": "enter_now",
+        "title": "Domestic goods demand supports rail and discount retail",
+        "story": "Steady domestic goods demand supported rail shipments and off-price retail sales despite weaker consumer survey data. The thesis combined a freight carrier with a retailer that benefits when shoppers seek value.\n\nShipment and comparable-sales updates confirmed resilient demand through the holding period. The position closed on schedule with a modest gain ahead of its benchmark.",
+        "scenarios": [
+          {
+            "name": "Volumes persist",
+            "description": "Rail merchandise volumes and off-price comparable sales remain positive through the reporting window.",
+            "picks": [
+              {
+                "symbol": "UNP",
+                "reason": "Diversified merchandise and intermodal shipments track domestic goods demand."
+              },
+              {
+                "symbol": "TJX",
+                "reason": "Off-price retail sales benefit from consumers seeking value."
+              }
+            ]
+          }
+        ],
+        "trigger": "Enter on the next regular-session quote.",
+        "deadline": "2026-10-27",
+        "proven_wrong_if": "Rail merchandise volumes fall materially or off-price comparable sales turn negative alongside rising inventories.",
+        "conviction": "medium",
+        "holding_days": 20
+      },
+      "status": "closed",
+      "active_scenario": "Volumes persist",
+      "opened_at": "2026-09-29T14:35:00Z",
+      "closed_at": "2026-10-27T20:45:00Z",
+      "renewed_until_day": null,
+      "run_id": 1102,
+      "created_at": "2026-09-28T15:20:00Z",
+      "updated_at": "2026-10-27T21:05:00Z",
+      "score": {
+        "thesis_id": 102,
+        "return": 0.045,
+        "benchmark_return": 0.03,
+        "excess": 0.015,
+        "scenario_happened": true,
+        "days_held": 20
+      },
+      "events": [
+        {
+          "id": 10211,
+          "thesis_id": 102,
+          "kind": "score",
+          "detail": {
+            "thesis_id": 102,
+            "return": 0.045,
+            "benchmark_return": 0.03,
+            "excess": 0.015,
+            "scenario_happened": true,
+            "days_held": 20
+          },
+          "at": "2026-10-27T21:05:00Z"
+        },
+        {
+          "id": 10210,
+          "thesis_id": 102,
+          "kind": "status",
+          "detail": {
+            "from": "closing",
+            "to": "closed",
+            "reason": "Scheduled exit after the volume update confirmed the thesis.",
+            "active_scenario": "Volumes persist",
+            "opened_at": "2026-09-29T14:35:00Z",
+            "closed_at": "2026-10-27T20:45:00Z",
+            "renewed_until_day": null
+          },
+          "at": "2026-10-27T20:45:00Z"
+        },
+        {
+          "id": 10209,
+          "thesis_id": 102,
+          "kind": "fill",
+          "detail": {
+            "symbol": "TJX",
+            "side": "sell",
+            "shares": 4.2,
+            "average_price": 125.4,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-102-close-TJX"
+          },
+          "at": "2026-10-27T20:45:00Z"
+        },
+        {
+          "id": 10208,
+          "thesis_id": 102,
+          "kind": "fill",
+          "detail": {
+            "symbol": "UNP",
+            "side": "sell",
+            "shares": 3.4,
+            "average_price": 240.35,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-102-close-UNP"
+          },
+          "at": "2026-10-27T20:45:00Z"
+        },
+        {
+          "id": 10206,
+          "thesis_id": 102,
+          "kind": "review",
+          "detail": {
+            "thesis_id": 102,
+            "verdict": "scenario_happened",
+            "scenario": "Volumes persist",
+            "reason": "Scheduled exit after the volume update confirmed the thesis."
+          },
+          "at": "2026-10-27T20:45:00Z"
+        },
+        {
+          "id": 10207,
+          "thesis_id": 102,
+          "kind": "status",
+          "detail": {
+            "from": "open",
+            "to": "closing",
+            "reason": "Scheduled exit after the volume update confirmed the thesis.",
+            "active_scenario": "Volumes persist",
+            "opened_at": "2026-09-29T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-10-27T20:40:00Z"
+        },
+        {
+          "id": 10205,
+          "thesis_id": 102,
+          "kind": "status",
+          "detail": {
+            "from": "pending_entry",
+            "to": "open",
+            "reason": "Entry orders filled.",
+            "active_scenario": "Volumes persist",
+            "opened_at": "2026-09-29T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-09-29T14:35:00Z"
+        },
+        {
+          "id": 10204,
+          "thesis_id": 102,
+          "kind": "fill",
+          "detail": {
+            "symbol": "TJX",
+            "side": "buy",
+            "shares": 4.2,
+            "average_price": 120.0,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-102-entry-TJX"
+          },
+          "at": "2026-09-29T14:35:00Z"
+        },
+        {
+          "id": 10203,
+          "thesis_id": 102,
+          "kind": "fill",
+          "detail": {
+            "symbol": "UNP",
+            "side": "buy",
+            "shares": 3.4,
+            "average_price": 230.0,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-102-entry-UNP"
+          },
+          "at": "2026-09-29T14:35:00Z"
+        },
+        {
+          "id": 10202,
+          "thesis_id": 102,
+          "kind": "entry_plan",
+          "detail": {
+            "orders": [
+              {
+                "symbol": "UNP",
+                "side": "buy",
+                "shares": 3.4,
+                "client_order_id": "v2-hunt-102-entry-UNP"
+              },
+              {
+                "symbol": "TJX",
+                "side": "buy",
+                "shares": 4.2,
+                "client_order_id": "v2-hunt-102-entry-TJX"
+              }
+            ]
+          },
+          "at": "2026-09-29T14:30:00Z"
+        },
+        {
+          "id": 10201,
+          "thesis_id": 102,
+          "kind": "created",
+          "detail": {
+            "status": "pending_entry",
+            "run_id": 1102
+          },
+          "at": "2026-09-28T15:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "proposal": {
+        "kind": "enter_now",
+        "title": "Retail margin recovery meets weaker demand",
+        "story": "Lower freight costs and a cleaner inventory position created a possible margin-recovery catalyst. A small position was proposed while waiting for demand to stabilise across wholesale channels.\n\nPromotional activity remained higher than expected, and demand recovery did not materialise. The position exited at its deadline. The result supports keeping future inventory-led recovery ideas at lower conviction until sell-through improves.",
+        "scenarios": [
+          {
+            "name": "Margins recover",
+            "description": "Lower input costs improve gross margins without renewed discounting.",
+            "picks": [
+              {
+                "symbol": "NKE",
+                "reason": "Direct exposure to the catalyst with a liquid listed market."
+              }
+            ]
+          }
+        ],
+        "trigger": "Enter within the normal execution window.",
+        "deadline": "2026-10-02",
+        "proven_wrong_if": "Promotion intensity rises or wholesale orders decline despite lower inventory.",
+        "conviction": "low",
+        "holding_days": 15
+      },
+      "status": "closed",
+      "active_scenario": "Margins recover",
+      "opened_at": "2026-09-11T14:35:00Z",
+      "closed_at": "2026-10-02T20:45:00Z",
+      "renewed_until_day": null,
+      "run_id": 1101,
+      "created_at": "2026-09-10T15:20:00Z",
+      "updated_at": "2026-10-02T21:05:00Z",
+      "score": {
+        "thesis_id": 101,
+        "return": -0.035,
+        "benchmark_return": -0.01,
+        "excess": -0.025,
+        "scenario_happened": false,
+        "days_held": 15
+      },
+      "events": [
+        {
+          "id": 10109,
+          "thesis_id": 101,
+          "kind": "score",
+          "detail": {
+            "thesis_id": 101,
+            "return": -0.035,
+            "benchmark_return": -0.01,
+            "excess": -0.025,
+            "scenario_happened": false,
+            "days_held": 15
+          },
+          "at": "2026-10-02T21:05:00Z"
+        },
+        {
+          "id": 10108,
+          "thesis_id": 101,
+          "kind": "status",
+          "detail": {
+            "from": "closing",
+            "to": "closed",
+            "reason": "Deadline reached; demand recovery did not materialise.",
+            "active_scenario": "Margins recover",
+            "opened_at": "2026-09-11T14:35:00Z",
+            "closed_at": "2026-10-02T20:45:00Z",
+            "renewed_until_day": null
+          },
+          "at": "2026-10-02T20:45:00Z"
+        },
+        {
+          "id": 10107,
+          "thesis_id": 101,
+          "kind": "fill",
+          "detail": {
+            "symbol": "NKE",
+            "side": "sell",
+            "shares": 3.4,
+            "average_price": 293.36,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-101-close-NKE"
+          },
+          "at": "2026-10-02T20:45:00Z"
+        },
+        {
+          "id": 10105,
+          "thesis_id": 101,
+          "kind": "review",
+          "detail": {
+            "thesis_id": 101,
+            "verdict": "proven_wrong",
+            "scenario": "Margins recover",
+            "reason": "Deadline reached; demand recovery did not materialise."
+          },
+          "at": "2026-10-02T20:45:00Z"
+        },
+        {
+          "id": 10106,
+          "thesis_id": 101,
+          "kind": "status",
+          "detail": {
+            "from": "open",
+            "to": "closing",
+            "reason": "Deadline reached; demand recovery did not materialise.",
+            "active_scenario": "Margins recover",
+            "opened_at": "2026-09-11T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-10-02T20:40:00Z"
+        },
+        {
+          "id": 10104,
+          "thesis_id": 101,
+          "kind": "status",
+          "detail": {
+            "from": "pending_entry",
+            "to": "open",
+            "reason": "Entry orders filled.",
+            "active_scenario": "Margins recover",
+            "opened_at": "2026-09-11T14:35:00Z",
+            "closed_at": null,
+            "renewed_until_day": null
+          },
+          "at": "2026-09-11T14:35:00Z"
+        },
+        {
+          "id": 10103,
+          "thesis_id": 101,
+          "kind": "fill",
+          "detail": {
+            "symbol": "NKE",
+            "side": "buy",
+            "shares": 3.4,
+            "average_price": 304,
+            "fees": 0.12,
+            "client_order_id": "v2-hunt-101-entry-NKE"
+          },
+          "at": "2026-09-11T14:35:00Z"
+        },
+        {
+          "id": 10102,
+          "thesis_id": 101,
+          "kind": "entry_plan",
+          "detail": {
+            "orders": [
+              {
+                "symbol": "NKE",
+                "side": "buy",
+                "shares": 3.4,
+                "client_order_id": "v2-hunt-101-entry-NKE"
+              }
+            ]
+          },
+          "at": "2026-09-11T14:30:00Z"
+        },
+        {
+          "id": 10101,
+          "thesis_id": 101,
+          "kind": "created",
+          "detail": {
+            "status": "pending_entry",
+            "run_id": 1101
+          },
+          "at": "2026-09-10T15:20:00Z"
+        }
+      ]
+    }
+  ],
+  "judgeRuns": [
+    {
+      "id": 1213,
+      "at": "2026-11-25T20:15:00Z",
+      "ok": false,
+      "cost_usd": 0.29,
+      "usage": {
+        "input_tokens": 52500,
+        "output_tokens": 2000,
+        "web_searches": 4
+      },
+      "error": "Judge request timed out after 90 seconds. Existing theses continue through normal exit checks; no new proposal was accepted.",
+      "brief": "Review the open theses and check semiconductor order commentary."
+    },
+    {
+      "id": 1212,
+      "at": "2026-11-25T18:00:00Z",
+      "ok": true,
+      "cost_usd": 2.42,
+      "usage": {
+        "input_tokens": 350000,
+        "output_tokens": 48000,
+        "web_searches": 6
+      },
+      "error": null,
+      "brief": "AMAT and LRCX remain waiting for customer confirmation. Keep the electrical equipment and software theses; no trigger changed."
+    },
+    {
+      "id": 1211,
+      "at": "2026-11-25T15:15:00Z",
+      "ok": true,
+      "cost_usd": 2.03,
+      "usage": {
+        "input_tokens": 310000,
+        "output_tokens": 36500,
+        "web_searches": 6
+      },
+      "error": null,
+      "brief": "Review ETN, HUBB, MSFT, NOW and ISRG positions. Assess the industrial chip demand update without inferring a trigger from one headline."
+    },
+    {
+      "id": 1210,
+      "at": "2026-11-24T20:15:00Z",
+      "ok": true,
+      "cost_usd": 1.48,
+      "usage": {
+        "input_tokens": 220000,
+        "output_tokens": 27000,
+        "web_searches": 6
+      },
+      "error": null,
+      "brief": "Created a waiting semiconductor-capacity thesis for AMAT and LRCX."
+    },
+    {
+      "id": 1209,
+      "at": "2026-11-24T18:00:00Z",
+      "ok": true,
+      "cost_usd": 1.32,
+      "usage": {
+        "input_tokens": 205000,
+        "output_tokens": 22000,
+        "web_searches": 6
+      },
+      "error": null,
+      "brief": "Open-thesis review: catalysts and invalidation conditions remain unchanged."
+    }
+  ],
+  "missedOpportunities": {
+    "week_start": "2026-11-16",
+    "week_end": "2026-11-20",
+    "generated_at": "2026-11-20T21:15:00Z",
+    "missed_opportunities": [
+      {
+        "symbol": "ANET",
+        "ret_5d": 0.142,
+        "had_thesis": true,
+        "held_hunt": true,
+        "held_hold": false,
+        "why_not": "held"
+      },
+      {
+        "symbol": "MU",
+        "ret_5d": -0.126,
+        "had_thesis": true,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "rejected:Forward contract-price expectations weakened"
+      },
+      {
+        "symbol": "AMAT",
+        "ret_5d": 0.118,
+        "had_thesis": true,
+        "held_hunt": false,
+        "held_hold": true,
+        "why_not": "held"
+      },
+      {
+        "symbol": "LRCX",
+        "ret_5d": 0.109,
+        "had_thesis": true,
+        "held_hunt": false,
+        "held_hold": true,
+        "why_not": "held"
+      },
+      {
+        "symbol": "APP",
+        "ret_5d": 0.103,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "not_seen"
+      },
+      {
+        "symbol": "CRWD",
+        "ret_5d": 0.097,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "seen_not_chosen"
+      },
+      {
+        "symbol": "NKE",
+        "ret_5d": -0.092,
+        "had_thesis": true,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "rejected:Demand confirmation was insufficient"
+      },
+      {
+        "symbol": "AVGO",
+        "ret_5d": 0.088,
+        "had_thesis": true,
+        "held_hunt": true,
+        "held_hold": true,
+        "why_not": "held"
+      },
+      {
+        "symbol": "SHOP",
+        "ret_5d": 0.081,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "seen_not_chosen"
+      },
+      {
+        "symbol": "PLTR",
+        "ret_5d": 0.078,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "not_seen"
+      },
+      {
+        "symbol": "NET",
+        "ret_5d": -0.074,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "seen_not_chosen"
+      },
+      {
+        "symbol": "TER",
+        "ret_5d": 0.069,
+        "had_thesis": true,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "thesis_waiting"
+      },
+      {
+        "symbol": "DDOG",
+        "ret_5d": 0.064,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "not_seen"
+      },
+      {
+        "symbol": "NVDA",
+        "ret_5d": 0.061,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": true,
+        "why_not": "held"
+      },
+      {
+        "symbol": "MCHP",
+        "ret_5d": -0.058,
+        "had_thesis": true,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "thesis_waiting"
+      },
+      {
+        "symbol": "SNPS",
+        "ret_5d": 0.053,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "seen_not_chosen"
+      },
+      {
+        "symbol": "TSM",
+        "ret_5d": 0.049,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": true,
+        "why_not": "held"
+      },
+      {
+        "symbol": "MELI",
+        "ret_5d": 0.046,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "not_seen"
+      },
+      {
+        "symbol": "DE",
+        "ret_5d": -0.042,
+        "had_thesis": true,
+        "held_hunt": false,
+        "held_hold": false,
+        "why_not": "rejected:Per-stock allocation limit reached"
+      },
+      {
+        "symbol": "PANW",
+        "ret_5d": 0.038,
+        "had_thesis": false,
+        "held_hunt": false,
+        "held_hold": true,
+        "why_not": "held"
+      }
+    ],
+    "opened": [
+      {
+        "id": 107,
+        "title": "Grid investment supports power-management orders"
+      }
+    ],
+    "closed": [
+      {
+        "id": 104,
+        "title": "Networking demand catches up with compute investment",
+        "return": 0.12
+      }
+    ],
+    "track_record": {
+      "count": 4,
+      "hit_rate": 0.5,
+      "mean_excess": -0.0075,
+      "by_conviction": {
+        "low": {
+          "count": 1,
+          "hit_rate": 0,
+          "mean_excess": -0.025
+        },
+        "medium": {
+          "count": 1,
+          "hit_rate": 1,
+          "mean_excess": 0.015
+        },
+        "high": {
+          "count": 2,
+          "hit_rate": 0.5,
+          "mean_excess": -0.01
+        }
+      }
+    },
+    "judge_spend_usd": 21.86,
+    "judge_runs": 15
+  },
+  "activity": [
+    {
+      "at": "2026-11-25T00:05:18Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 1, sold 1.",
+      "detail": {
+        "run_id": "20261125",
+        "transactions": [],
+        "report": {
+          "date": "2026-11-25",
+          "sells": [
+            {
+              "symbol": "AVAX/USDT",
+              "quantity": 22.5,
+              "price": 31.42,
+              "client_order_id": "v2-crypto-20261125-1-AVAX",
+              "fees": 0.707
+            }
+          ],
+          "buys": [
+            {
+              "symbol": "LINK/USDT",
+              "quantity": 88.4,
+              "price": 18.47,
+              "client_order_id": "v2-crypto-20261125-2-LINK",
+              "fees": 1.6327
+            }
+          ],
+          "skipped": {
+            "FIL/USDT": "Daily candles unavailable; retained prior holdings.",
+            "APT/USDT": "No new bullish transition.",
+            "ADA/USDT": "Bearish daily state."
+          },
+          "aborted_reason": null
+        }
+      }
+    },
+    {
+      "at": "2026-11-24T20:16:00Z",
+      "sleeve": "hunt",
+      "kind": "rejected",
+      "text": "Thesis Demand confirmation in retail rejected: evidence remained below the entry threshold.",
+      "detail": {
+        "thesis_id": 100,
+        "kind": "status",
+        "detail": {
+          "from": "pending_entry",
+          "to": "rejected",
+          "reason": "Evidence remained below the entry threshold."
+        }
+      }
+    },
+    {
+      "at": "2026-11-20T20:45:00Z",
+      "sleeve": "hunt",
+      "kind": "closed",
+      "text": "Thesis Networking demand catches up with compute investment closed: planned holding period completed.",
+      "detail": {
+        "thesis_id": 104,
+        "kind": "status",
+        "detail": {
+          "from": "closing",
+          "to": "closed",
+          "reason": "Planned holding period completed."
+        }
+      }
+    },
+    {
+      "at": "2026-11-19T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 1, sold 2.",
+      "detail": {
+        "run_id": "20261119",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-11-18T14:35:00Z",
+      "sleeve": "hunt",
+      "kind": "opened",
+      "text": "Thesis Grid investment supports power-management orders opened.",
+      "detail": {
+        "thesis_id": 107,
+        "kind": "status",
+        "detail": {
+          "from": "pending_entry",
+          "to": "open",
+          "reason": "Entry orders filled."
+        }
+      }
+    },
+    {
+      "at": "2026-11-15T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 2, sold 1.",
+      "detail": {
+        "run_id": "20261115",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-11-13T14:35:00Z",
+      "sleeve": "hunt",
+      "kind": "opened",
+      "text": "Thesis Cloud migration restores software operating leverage opened.",
+      "detail": {
+        "thesis_id": 106
+      }
+    },
+    {
+      "at": "2026-11-12T20:45:00Z",
+      "sleeve": "hunt",
+      "kind": "closed",
+      "text": "Thesis Memory pricing recovery fails to sustain closed: forward contract-price expectations turned negative.",
+      "detail": {
+        "thesis_id": 103
+      }
+    },
+    {
+      "at": "2026-11-11T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 1, sold 1.",
+      "detail": {
+        "run_id": "20261111",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-11-07T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 2, sold 2.",
+      "detail": {
+        "run_id": "20261107",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-11-06T14:35:00Z",
+      "sleeve": "hunt",
+      "kind": "opened",
+      "text": "Thesis Medical procedures recover with stable reimbursement opened.",
+      "detail": {
+        "thesis_id": 105
+      }
+    },
+    {
+      "at": "2026-11-03T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 1, sold 1.",
+      "detail": {
+        "run_id": "20261103",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-11-02T15:04:00Z",
+      "sleeve": "hold",
+      "kind": "rebalance",
+      "text": "Monthly rebalance: bought 4, sold 3.",
+      "detail": {
+        "run_id": "20261102",
+        "transactions": [],
+        "report": {
+          "date": "2026-11-02",
+          "report": {
+            "fills": [
+              {
+                "symbol": "PANW",
+                "side": "buy",
+                "quantity": 10.842,
+                "price": 215.84,
+                "client_order_id": "v2-hold-20261102-1-PANW"
+              },
+              {
+                "symbol": "ORCL",
+                "side": "buy",
+                "quantity": 10.36,
+                "price": 229.18,
+                "client_order_id": "v2-hold-20261102-2-ORCL"
+              },
+              {
+                "symbol": "ASML",
+                "side": "buy",
+                "quantity": 2.66,
+                "price": 890.11,
+                "client_order_id": "v2-hold-20261102-3-ASML"
+              },
+              {
+                "symbol": "KLAC",
+                "side": "buy",
+                "quantity": 2.15,
+                "price": 1084.22,
+                "client_order_id": "v2-hold-20261102-4-KLAC"
+              },
+              {
+                "symbol": "HD",
+                "side": "sell",
+                "quantity": 5.3,
+                "price": 407.82,
+                "client_order_id": "v2-hold-20261102-5-HD"
+              },
+              {
+                "symbol": "PG",
+                "side": "sell",
+                "quantity": 13.9,
+                "price": 161.44,
+                "client_order_id": "v2-hold-20261102-6-PG"
+              },
+              {
+                "symbol": "ABT",
+                "side": "sell",
+                "quantity": 17.4,
+                "price": 126.18,
+                "client_order_id": "v2-hold-20261102-7-ABT"
+              }
+            ],
+            "unfilled": [
+              {
+                "symbol": "MSFT",
+                "side": "buy",
+                "quantity": 0.12,
+                "reason": "Remainder below broker minimum notional"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-10-30T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 2, sold 1.",
+      "detail": {
+        "run_id": "20261030",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-10-27T20:45:00Z",
+      "sleeve": "hunt",
+      "kind": "closed",
+      "text": "Thesis Domestic goods demand supports rail and discount retail closed: scheduled exit after the volume update.",
+      "detail": {
+        "thesis_id": 102
+      }
+    },
+    {
+      "at": "2026-10-26T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 1, sold 2.",
+      "detail": {
+        "run_id": "20261026",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-10-22T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 2, sold 1.",
+      "detail": {
+        "run_id": "20261022",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-10-21T14:35:00Z",
+      "sleeve": "hunt",
+      "kind": "triggered",
+      "text": "Thesis Memory pricing recovery fails to sustain triggered: two contract-price updates confirmed the trigger.",
+      "detail": {
+        "thesis_id": 103
+      }
+    },
+    {
+      "at": "2026-10-18T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 1, sold 1.",
+      "detail": {
+        "run_id": "20261018",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-10-14T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 2, sold 2.",
+      "detail": {
+        "run_id": "20261014",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-10-10T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 1, sold 1.",
+      "detail": {
+        "run_id": "20261010",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-10-08T14:02:00Z",
+      "sleeve": "crypto",
+      "kind": "resumed",
+      "text": "Crypto sleeve resumed: manual.",
+      "detail": {
+        "sleeve": "crypto",
+        "reason": "manual"
+      }
+    },
+    {
+      "at": "2026-10-07T22:20:00Z",
+      "sleeve": "crypto",
+      "kind": "paused",
+      "text": "Crypto sleeve paused: manual.",
+      "detail": {
+        "sleeve": "crypto",
+        "reason": "manual"
+      }
+    },
+    {
+      "at": "2026-10-06T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 2, sold 1.",
+      "detail": {
+        "run_id": "20261006",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-10-02T20:45:00Z",
+      "sleeve": "hunt",
+      "kind": "closed",
+      "text": "Thesis Retail margin recovery meets weaker demand closed: deadline reached without demand recovery.",
+      "detail": {
+        "thesis_id": 101
+      }
+    },
+    {
+      "at": "2026-10-02T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 1, sold 2.",
+      "detail": {
+        "run_id": "20261002",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-10-01T14:46:00Z",
+      "sleeve": "hold",
+      "kind": "rebalance",
+      "text": "Monthly rebalance: bought 3, sold 2.",
+      "detail": {
+        "run_id": "20261001",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-09-28T00:05:12Z",
+      "sleeve": "crypto",
+      "kind": "daily_run",
+      "text": "Daily crypto run: bought 2, sold 1.",
+      "detail": {
+        "run_id": "20260928",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-09-01T14:32:00Z",
+      "sleeve": "hold",
+      "kind": "rebalance",
+      "text": "Monthly rebalance: bought 25, sold 0.",
+      "detail": {
+        "run_id": "20260901",
+        "transactions": [],
+        "report": null
+      }
+    },
+    {
+      "at": "2026-08-28T13:30:00Z",
+      "sleeve": null,
+      "kind": "launch",
+      "text": "The v2 bot launched.",
+      "detail": {
+        "started_at": "2026-08-28T13:30:00Z"
+      }
+    }
+  ]
+}

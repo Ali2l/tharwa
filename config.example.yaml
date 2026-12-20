@@ -1,0 +1,71 @@
+# Tharwa configuration
+# Copy to ~/.mrmrktkt/config.yaml and use a new, empty Alpaca paper account.
+# Enter your paper keys in the setup wizard. Never put live keys here.
+
+execution:
+  mode: paper
+
+broker:
+  type: alpaca
+  alpaca_paper: true
+
+dashboard:
+  host: "127.0.0.1"
+  port: 9000
+
+v2:
+  enabled: true
+  # Wait for an empty account instead of selling positions or cancelling orders.
+  flatten_legacy_on_launch: false
+
+  # These shares of the paper balance must add up to 100.
+  hold_share_pct: 60
+  hunt_share_pct: 25
+  crypto_share_pct: 15
+
+  hold:
+    enabled: true
+
+  crypto_swing:
+    enabled: true
+    mode: paper  # Crypto trades use simulated money.
+
+  hunt:
+    enabled: false  # Hunting uses the paid Anthropic API.
+    # model: "claude-opus-5-5"
+    # effort: "high"
+    # run_times_et: ["10:15", "13:00", "15:15"]  # New York time
+    # daily_spend_cap_usd: 5.0
+    # input_usd_per_mtok: 4.0
+    # output_usd_per_mtok: 20.0
+    # web_search_usd_per_use: 0.01
+    # max_web_searches: 8
+    # conviction_pct: {low: 1.0, medium: 2.0, high: 3.0}
+    # max_thesis_pct: 5.0
+    # max_stock_pct: 3.0
+    # max_open_theses: 8
+    # min_hold_days: 5
+    # max_hold_days: 60
+    # max_picks_per_scenario: 4
+    # drawdown_pause_pct: 10.0
+    # underperform_pause_pts: 5.0
+    # underperform_after_days: 182
+
+# To receive Telegram alerts, enable them here and enter the token and chat ID in setup.
+telegram:
+  enabled: false
+  # summary_time: "08:00"
+  # quiet_hours_start: "23:00"
+  # quiet_hours_end: "08:00"
+  # timezone: "Asia/Riyadh"
+
+# Slack alerts need MRMRKTKT_SLACK_BOT_TOKEN and MRMRKTKT_SLACK_CHANNEL_ID.
+slack:
+  enabled: false
+  # commands: true  # Also set MRMRKTKT_SLACK_APP_TOKEN and MRMRKTKT_SLACK_OWNER_USER_ID.
+  # channels:  # Topics you leave out use the default channel.
+  #   alerts: C0000000000
+  #   daily: C0000000000
+  #   hunting: C0000000000
+  #   hold: C0000000000
+  #   crypto: C0000000000

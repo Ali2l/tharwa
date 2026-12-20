@@ -1,0 +1,17 @@
+.pager { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3) var(--s-4); margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.pager-range { font-size: var(--fs-xs); color: var(--ink-2); }
+.pager-controls { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
+.pager-size { display: inline-flex; align-items: center; gap: var(--s-2); }
+.pager-steps { display: inline-flex; align-items: center; gap: var(--s-2); }
+.pager-btn { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--ink); background: var(--glass-2); box-shadow: 0 0 0 1px var(--line-2) inset; transition: background var(--dur-fast), transform var(--dur-fast) var(--ease-snap), opacity var(--dur-fast); }
+.pager-btn:hover { background: var(--glass-3); }
+.pager-btn:active { transform: scale(0.92); }
+.pager-btn[aria-disabled="true"] { opacity: 0.35; cursor: not-allowed; }
+.pager-btn[aria-disabled="true"]:hover { background: var(--glass-2); }
+.pager-page { min-width: 44px; text-align: center; font-size: var(--fs-xs); color: var(--ink); }
+.pager-page i { font-style: normal; margin: 0 3px; color: var(--ink-3); }
+@media (max-width: 640px) {
+  .pager { justify-content: center; }
+  .pager-range { width: 100%; text-align: center; }
+  .pager-controls { justify-content: center; }
+}

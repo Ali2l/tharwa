@@ -1,0 +1,9 @@
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; white-space: nowrap; transition: background var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast), filter var(--dur-fast); }
+.btn--sm { height: 30px; padding: 0 12px; font-size: 12px; }
+.btn--ghost { background: rgb(255 255 255 / 0.06); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15) inset; color: var(--ink); }
+.btn--ghost:hover { background: rgb(255 255 255 / 0.11); }
+.btn--solid { background: var(--grad-active); color: var(--on-light); box-shadow: var(--e-glow); }
+.btn--solid:hover { filter: brightness(1.06); }
+.btn--warn { background: var(--warn); color: var(--on-light); } .btn--warn:hover { filter: brightness(1.08); }
+.btn--up { background: var(--up); color: var(--on-light); } .btn--up:hover { filter: brightness(1.08); }
+.btn--danger { background: var(--down); color: var(--on-light); } .btn--danger:hover { filter: brightness(1.08); }

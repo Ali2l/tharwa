@@ -1,0 +1,4 @@
+.pagehead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; margin: var(--s-6) 0 var(--s-5); }
+.pagehead-title { font-size: clamp(36px, 5vw, 60px); line-height: 0.95; font-weight: 750; font-stretch: 92%; }
+.pagehead-meta { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); }
+.pagehead-actions { display: flex; gap: var(--s-2); }

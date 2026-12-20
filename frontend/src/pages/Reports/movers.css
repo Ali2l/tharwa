@@ -1,0 +1,40 @@
+/* The week's biggest movers (shared by Reports and Hunting). Tokens only. Classes start with .mv- */
+.mv { display: flex; flex-direction: column; }
+.mv-what { margin: var(--s-3) 0 0; max-width: 70ch; font-size: var(--fs-base); line-height: 1.5; color: var(--ink-2); }
+.mv-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-5); }
+@media (max-width: 767px) { .mv-figs { grid-template-columns: minmax(0, 1fr); } }
+.mv-fig { --f: var(--ink); --f-rgb: var(--white-rgb); display: flex; flex-direction: column; gap: 4px; padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: var(--glass-1); box-shadow: 0 0 0 1px var(--line) inset; border-left: 3px solid var(--f); }
+.mv-fig.is-owned { --f: var(--hold-ink); --f-rgb: var(--hold-rgb); }
+.mv-fig.is-rose { --f: var(--warn); --f-rgb: var(--warn-rgb); }
+.mv-fig.is-fell { --f: var(--up); --f-rgb: var(--up-rgb); }
+.mv-fig-n { font-size: var(--fs-stat); line-height: 1; font-weight: 700; color: var(--f); }
+.mv-fig-label { font-size: var(--fs-sm); font-weight: 650; color: var(--ink); }
+.mv-fig-hint { margin: 0; font-size: var(--fs-xs); line-height: 1.45; color: var(--ink-3); }
+.mv-why { margin-top: var(--s-5); }
+.mv-why ul { display: flex; flex-direction: column; gap: var(--s-2); margin-top: var(--s-3); max-width: 640px; }
+.mv-why-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) 32px; align-items: center; gap: var(--s-3); width: 100%; padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); text-align: left; font-size: var(--fs-sm); color: var(--ink); background: var(--glass-1); }
+button.mv-why-row { cursor: pointer; transition: background var(--dur-fast); }
+button.mv-why-row:hover { background: var(--glass-2); }
+.mv-why-row.is-on { background: rgb(var(--hunt-rgb) / 0.14); box-shadow: 0 0 0 1px rgb(var(--hunt-rgb) / 0.5) inset; }
+.mv-why-track { height: 6px; border-radius: var(--r-pill); background: var(--glass-2); overflow: hidden; }
+.mv-why-track i { display: block; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, rgb(var(--hunt-rgb) / 0.5), var(--hunt-ink)); }
+.mv-why-n { text-align: right; font-size: var(--fs-sm); color: var(--ink); }
+@media (max-width: 640px) { .mv-why-row { grid-template-columns: minmax(0, 1fr) 90px 28px; } }
+.mv-context { margin: var(--s-5) 0 0; font-size: var(--fs-sm); font-weight: 550; color: var(--ink); }
+.mv-note { margin: var(--s-2) 0 0; max-width: 78ch; font-size: var(--fs-xs); line-height: 1.55; color: var(--ink-3); }
+.mv-all { display: inline-flex; align-items: center; gap: var(--s-2); align-self: flex-start; height: 36px; margin-top: var(--s-5); padding: 0 var(--s-4); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 650; color: var(--ink); background: var(--glass-2); box-shadow: 0 0 0 1px var(--line-2) inset; transition: background var(--dur-fast); }
+.mv-all:hover { background: var(--glass-3); }
+.mv-all-n { color: var(--ink-3); }
+.mv-all-chev { transition: transform var(--dur-med) var(--ease-out); }
+.mv-all[aria-expanded="true"] .mv-all-chev { transform: rotate(180deg); }
+.mv-list-wrap { overflow: hidden; }
+.mv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-8); margin-top: var(--s-4); }
+@media (max-width: 899px) { .mv-list { grid-template-columns: minmax(0, 1fr); } }
+.mv-row { display: grid; grid-template-columns: 64px 72px minmax(0, 1fr); align-items: center; gap: var(--s-3); min-height: 40px; border-bottom: 1px solid var(--line); }
+.mv-row-sym { font-weight: 650; color: var(--ink); }
+.mv-row-move { text-align: right; }
+.mv-row-why { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--fs-sm); color: var(--ink-2); }
+.mv-row-why i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.mv-row.is-owned .mv-row-why { color: var(--hold-ink); } .mv-row.is-owned .mv-row-why i { background: var(--hold); }
+.mv-row.is-missed .mv-row-why i { background: var(--warn); }
+.mv-row.is-avoided .mv-row-why i { background: var(--up); }

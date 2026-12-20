@@ -1,0 +1,6 @@
+.kit-body { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
+.kit-states { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+.kit-cap { margin-top: var(--s-2); }
+.kit-w { width: 240px; max-width: 100%; }
+.kit-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+@media (max-width: 1023px) { .kit-grid3 { grid-template-columns: 1fr; } }

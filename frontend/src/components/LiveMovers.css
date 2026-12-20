@@ -1,0 +1,13 @@
+/* Today's movers. Tokens only. */
+.lm-what { margin: var(--s-2) 0 var(--s-4); font-size: var(--fs-sm); color: var(--ink-2); }
+.lm-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--s-5) var(--s-8); }
+.lm-col-title { margin: 0 0 var(--s-2); }
+.lm-list { margin: 0; padding: 0; list-style: none; }
+.lm-row { display: grid; grid-template-columns: minmax(3.5em, auto) 1fr auto auto; align-items: baseline; gap: var(--s-3); padding: var(--s-2) 0; box-shadow: 0 -1px 0 var(--line) inset; }
+.lm-row:first-child { box-shadow: none; }
+.lm-sym { font-size: var(--fs-sm); color: var(--ink); }
+.lm-strat { font-size: var(--fs-xs); color: var(--ink-3); }
+.lm-row .lm-sym:only-child { grid-column: 1 / 3; }
+.lm-pct { justify-self: end; font-size: var(--fs-sm); }
+.lm-usd { min-width: 5.5em; text-align: right; font-size: var(--fs-xs); color: var(--ink-3); }
+@media (max-width: 480px) { .lm-row { grid-template-columns: minmax(3em, auto) 1fr auto; } .lm-usd { grid-column: 3; grid-row: 2; min-width: 0; } .lm-row .lm-strat { grid-column: 2; } }

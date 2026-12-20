@@ -1,0 +1,27 @@
+/* What trading costs (Reports and Overview). Tokens only. Classes start with .cs- */
+.cs { display: flex; flex-direction: column; }
+.cs-what { margin: var(--s-3) 0 0; max-width: 78ch; font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); }
+.cs-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-3) var(--s-8); margin-top: var(--s-5); }
+.cs-big { display: flex; flex-direction: column; gap: var(--s-2); }
+.cs-headline { margin: 0; font-size: var(--fs-md); line-height: 1.3; font-weight: 600; color: var(--ink); max-width: 36ch; }
+.cs-sub { margin: var(--s-3) 0 0; font-size: var(--fs-sm); color: var(--ink-3); }
+.cs-empty { margin-top: var(--s-5); padding: var(--s-5); border-radius: var(--r-md); background: repeating-linear-gradient(135deg, rgb(var(--white-rgb) / 0.025) 0 10px, transparent 10px 20px); box-shadow: 0 0 0 1px var(--line-2) inset; }
+.cs-empty p { margin: 0; font-size: var(--fs-base); line-height: 1.5; color: var(--ink); }
+.cs-empty .cs-sub { margin-top: var(--s-2); }
+.cs-strats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--s-3); margin-top: var(--s-5); }
+.cs-strat { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-4); border-radius: var(--r-md); background: var(--glass-1); box-shadow: 0 0 0 1px var(--line) inset; border-left: 3px solid var(--s); }
+.cs-strat b { font-size: var(--fs-num-md); color: var(--ink); }
+.cs-strat-sub { font-size: var(--fs-sm); color: var(--ink-2); }
+.cs-strat-n { font-size: var(--fs-xs); color: var(--ink-3); }
+.cs-paper { margin: var(--s-4) 0 0; font-size: var(--fs-sm); color: var(--ink-2); max-width: 78ch; }
+.cs-gaps { display: flex; flex-direction: column; gap: var(--s-2); margin-top: var(--s-5); }
+.cs-gaps ul { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.cs-gap { display: inline-flex; align-items: center; gap: var(--s-3); height: 30px; padding: 0 var(--s-3); border-radius: var(--r-pill); font-size: var(--fs-xs); background: var(--glass-2); box-shadow: 0 0 0 1px var(--line-2) inset; }
+.cs-gap b { color: var(--ink); }
+.cs .dt-wrap { margin-top: var(--s-5); }
+.cs-small { display: block; font-size: var(--fs-label); color: var(--ink-3); }
+.cs-none { font-size: var(--fs-xs); color: var(--ink-3); }
+.cs-note { margin: var(--s-4) 0 0; font-size: var(--fs-xs); color: var(--ink-3); }
+.cs--compact .cs-head { margin-top: var(--s-4); gap: var(--s-2) var(--s-6); }
+.cs--compact .cs-headline { font-size: var(--fs-base); }
+.bento > .rp-costs { grid-column: 1 / -1; order: 6; }

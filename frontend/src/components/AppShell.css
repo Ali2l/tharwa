@@ -1,0 +1,123 @@
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 8px 14px; border-radius: var(--r-pill); background: #fff; color: var(--on-light); font-weight: 600; }
+.skip:focus { left: 8px; }
+.shell-top { position: sticky; top: 0; z-index: var(--z-bar); isolation: isolate; /* nearly opaque: the page scrolling under the bar must never show through (a big title read through the logo) */ background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0.97), rgb(var(--bg-rgb) / 0.94)); backdrop-filter: blur(28px) saturate(1.3); -webkit-backdrop-filter: blur(28px) saturate(1.3); }
+.shell-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line-2), transparent); }
+.topbar { display: flex; align-items: center; flex-wrap: nowrap; gap: var(--s-4); max-width: var(--page-max); margin: 0 auto; padding: 12px var(--page-pad); }
+.brand { display: flex; align-items: center; gap: 12px; flex: none; }
+.brand-name { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.logo { position: relative; display: grid; place-items: center; width: 36px; height: 36px; }
+@property --orb-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.logo-orb { position: absolute; inset: 0; border-radius: 12px; background: conic-gradient(from var(--orb-angle), var(--hold), var(--hunt), var(--crypto), var(--up), var(--hold)); box-shadow: 0 0 24px rgb(var(--hunt-rgb) / 0.35); animation: orb-spin 9s linear infinite; transition: filter 700ms; }
+@keyframes orb-spin { to { --orb-angle: 360deg; } }
+.logo svg { position: relative; }
+.topnav > ul { display: flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: rgb(255 255 255 / 0.04); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08) inset; }
+.navlink { position: relative; display: flex; white-space: nowrap; align-items: center; gap: 8px; padding: 7px 14px; border-radius: var(--r-pill); font-size: 13px; font-weight: 550; color: var(--ink-2); transition: color var(--dur-fast); }
+.navlink:hover { color: var(--ink); }
+.navlink-label, .navlink-key { position: relative; z-index: 1; }
+.navlink-key { font-size: var(--fs-label); color: var(--ink-3); opacity: 0; transition: opacity var(--dur-fast); }
+.navlink:hover .navlink-key { opacity: 1; }
+.nav-hover { position: absolute; inset: 0; border-radius: var(--r-pill); background: rgb(255 255 255 / 0.08); }
+.navlink.is-active { color: var(--on-light); background: var(--grad-active); box-shadow: 0 0 24px rgb(var(--accent-rgb) / 0.35); }
+.navlink.is-active .navlink-key { display: none; }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; min-width: 0; }
+.search-btn { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 8px 0 14px; border-radius: var(--r-pill); font-size: 13px; color: var(--ink-3); background: rgb(255 255 255 / 0.04); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1) inset; transition: background var(--dur-fast), color var(--dur-fast); }
+.search-btn:hover { background: rgb(255 255 255 / 0.08); color: var(--ink); }
+.search-keys { display: flex; gap: 3px; }
+.botstate { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 14px 0 6px; border-radius: var(--r-pill); font-size: 12px; background: rgb(255 255 255 / 0.04); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08) inset; }
+.botstate-phase { display: inline; color: var(--ink-2); font-weight: 500; white-space: nowrap; }
+.botstate-health { display: inline-flex; align-items: center; gap: 7px; font-weight: 550; white-space: nowrap; color: var(--ink-2); }
+.botstate-health i { width: 7px; height: 7px; border-radius: 50%; background: var(--up); box-shadow: 0 0 8px var(--up); flex: none; }
+.botstate-health.is-bad { color: var(--warn); } .botstate-health.is-bad i { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+.botstate-health.is-unknown i { background: var(--ink-3); box-shadow: none; }
+.botstate-health-text { white-space: nowrap; }
+@media (max-width: 767px) { .botstate-health-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+.botstate-account { font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; color: var(--ink-2); box-shadow: 0 0 0 1px var(--line-2) inset; }
+.botstate-account.is-warn { color: var(--warn); box-shadow: 0 0 0 1px rgb(var(--warn-rgb) / 0.4) inset; }
+.botstate-account.is-down { color: var(--down); box-shadow: 0 0 0 1px rgb(var(--down-rgb) / 0.4) inset; }
+.pause-banner { overflow: hidden; background: repeating-linear-gradient(135deg, rgb(var(--warn-rgb) / 0.16) 0 14px, rgb(var(--warn-rgb) / 0.09) 14px 28px); box-shadow: 0 -1px 0 rgb(var(--warn-rgb) / 0.4) inset; }
+.pause-banner-in { display: flex; align-items: center; gap: 12px; max-width: var(--page-max); margin: 0 auto; padding: 8px var(--page-pad); font-size: 13px; color: var(--warn); }
+.pause-banner-in b { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 12px; }
+.pause-banner-in > span:not(.pause-glyph) { color: var(--ink); }
+.pause-banner-in .btn { margin-left: auto; }
+.pause-glyph { display: flex; }
+.mirror-banner { color: var(--warn); background: repeating-linear-gradient(135deg, rgb(var(--warn-rgb) / 0.2) 0 14px, rgb(var(--warn-rgb) / 0.12) 14px 28px); box-shadow: 0 -1px 0 rgb(var(--warn-rgb) / 0.45) inset, 0 1px 0 rgb(var(--warn-rgb) / 0.2); }
+.mirror-banner-in { display: flex; align-items: center; flex-wrap: wrap; gap: 2px var(--s-3); max-width: var(--page-max); margin: 0 auto; padding: 7px var(--page-pad); font-size: var(--fs-base); line-height: 1.4; }
+.mirror-banner-in b { font-weight: 700; color: var(--warn); }
+.mirror-banner-rest { color: var(--ink); }
+.mirror-banner-mark { display: inline-flex; align-self: center; filter: drop-shadow(0 0 6px rgb(var(--warn-rgb) / 0.6)); }
+@media (max-width: 767px) { .mirror-banner-in { font-size: var(--fs-sm); padding-top: 6px; padding-bottom: 6px; } }
+.nav-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); font-size: var(--fs-label); font-weight: 700; color: var(--on-light); background: var(--warn); box-shadow: 0 0 12px rgb(var(--warn-rgb) / 0.55); position: relative; z-index: 1; }
+.navlink.is-active .nav-badge { background: var(--on-light); color: var(--warn); box-shadow: none; }
+.dock-icon { position: relative; display: inline-flex; }
+.nav-badge--dock { position: absolute; top: -6px; left: 62%; min-width: 16px; height: 16px; padding: 0 4px; }
+.dock-item.is-active .nav-badge--dock { background: var(--on-light); color: var(--warn); }
+
+/* Navigation: bottom dock up to 1023, top bar from 1024. There is never a width without page navigation. */
+.dock { display: none; }
+.topnav { display: none; }
+.instruments { position: relative; z-index: var(--z-page); }
+.pause-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pause-chips span { padding: 2px 10px; border-radius: var(--r-pill); font-size: var(--fs-label); font-weight: 600; color: var(--ink); background: rgb(0 0 0 / 0.3); box-shadow: 0 0 0 1px rgb(var(--warn-rgb) / 0.35) inset; }
+/* THE TOP BAR (from 1024). The nav is the one part that shrinks; AppShell.jsx measures the real boxes and, when the pages do not fit, sets
+   these flags on .shell-top in a fixed order: search -> icon, market phase and account tag -> gone, status words -> dots, Pause -> icon, logo name -> hidden. Past that the last
+   pages fold into "More". Nothing here depends on the viewport width. */
+@media (min-width: 1024px) {
+  .topnav { display: block; flex: 1 1 0; min-width: 0; }
+  .topnav > ul { width: max-content; }
+  .navlink-key { display: none; }
+}
+.shell-top[data-c-search] .search-text, .shell-top[data-c-search] .search-keys { display: none; }
+.shell-top[data-c-search] .search-btn { width: 38px; padding: 0; justify-content: center; }
+.shell-top[data-c-phase] .botstate-phase, .shell-top[data-c-phase] .botstate-account { display: none; }
+.shell-top[data-c-status] .bs-chip, .shell-top[data-c-status] .botstate-phase, .shell-top[data-c-status] .botstate-account, .shell-top[data-c-status] .bs-view-text { display: none; }
+.shell-top[data-c-status] .bs-dotmark { display: inline-block; }
+.shell-top[data-c-status] .botstate { gap: 10px; padding: 0 14px; }
+.shell-top[data-c-status] .botstate-health-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.shell-top[data-c-pause] .pausebtn-text { display: none; }
+.shell-top[data-c-pause] .pausebtn { width: 38px; padding: 0; }
+.shell-top[data-c-brand] .brand-name { display: none; }
+.bs-chip { display: inline-flex; flex: none; }
+.bs-dotmark { display: none; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-3); }
+.bs-dotmark.is-up { background: var(--up); box-shadow: 0 0 10px var(--up); }
+.bs-dotmark.is-warn { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+.bs-viewwrap { align-items: center; }
+@media (pointer: coarse) { .bs-view { min-width: 32px; height: 32px; justify-content: center; } }
+.bs-view { cursor: pointer; border: 0; font-family: inherit; display: inline-flex; align-items: center; gap: 5px; flex: none; height: 22px; padding: 0 8px; border-radius: var(--r-pill); font-size: var(--fs-label); font-weight: 650; white-space: nowrap; color: var(--ink-2); background: var(--glass-2); box-shadow: 0 0 0 1px var(--line-2) inset; }
+.botstate { flex: none; white-space: nowrap; }
+.search-btn { flex: none; }
+.pausebtn { flex: none; }
+.navmore { position: relative; }
+.navmore-btn { gap: 6px; }
+.navmore-chev { position: relative; z-index: 1; opacity: 0.7; }
+.navmore-menu { position: absolute; z-index: var(--z-pop); right: 0; top: calc(100% + 12px); display: flex; flex-direction: column; gap: 2px; min-width: 190px; padding: 6px; border-radius: var(--r-md); background: var(--surface-2); box-shadow: var(--e-pop); }
+.navmore-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--r-sm); font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); transition: background var(--dur-fast), color var(--dur-fast); }
+.navmore-item:hover { background: var(--glass-2); color: var(--ink); }
+.navmore-item.is-active { color: var(--on-light); background: var(--grad-active); }
+.navmore-item .nav-badge { margin-left: auto; }
+@media (max-width: 1023px) {
+  /* with the lock chip a phone shows the status as dots (same as the narrowest desktop step), or the bar would be wider than the screen when the lock chip is there */
+  .botstate:has(.bs-view) .bs-chip, .bs-view-text { display: none; }
+  .botstate:has(.bs-view) .bs-dotmark { display: inline-block; }
+  .botstate:has(.bs-view) { gap: 10px; padding: 0 14px; }
+  .botstate:has(.bs-view) .botstate-health-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .search-text, .search-keys, .botstate-phase { display: none; }
+  .search-btn { width: 38px; padding: 0; justify-content: center; }
+  .botstate-account { display: none; }
+  .dock { position: fixed; z-index: var(--z-bar); left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; padding: 6px; max-width: 760px; margin: 0 auto; border-radius: 22px; background: rgb(var(--surface-rgb) / 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--e-pop); }
+  .dock-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0 6px; border-radius: 16px; font-size: var(--fs-label); font-weight: 600; color: var(--ink-3); transition: color var(--dur-fast), background var(--dur-fast); }
+  .dock-item.is-active { color: var(--on-light); background: var(--grad-active); }
+}
+@media (max-width: 640px) {
+  /* nine pages do not fit a phone: the dock slides sideways, each item keeps a thumb-sized width */
+  .dock { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .dock::-webkit-scrollbar { display: none; }
+  .dock-item { flex: 0 0 auto; min-width: 66px; scroll-snap-align: center; }
+}
+@media (max-width: 767px) {
+  .topbar { padding: 10px var(--page-pad); gap: var(--s-3); }
+  .brand-name { font-size: 19px; } .logo { width: 32px; height: 32px; }
+  .pausebtn-text { display: none; } .pausebtn { width: 38px; padding: 0; }
+  .pause-banner-in { padding: 8px var(--page-pad); }
+  .pause-chips { display: none; }
+}
+

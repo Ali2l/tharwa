@@ -1,0 +1,23 @@
+.aurora { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; z-index: 0; }
+.aurora-layer { position: absolute; inset: 0; transition: filter 1400ms var(--ease-out); }
+.aurora-canvas { position: absolute; inset: 0; }
+.aurora-fallback {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 80% at 78% 18%, rgb(162 31 208 / 0.75), transparent 60%),
+    radial-gradient(50% 70% at 95% 85%, rgb(166 84 0 / 0.7), transparent 60%),
+    radial-gradient(55% 75% at 45% 100%, rgb(11 108 82 / 0.7), transparent 60%),
+    radial-gradient(60% 90% at 30% 0%, rgb(44 61 240 / 0.8), transparent 60%),
+    var(--bg);
+}
+.aurora-scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(100deg, rgb(7 6 14 / 0.62) 0%, rgb(7 6 14 / 0.34) 42%, rgb(7 6 14 / 0) 72%),
+    linear-gradient(0deg, rgb(7 6 14 / 0.8) 0%, rgb(7 6 14 / 0.5) 24%, rgb(7 6 14 / 0) 46%);
+}
+
+/* one-colour variants: the fallback (before the shader paints, and in still frames) carries the strategy colour */
+.aurora--crypto .aurora-fallback { background: radial-gradient(60% 80% at 82% 12%, rgb(var(--crypto-rgb) / 0.5), transparent 60%), radial-gradient(50% 70% at 96% 90%, rgb(var(--crypto-rgb) / 0.28), transparent 60%), radial-gradient(55% 75% at 40% 100%, rgb(var(--hunt-rgb) / 0.12), transparent 60%), var(--bg); }
+.aurora--hold .aurora-fallback { background: radial-gradient(60% 80% at 82% 12%, rgb(var(--hold-rgb) / 0.5), transparent 60%), radial-gradient(50% 70% at 96% 90%, rgb(var(--hold-rgb) / 0.28), transparent 60%), var(--bg); }
+.aurora--hunt .aurora-fallback { background: radial-gradient(60% 80% at 82% 12%, rgb(var(--hunt-rgb) / 0.5), transparent 60%), radial-gradient(50% 70% at 96% 90%, rgb(var(--hunt-rgb) / 0.28), transparent 60%), var(--bg); }

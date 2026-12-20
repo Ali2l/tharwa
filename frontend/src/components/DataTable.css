@@ -1,0 +1,24 @@
+.dt-wrap { overflow: auto; border-radius: var(--r-sm); }
+.dt { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.dt th { position: sticky; top: 0; z-index: 1; padding: 0 var(--s-3); height: 34px; text-align: left; white-space: nowrap; font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); background: var(--surface); box-shadow: 0 1px 0 var(--line-2); }
+.dt-skel { padding: 10px var(--s-3); border-bottom: 1px solid var(--line); }
+.dt th.is-r, .dt td.is-r { text-align: right; }
+.dt th button { display: inline-flex; align-items: center; gap: 5px; text-transform: inherit; letter-spacing: inherit; font-weight: inherit; color: inherit; }
+.dt th button:hover { color: var(--ink); }
+.dt-arrow { font-size: 7px; opacity: 0; transition: opacity var(--dur-fast); }
+.dt-arrow.on { opacity: 1; color: var(--accent); }
+.dt th button:hover .dt-arrow { opacity: 0.6; }
+.dt td { height: 42px; padding: 0 var(--s-3); color: var(--ink); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.dt--dense td { height: 32px; font-size: var(--fs-xs); }
+.dt tbody tr { transition: background var(--dur-fast); }
+.dt tbody tr:hover { background: rgb(255 255 255 / 0.035); }
+.dt tbody tr.is-click { cursor: pointer; }
+.dt tbody tr:last-child td { border-bottom: 0; }
+.dt td.is-wrap { white-space: normal; min-width: 180px; line-height: 1.35; padding-top: 8px; padding-bottom: 8px; }
+.dt tbody tr.is-selected { background: rgb(var(--accent-rgb) / 0.09); box-shadow: 2px 0 0 var(--accent) inset; }
+.dt tbody tr.is-click:focus-visible { outline-offset: -2px; }
+.dt tfoot td { position: sticky; bottom: 0; height: 38px; padding: 0 var(--s-3); font-weight: 600; background: var(--surface); box-shadow: 0 -1px 0 var(--line-2); white-space: nowrap; }
+.dt-wrap--sticky .dt th:first-child, .dt-wrap--sticky .dt td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
+.dt-wrap--sticky .dt th:first-child { z-index: 2; }
+.dt-wrap--sticky .dt tbody tr:hover td:first-child { background: linear-gradient(rgb(var(--white-rgb) / 0.035), rgb(var(--white-rgb) / 0.035)), var(--surface); }
+.dt-wrap--sticky .dt tbody tr.is-selected td:first-child { background: linear-gradient(rgb(var(--accent-rgb) / 0.09), rgb(var(--accent-rgb) / 0.09)), var(--surface); box-shadow: 2px 0 0 var(--accent) inset, 1px 0 0 var(--line); }

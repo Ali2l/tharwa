@@ -1,0 +1,18 @@
+.clocks { display: flex; border-bottom: 1px solid var(--line); background: rgb(var(--surface-rgb) / 0.55); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.clocks::-webkit-scrollbar { display: none; }
+.clock { --pc: var(--ink-3); flex: 1 0 auto; min-width: 0; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: baseline; column-gap: var(--s-3); padding: 9px var(--s-5); border-right: 1px solid var(--line); scroll-snap-align: start; }
+.clock:last-child { border-right: 0; }
+.clock[data-phase="open"], .clock[data-phase="always"] { --pc: var(--up); }
+.clock[data-phase="pre"], .clock[data-phase="after"], .clock[data-phase="lunch"] { --pc: var(--warn); }
+.clock-city { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); }
+.clock-home { font-style: normal; font-size: var(--fs-label); letter-spacing: 0.08em; padding: 1px 5px; border-radius: 4px; color: var(--ink-3); box-shadow: 0 0 0 1px var(--line-2) inset; }
+.clock-time { justify-self: end; font-size: 15px; font-weight: 500; color: var(--ink); }
+.clock-phase { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--pc); }
+.phase-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 8px var(--pc); }
+.clock[data-phase="open"] .phase-dot, .clock[data-phase="always"] .phase-dot { animation: ping-soft 2.4s ease-in-out infinite; }
+@keyframes ping-soft { 50% { opacity: 0.35; } }
+.clock-next { justify-self: end; font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+/* compact below 1280: city, time and session dot only, so all five clocks fit. Phones swipe. */
+@media (max-width: 1279px) { .clock-next { display: none; } .clock { padding: 8px var(--s-4); } }
+@media (max-width: 767px) { .clocks { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } .clock { flex: 0 0 178px; } }
+.clock-city, .clock-phase { white-space: nowrap; }

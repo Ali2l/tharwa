@@ -1,0 +1,13 @@
+/* Telegram hints for controls that are switched off on a view-only device. Tokens only. */
+.cmd-wrap { display: inline-flex; flex: none; max-width: 100%; }
+.cmd-pop { position: fixed; z-index: var(--z-modal); width: min(340px, calc(100vw - 20px)); display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-md); background: var(--surface-2); box-shadow: var(--e-pop); color: var(--ink); animation: cmd-in var(--dur-fast) ease-out; }
+@keyframes cmd-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .cmd-pop { animation: none; } }
+.cmd-lead { margin: 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--ink-2); }
+.cmd-list { display: flex; flex-direction: column; gap: var(--s-2); }
+.cmd-line { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-width: 0; }
+.cmd-code { min-width: 0; padding: 6px 10px; border-radius: var(--r-xs); font-size: var(--fs-sm); color: var(--ink); background: var(--glass-2); box-shadow: 0 0 0 1px var(--line-2) inset; user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
+.cmd-copy { flex: none; min-width: 64px; height: 32px; padding: 0 var(--s-3); border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 650; color: var(--ink); background: var(--glass-2); box-shadow: 0 0 0 1px var(--line-2) inset; transition: background var(--dur-fast), color var(--dur-fast); }
+.cmd-copy:hover { background: var(--glass-3, var(--glass-2)); }
+.cmd-copy.is-done { color: var(--up); }
+@media (pointer: coarse) { .cmd-copy { height: 40px; } }

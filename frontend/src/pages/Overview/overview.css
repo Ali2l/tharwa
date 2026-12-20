@@ -1,0 +1,173 @@
+/* ---------- Hero ---------- */
+.ov-hero { display: flex; flex-direction: column; min-height: 400px; overflow: hidden; }
+.ov-hero-body { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; padding: var(--s-8); }
+.ov-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); }
+.ov-hero-label { color: rgb(var(--white-rgb) / 0.85); letter-spacing: 0.2em; font-size: var(--fs-xs); }
+.ov-hero-asof { margin-top: 4px; font-size: var(--fs-xs); color: rgb(var(--white-rgb) / 0.78); }
+.ov-hero .pill { background: rgb(var(--black-rgb) / 0.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.ov-hero-total { margin-top: var(--s-6); }
+.ov-hero-horizon { height: 84px; min-height: 84px; margin: auto calc(var(--s-8) * -1) 0; padding-top: var(--s-3); }
+.ov-hz-ping { transform-box: fill-box; transform-origin: center; opacity: 0.28; animation: hz-ping 2.4s ease-out infinite; }
+@keyframes hz-ping { 0% { transform: scale(0.45); opacity: 0.5; } 80%, 100% { transform: scale(1.35); opacity: 0; } }
+.ov-hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s-6); padding-top: var(--s-4); }
+.ov-hstat { min-width: 0; padding-left: var(--s-4); border-left: 1px solid rgb(var(--white-rgb) / 0.22); }
+.ov-hstat-label { color: rgb(var(--white-rgb) / 0.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-hstat-value { margin-top: 8px; }
+.ov-hstat-sub { margin-top: 6px; font-size: var(--fs-xs); color: rgb(var(--white-rgb) / 0.86); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-hstat:first-child .ov-hstat-label, .ov-hstat:first-child .ov-hstat-sub { white-space: normal; overflow: visible; text-overflow: clip; }
+.ov-hero .bn--lg { font-size: var(--fs-stat); }
+@media (max-width: 640px) {
+  /* on a phone the stats sit mid-hero, so they get their own dark backing (AA over any aurora frame, even in red) */
+  .ov-hero-stats { padding: var(--s-2) var(--s-4); border-radius: var(--r-md); background: rgb(var(--bg-rgb) / 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .ov-hero { min-height: 0; } .ov-hero-body { padding: var(--s-5); } .ov-hero-horizon { margin: var(--s-4) calc(var(--s-5) * -1) 0; height: 70px; }
+  .ov-hero-stats { grid-template-columns: 1fr; gap: 0; }
+  .ov-hstat { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 10px 0; border-left: 0; border-top: 1px solid rgb(var(--white-rgb) / 0.16); }
+  .ov-hstat-sub { white-space: normal; }
+  .ov-hstat-value { grid-row: 1 / span 2; grid-column: 2; margin: 0; } .ov-hstat-sub { margin: 0; }
+  
+}
+
+/* ---------- Allocation ---------- */
+.ov-alloc { display: flex; flex-direction: column; container-type: inline-size; }
+.ov-alloc-total { font-size: var(--fs-base); font-weight: 500; color: var(--ink-2); padding-top: 2px; }
+.ov-alloc-body { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-5); margin-top: var(--s-4); }
+.ov-alloc-list { display: grid; grid-template-columns: 1fr; gap: var(--s-2); width: 100%; }
+.ov-alloc-row { padding: 8px 10px; border-radius: var(--r-md); transition: background var(--dur-fast); }
+.ov-alloc-row.is-on { background: rgb(var(--s-rgb) / 0.1); }
+.ov-alloc-line { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.ov-alloc-id { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.ov-alloc-share { font-size: var(--fs-xs); color: var(--ink-2); }
+.ov-alloc-row .bn { margin-top: 4px; }
+.ov-alloc-bar { display: flex; height: 6px; margin-top: 8px; overflow: hidden; border-radius: 99px; background: rgb(var(--white-rgb) / 0.06); }
+.ov-alloc-bar span { height: 100%; background: var(--s-ink); }
+.ov-alloc-bar .is-cash { background: repeating-linear-gradient(45deg, rgb(var(--white-rgb) / 0.35) 0 1.5px, transparent 1.5px 4px); }
+.ov-alloc-cash { margin-top: 4px; font-size: var(--fs-label); color: var(--ink-3); }
+/* ring beside the list as soon as the tile is wide enough (about 380px), so the top row stays short and the strategy values reach the first screen */
+@container (min-width: 380px) { .ov-alloc-body { flex-direction: row; gap: var(--s-6); } .ov-alloc-list { flex: 1; min-width: 0; } }
+
+/* ---------- Strategy tiles ---------- */
+.ov-strat { position: relative; display: flex; flex-direction: column; overflow: hidden; }
+.ov-strat-wash { position: absolute; top: -96px; right: -64px; width: 288px; height: 224px; border-radius: 50%; pointer-events: none; opacity: 0.6; filter: blur(48px); background: radial-gradient(closest-side, rgb(var(--s-rgb) / 0.38), transparent); z-index: -1; }
+.ov-strat-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); }
+.ov-strat-id { min-width: 0; }
+.ov-strat-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ov-strat-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--s); box-shadow: 0 0 12px var(--s); flex: none; }
+.ov-strat-name { font-size: var(--fs-title); line-height: 1; font-weight: 700; color: var(--s-ink); }
+.ov-strat-name a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ov-strat-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s-3); }
+.ov-sring { position: relative; flex: none; }
+.ov-sring-num { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--fs-xs); font-weight: 600; }
+.ov-strat-main { position: relative; display: flex; flex: 1; flex-direction: column; margin-top: var(--s-4); }
+.ov-strat-left { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.ov-strat-foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s-3); margin-top: auto; padding-top: var(--s-5); }
+.ov-strat-foot > div { padding-left: var(--s-3); border-left: 1px solid var(--line-2); }
+.ov-strat-foot dt { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.ov-strat-foot dd { margin-top: 4px; font-size: var(--fs-sm); color: var(--ink); white-space: nowrap; }
+.ov-strat-foot dd b { font-weight: 650; }
+.ov-strat-value { line-height: 1; }
+.ov-strat-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s-3); margin-top: var(--s-4); }
+.ov-smetric-label { font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); line-height: 1.2; }
+.ov-smetric-value { margin-top: 6px; }
+.ov-strat-peak { font-size: var(--fs-num-sm); font-weight: 600; }
+.ov-strat-spark { margin-top: auto; padding-top: var(--s-4); }
+.ov-strat.is-linked { box-shadow: var(--e-tile), 0 0 0 1px rgb(var(--s-rgb) / 0.5) inset, 0 0 60px -10px rgb(var(--s-rgb) / 0.3) inset; }
+.ov-strat--wide .ov-strat-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s-8); align-items: stretch; }
+.ov-strat--wide .ov-strat-spark { padding-top: 0; display: flex; align-items: flex-end; }
+.ov-strat--wide .ov-strat-spark > div { flex: 1; }
+.ov-strat--wide .ov-strat-metrics { margin-top: var(--s-6); }
+@media (max-width: 1023px) { .ov-strat--wide .ov-strat-main { grid-template-columns: 1fr; gap: var(--s-4); } .ov-strat--wide .ov-strat-spark { padding-top: var(--s-4); } }
+@media (min-width: 1280px) and (max-width: 1499px) { .ov-strat:not(.ov-strat--wide) .ov-strat-metrics { grid-template-columns: 1fr 1fr; row-gap: var(--s-3); } }
+
+/* ---------- Performance ---------- */
+.ov-perf-controls { display: flex; gap: var(--s-2); flex-wrap: wrap; justify-content: flex-end; }
+.ov-perf-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: var(--s-4) 0 var(--s-2); }
+.ov-perf-date { min-width: 52px; margin-right: 6px; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-3); }
+.ov-perf-date.is-hover { color: var(--accent); }
+.ov-lg { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 10px; border-radius: var(--r-pill); font-size: var(--fs-xs); color: var(--ink); background: var(--glass-1); box-shadow: 0 0 0 1px var(--line) inset; transition: background var(--dur-fast); }
+.ov-lg:hover, .ov-lg.is-focus { background: var(--glass-3); }
+/* a line that is switched off keeps readable text (AA); "off" is shown by the strike-through and a hollow swatch */
+.ov-lg.is-off .ov-lg-label, .ov-lg.is-off .ov-lg-short { text-decoration: line-through; color: var(--ink-3); }
+.ov-lg.is-off .ov-lg-val { color: var(--ink-3); }
+.ov-lg.is-off .ov-lg-sw { background: transparent; box-shadow: 0 0 0 1.5px var(--c) inset; }
+.ov-lg-sw { width: 16px; height: 3px; border-radius: 3px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.ov-lg-sw.is-dashed { background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 7px); box-shadow: none; }
+/* a line with nothing to draw (no benchmark in market bars, a strategy switched off): a dim swatch, no strike-through (it is not hidden), nothing to press */
+.ov-lg.is-idle, .ov-lg.is-idle:hover { cursor: default; background: transparent; box-shadow: 0 0 0 1px var(--line) inset; }
+.ov-lg.is-idle .ov-lg-sw { opacity: 0.4; box-shadow: none; }
+.ov-lg.is-idle .ov-lg-val { color: var(--ink-3); }
+.ov-lg-label { color: var(--ink-2); font-weight: 500; }
+.ov-lg-short { display: none; color: var(--ink-2); font-weight: 500; }
+.ov-lg-val { font-weight: 500; min-width: 54px; text-align: right; }
+@media (max-width: 640px) { .ov-lg { padding: 0 9px 0 8px; gap: 6px; } .ov-lg-label { display: none; } .ov-lg-short { display: inline; } .ov-lg-val { min-width: 0; } }
+@media (pointer: coarse) { .ov-lg { height: 40px; } .ov-more-link { display: inline-flex; align-items: center; min-height: 40px; } }
+
+/* ---------- Market map ---------- */
+.ov-map-body { margin-top: var(--s-4); }
+/* the map tile fills its slot, so it ends level with the Hunting tile beside it when that one is the taller (no stocks yet) */
+.ov-map-slot { display: flex; flex-direction: column; }
+.ov-map-slot > * { flex: 1; }
+.ov-map-tile { display: flex; flex-direction: column; }
+.ov-map-body { display: flex; flex: 1; flex-direction: column; justify-content: center; }
+.ov-map-scale { display: inline-flex; }
+@media (max-width: 640px) { .ov-map-scale { display: none; } }
+
+/* ---------- Hunting glimpse ---------- */
+.ov-hunt-tile { display: flex; flex-direction: column; }
+.ov-more-link { font-size: var(--fs-xs); font-weight: 600; color: var(--hunt-ink); }
+.ov-more-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ov-idea-list { display: flex; flex-direction: column; gap: var(--s-3); margin-top: var(--s-4); }
+.ov-idea { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5); border-radius: var(--r-md); background: rgb(var(--hunt-rgb) / 0.06); box-shadow: 0 0 0 1px rgb(var(--hunt-rgb) / 0.2) inset; transition: background var(--dur-fast), transform var(--dur-fast) var(--ease-snap); }
+.ov-idea::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--hunt); box-shadow: 0 0 12px var(--hunt); }
+.ov-idea:hover { background: rgb(var(--hunt-rgb) / 0.12); transform: translateX(3px); }
+.ov-idea-main { min-width: 0; }
+.ov-idea-title { font-family: var(--font-display); font-variation-settings: "opsz" 36; font-size: var(--fs-subtitle); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.ov-idea-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ov-idea-picks { display: inline-flex; gap: 5px; }
+.ov-idea-since { font-size: var(--fs-label); color: var(--ink-3); }
+.ov-idea-fig { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+.ov-idea-rel { font-size: var(--fs-label); color: var(--ink-3); display: flex; gap: 5px; white-space: nowrap; }
+@media (max-width: 640px) { .ov-idea { flex-direction: column; align-items: flex-start; } .ov-idea-fig { flex-direction: row; align-items: baseline; gap: 10px; } }
+/* Hunting switched off: a dormant, unplugged mark in the tile's middle (static; the wash is the tile's own colour, faint) */
+.ov-hunt-off { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-2); padding: var(--s-6) var(--s-4) var(--s-4); text-align: center; }
+.ov-hunt-off::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(420px, 100%); height: 320px; translate: -50% -58%; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--hunt-rgb) / 0.12), transparent); pointer-events: none; }
+.ov-hunt-off > * { position: relative; }
+.ov-hunt-off-mark { display: grid; place-items: center; margin-bottom: var(--s-2); }
+.ov-hunt-off-mark svg { overflow: visible; filter: drop-shadow(0 0 12px rgb(var(--hunt-rgb) / 0.35)); }
+.ov-hunt-off-orbit { fill: none; stroke: rgb(var(--hunt-rgb) / 0.3); stroke-width: 1; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+.ov-hunt-off-ring { fill: rgb(var(--hunt-rgb) / 0.08); stroke: rgb(var(--hunt-rgb) / 0.6); stroke-width: 1.5; }
+.ov-hunt-off-bar { fill: none; stroke: var(--hunt-ink); stroke-width: 2.5; stroke-linecap: round; }
+.ov-hunt-off-title { font-family: var(--font-display); font-variation-settings: "opsz" 36; font-size: var(--fs-subtitle); font-weight: 600; letter-spacing: -0.01em; }
+.ov-hunt-off-cash { font-size: var(--fs-xs); color: var(--ink-3); }
+.ov-hunt-off-cash b { font-weight: 600; color: var(--hunt-ink); }
+/* the money Hunting keeps while off, as a figure: it is a quarter of the portfolio, not a footnote */
+.ov-hunt-off-fig { margin-top: var(--s-3); }
+.ov-hunt-off-fig .bn { color: var(--hunt-ink); filter: drop-shadow(0 0 22px rgb(var(--hunt-rgb) / 0.35)); }
+
+/* ---------- Activity ---------- */
+.ov-act-body { margin-top: var(--s-4); }
+@media (max-width: 640px) { .ov-perf .tile-head { flex-wrap: wrap; } .ov-perf-controls { justify-content: flex-start; } }
+@media (pointer: coarse) { .ov-perf .seg-btn { height: 36px; } }
+
+/* a strategy that is switched off: the light and the line fade, the words stay at full contrast */
+.ov-strat.is-off .ov-strat-wash { opacity: 0.12; }
+.ov-strat.is-off .ov-strat-spark { opacity: 0.4; }
+
+/* ---------- Needs-you strip (only while something is open) ---------- */
+.ov-strip { --c-base: 12; border-radius: var(--r-lg); background: linear-gradient(90deg, rgb(var(--warn-rgb) / 0.16), rgb(var(--warn-rgb) / 0.05) 55%, transparent), var(--tile-fill); box-shadow: var(--e-tile), 0 0 0 1px rgb(var(--warn-rgb) / 0.4) inset; }
+.ov-strip.is-urgent { background: repeating-linear-gradient(135deg, rgb(var(--warn-rgb) / 0.2) 0 14px, rgb(var(--warn-rgb) / 0.1) 14px 28px), var(--tile-fill); box-shadow: var(--e-tile), 0 0 0 1.5px rgb(var(--warn-rgb) / 0.8) inset, 0 0 40px -12px rgb(var(--warn-rgb) / 0.5); }
+.ov-strip-link { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-5); border-radius: inherit; transition: background var(--dur-fast); }
+.ov-strip-link:hover { background: rgb(var(--warn-rgb) / 0.08); }
+.ov-strip-bell { position: relative; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; color: var(--warn); background: rgb(var(--warn-rgb) / 0.14); box-shadow: 0 0 0 1px rgb(var(--warn-rgb) / 0.5) inset, 0 0 18px rgb(var(--warn-rgb) / 0.35); }
+.ov-strip-bell::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; box-shadow: 0 0 0 2px rgb(var(--warn-rgb) / 0.5); animation: ov-strip-ping 2.4s ease-out infinite; }
+@keyframes ov-strip-ping { 0% { transform: scale(1); opacity: 0.8; } 80%, 100% { transform: scale(1.7); opacity: 0; } }
+.ov-strip-text { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--s-3); min-width: 0; flex: 1; font-size: var(--fs-base); }
+.ov-strip-text b { font-family: var(--font-display); font-variation-settings: "opsz" 36; font-size: var(--fs-num-md); font-weight: 650; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; }
+.ov-strip-first { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.ov-strip-go { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 32px; padding: 0 var(--s-4); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 650; color: var(--on-light); background: var(--warn); transition: transform var(--dur-fast) var(--ease-snap); }
+.ov-strip-link:hover .ov-strip-go { transform: translateX(3px); }
+@media (max-width: 640px) {
+  .ov-strip-link { gap: var(--s-3); padding: var(--s-3); }
+  .ov-strip-text { flex-direction: column; align-items: flex-start; gap: 0; }
+  .ov-strip-first { max-width: 100%; }
+  .ov-strip-go { padding: 0 var(--s-3); }
+}

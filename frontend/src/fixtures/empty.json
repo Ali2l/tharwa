@@ -1,0 +1,234 @@
+{
+  "overview": {
+    "account_type": "paper",
+    "as_of": "2026-11-25T21:00:00Z",
+    "bot": {
+      "state": "running",
+      "market_phase": "AFTER_HOURS",
+      "v2_enabled": true
+    },
+    "total": {
+      "value": 100000,
+      "day_change": null,
+      "day_change_pct": null,
+      "return_pct_since_start": 0,
+      "benchmark_return_pct": null,
+      "started_at": "2026-11-25T20:55:00Z"
+    },
+    "sleeves": [
+      {
+        "name": "hold",
+        "enabled": true,
+        "state": "active",
+        "state_reason": "",
+        "value": 60000,
+        "cash": 60000,
+        "share_pct": 60,
+        "return_pct": null,
+        "benchmark_return_pct": null,
+        "relative_pts": null,
+        "drawdown_pct": null,
+        "positions_count": 0,
+        "sparkline": []
+      },
+      {
+        "name": "hunt",
+        "enabled": false,
+        "state": "active",
+        "state_reason": "",
+        "value": 25000,
+        "cash": 25000,
+        "share_pct": 25,
+        "return_pct": null,
+        "benchmark_return_pct": null,
+        "relative_pts": null,
+        "drawdown_pct": null,
+        "positions_count": 0,
+        "sparkline": []
+      },
+      {
+        "name": "crypto",
+        "enabled": false,
+        "state": "active",
+        "state_reason": "",
+        "value": 15000,
+        "cash": 15000,
+        "share_pct": 15,
+        "return_pct": null,
+        "benchmark_return_pct": null,
+        "relative_pts": null,
+        "drawdown_pct": null,
+        "positions_count": 0,
+        "sparkline": []
+      }
+    ]
+  },
+  "history": {
+    "points": []
+  },
+  "sleeveHistory": {
+    "hold": {
+      "name": "hold",
+      "points": []
+    },
+    "hunt": {
+      "name": "hunt",
+      "points": []
+    },
+    "crypto": {
+      "name": "crypto",
+      "points": []
+    }
+  },
+  "hold": {
+    "positions": [],
+    "next_rebalance_date": "2026-11-02",
+    "last_rebalance": null,
+    "ranking": []
+  },
+  "crypto": {
+    "enabled": false,
+    "positions": [],
+    "universe": [],
+    "last_run": null
+  },
+  "reports": {
+    "weekly": [],
+    "monthly": []
+  },
+  "settings": {
+    "enabled": true,
+    "fractional_shares": true,
+    "hold_share_pct": 60,
+    "hunt_share_pct": 25,
+    "crypto_share_pct": 15,
+    "flatten_legacy_on_launch": true,
+    "sec_user_agent": "mrmrktkt/2.0",
+    "sec_cik_fallbacks": {
+      "XOM": 34088
+    },
+    "hold": {
+      "enabled": true,
+      "size_group": 60,
+      "holdings": 25,
+      "keep_rank": 40,
+      "drift_low": 0.5,
+      "drift_high": 1.5,
+      "momentum_lookback_days": 252,
+      "momentum_skip_days": 21,
+      "max_fundamentals_age_days": 460,
+      "drawdown_pause_pct": 15,
+      "underperform_pause_pts": 5,
+      "underperform_after_days": 182
+    },
+    "hunt": {
+      "enabled": false,
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "run_times_et": [
+        "10:15",
+        "13:00",
+        "15:15"
+      ],
+      "daily_spend_cap_usd": 5,
+      "input_usd_per_mtok": 4,
+      "output_usd_per_mtok": 20,
+      "web_search_usd_per_use": 0.01,
+      "max_web_searches": 8,
+      "conviction_pct": {
+        "low": 1,
+        "medium": 2,
+        "high": 3
+      },
+      "max_thesis_pct": 5,
+      "max_stock_pct": 3,
+      "max_open_theses": 8,
+      "min_hold_days": 5,
+      "max_hold_days": 60,
+      "max_picks_per_scenario": 4,
+      "drawdown_pause_pct": 10,
+      "underperform_pause_pts": 5,
+      "underperform_after_days": 182
+    },
+    "crypto_swing": {
+      "enabled": false,
+      "mode": "paper",
+      "key_value": 2,
+      "atr_period": 10,
+      "heikin_ashi": true,
+      "min_candles": 365,
+      "universe_size": 20,
+      "min_history_days": 180,
+      "max_positions": 10,
+      "slot_pct": 10,
+      "cost_bps": 10,
+      "run_after_utc": "00:05",
+      "missing_data_exit_days": 3,
+      "drawdown_pause_pct": 20,
+      "underperform_pause_pts": 5,
+      "underperform_after_days": 182
+    }
+  },
+  "system": {
+    "regime": null,
+    "vix": null,
+    "market_phase": "AFTER_HOURS",
+    "trading_style": "auto",
+    "ml_status": "cold_start",
+    "ml_samples": 0,
+    "paused": false,
+    "mode": "paper",
+    "last_scan_time": null,
+    "symbols_scanned": 0,
+    "uptime_start": "2026-11-25T20:55:00Z",
+    "health": {
+      "disk": null,
+      "memory": null,
+      "internet": null,
+      "database": null,
+      "broker": null
+    },
+    "ml": {
+      "status": "cold_start",
+      "samples": 0,
+      "last_retrain": "Never",
+      "direction_trained": false,
+      "volatility_trained": false
+    },
+    "market": {
+      "regime_label": "Unknown",
+      "regime_score": null,
+      "vix": null,
+      "phase": "UNKNOWN",
+      "trading_style": "auto"
+    },
+    "info": {
+      "version": "v0.1.0",
+      "mode": "paper",
+      "uptime": "0h 0m",
+      "watchlist": {
+        "tier1": 50,
+        "tier2": 460
+      }
+    },
+    "crypto": {
+      "ml_status": "cold_start",
+      "direction_trained": false,
+      "volatility_trained": false
+    }
+  },
+  "theses": [],
+  "judgeRuns": [],
+  "missedOpportunities": null,
+  "activity": [
+    {
+      "at": "2026-11-25T20:55:00Z",
+      "sleeve": null,
+      "kind": "launch",
+      "text": "The v2 bot launched.",
+      "detail": {
+        "started_at": "2026-11-25T20:55:00Z"
+      }
+    }
+  ]
+}

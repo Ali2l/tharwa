@@ -1,0 +1,153 @@
+/* ============================================================================
+   AURORA TERMINAL — design tokens. The ONE place colour, type, space, radius,
+   elevation and motion are defined. JS reads these through src/design/tokens.js.
+   ============================================================================ */
+
+/* Fonts: bundled from npm (Fontsource), latin subset, inlined by the single-file build. */
+@font-face {
+  font-family: "Bricolage";
+  font-style: normal;
+  font-display: block;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: block;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-display: block;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Surfaces (deep night; tiles are smoked glass) ---- */
+  --bg: #07060e;
+  --bg-raise: #0b0a15;
+  --surface: #0e0c18;          /* tile base */
+  --surface-2: #151228;        /* popovers, inputs */
+  --surface-3: #1d1936;        /* hover on popovers */
+  --tile-fill: rgb(14 12 24 / 0.82);
+  --line: rgb(255 255 255 / 0.07);
+  --line-2: rgb(255 255 255 / 0.13);
+  --line-3: rgb(255 255 255 / 0.22);
+
+  /* ---- Ink (all AA on the lightest tile surface; ink-3 is the floor for small text) ---- */
+  --ink: #f4f2ff;
+  --ink-2: #b9b5cf;
+  --ink-3: #9a96b4;
+  --on-light: #07060e;
+  --bg-rgb: 7 6 14;
+  --white-rgb: 255 255 255;
+  --black-rgb: 0 0 0;
+  --surface-rgb: 14 12 24;
+  /* glass fills: white at three strengths, for chips, hovers and wells */
+  --glass-1: rgb(255 255 255 / 0.04);
+  --glass-2: rgb(255 255 255 / 0.07);
+  --glass-3: rgb(255 255 255 / 0.12);
+  --scrim: rgb(7 6 14 / 0.78);          /* sticky chrome */
+  --scrim-soft: rgb(7 6 14 / 0.6);
+  /* chart colours are read by canvas code, so they use the comma rgba() syntax */
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --crosshair: rgba(201, 211, 255, 0.7);
+  --crosshair-soft: rgba(201, 211, 255, 0.35);
+  --chart-sep: rgba(255, 255, 255, 0.07);
+  --chart-ref: rgba(244, 242, 255, 0.22);
+  /* the active pill: nav, segmented thumb, solid button */
+  --grad-active: linear-gradient(100deg, #c9d3ff, #fff 45%, #ffd9fb);
+  /* heat map scale: loss, flat, gain (rgb triplets, so the cells and the legend share them) */
+  --heat-neg: 150 28 40;  --heat-mid: 30 33 44;  --heat-pos: 6 92 56;
+
+  /* ---- Strategy colour identities. Used for the same strategy on EVERY page. ---- */
+  --hold: #5b7cff;       --hold-ink: #a3b5ff;    --hold-rgb: 91 124 255;
+  --hunt: #e35bff;       --hunt-ink: #f2a8ff;    --hunt-rgb: 227 91 255;
+  --crypto: #ff8a3d;     --crypto-ink: #ffb98a;  --crypto-rgb: 255 138 61;
+
+  /* ---- Meaning colours ---- */
+  --up: #3df2a6;         --up-rgb: 61 242 166;
+  --down: #ff6b85;       --down-rgb: 255 107 133;
+  --warn: #ffd25c;       --warn-rgb: 255 210 92;
+  --bench: #9a96b4;      /* the benchmark is ALWAYS dashed */
+  --accent: #c9d3ff;     /* focus, crosshair, the portfolio line */
+  --accent-rgb: 201 211 255;
+
+  /* ---- Type families ---- */
+  --font-display: "Bricolage", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ---- Type scale (px at 16 root). Numerals: display. Words: text. Data: mono. ---- */
+  --fs-hero: clamp(60px, 10.4vw, 152px);   /* the total */
+  --fs-xl: clamp(40px, 4.4vw, 56px);       /* strategy value */
+  --fs-lg: 30px;                           /* stat numerals */
+  --fs-md: 22px;                           /* tile titles */
+  --fs-base: 14px;                         /* body */
+  --fs-sm: 13px;                           /* table cells, sentences */
+  --fs-xs: 12px;                           /* mono figures in dense data */
+  --fs-label: 11px;                        /* uppercase labels; the floor, nothing is smaller */
+  --fs-subtitle: 17px;                     /* idea titles */
+  --fs-stat: 32px;                         /* hero stat numerals (26 on a phone) */
+  --fs-title: 24px;                        /* strategy names, dialog titles */
+  --fs-num-md: 20px;                       /* mid numerals */
+  --fs-num-sm: 16px;                       /* small numerals */
+  --ls-label: 0.16em;
+
+  /* ---- Spacing (4px grid) ---- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+  --gap: 16px;               /* bento gutter; 12 at <= 768 */
+  --page-pad: 28px;          /* page side padding; 14 at phone */
+  --page-max: 1640px;
+
+  /* ---- Radii ---- */
+  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 24px; --r-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --e-tile:
+    0 0 0 1px rgb(255 255 255 / 0.07) inset,
+    0 1px 0 0 rgb(255 255 255 / 0.09) inset,
+    0 30px 60px -30px rgb(0 0 0 / 0.75),
+    0 0 0 1px rgb(0 0 0 / 0.4);
+  --e-pop: 0 30px 80px -20px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.14);
+  --e-glow: 0 0 24px rgb(var(--accent-rgb) / 0.3);
+
+  /* ---- Motion ---- */
+  --dur-instant: 90ms;
+  --dur-fast: 160ms;     /* hover, press */
+  --dur-med: 320ms;      /* state changes, popovers */
+  --dur-slow: 700ms;     /* entrances */
+  --dur-draw: 1600ms;    /* charts drawing in */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* arrivals */
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);   /* draws, morphs */
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);    /* hover lifts */
+  --stagger: 70ms;       /* between tiles in the load choreography */
+
+  /* ---- Layers ---- */
+  --z-sky: 0; --z-page: 2; --z-bar: 30; --z-pop: 50; --z-modal: 60; --z-toast: 70;
+}
+
+/* BREAKPOINTS: the only set. Use exactly these values in media queries.
+     phone    max-width: 640px
+     tablet   641 - 1023   (bottom dock is the navigation up to 1023)
+     laptop   min-width: 1024px  (top navigation bar from here; icon labels shorten under 1280)
+     wide     min-width: 1280px  (12-column bento, full labels)
+     desktop  min-width: 1440px
+   Bento columns (span keys on Tile): base = 1 column below 768, md >= 768 pairs (span 6),
+   lg >= 1024, xl >= 1280 (12 columns). Pair a max-width with a min-width one pixel higher
+   (max 767 / min 768) so both never apply at once. */
+
+@media (max-width: 767px) {
+  :root { --gap: 12px; --page-pad: 14px; }
+}
+@media (max-width: 640px) {
+  :root { --fs-stat: 26px; }
+}

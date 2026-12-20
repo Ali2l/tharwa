@@ -1,0 +1,415 @@
+/* Crypto page. Every class starts with .crypto-; tokens only (scripts/lint-tokens.mjs). */
+
+/* ---------- Hero ---------- */
+.crypto-hero { display: flex; flex-direction: column; min-height: 400px; overflow: hidden; container-type: inline-size; }
+.crypto-hero-body { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; padding: var(--s-8); }
+.crypto-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); }
+.crypto-hero-label { color: rgb(var(--white-rgb) / 0.85); letter-spacing: 0.2em; font-size: var(--fs-xs); }
+.crypto-hero-asof { margin-top: 4px; font-size: var(--fs-xs); color: rgb(var(--white-rgb) / 0.78); }
+.crypto-hero-pills { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-2); }
+.crypto-hero .pill { background: rgb(var(--black-rgb) / 0.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.crypto-hero-total { margin-top: var(--s-6); }
+.crypto-hero-horizon { height: 84px; min-height: 84px; margin: auto calc(var(--s-8) * -1) 0; padding-top: var(--s-3); }
+/* a value that has not moved since start: one level line, its end point, and the tag that says why */
+.crypto-level { position: relative; width: 100%; height: 100%; }
+.crypto-level svg { display: block; }
+.crypto-level-tag { position: absolute; right: 36px; translate: 0 -50%; }
+.crypto-hz-ping, .crypto-dial-ping { transform-box: fill-box; transform-origin: center; opacity: 0.28; animation: crypto-ping 2.4s ease-out infinite; }
+@keyframes crypto-ping { 0% { transform: scale(0.45); opacity: 0.5; } 80%, 100% { transform: scale(1.35); opacity: 0; } }
+.crypto-hero-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--s-5); padding-top: var(--s-4); }
+.crypto-hstat { min-width: 0; padding-left: var(--s-4); border-left: 1px solid rgb(var(--white-rgb) / 0.22); }
+.crypto-hstat-label { color: rgb(var(--white-rgb) / 0.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crypto-hstat-value { margin-top: 8px; }
+.crypto-hstat-sub { margin-top: 6px; min-height: 1.2em; font-size: var(--fs-xs); color: rgb(var(--white-rgb) / 0.86); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crypto-hstat:first-child .crypto-hstat-label, .crypto-hstat:first-child .crypto-hstat-sub { white-space: normal; overflow: visible; text-overflow: clip; }
+.crypto-hero .bn--lg { font-size: var(--fs-stat); }
+@container (max-width: 780px) { .crypto-hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); } }
+@media (max-width: 640px) {
+  /* on a phone the stats sit mid-hero, so they get their own dark backing (AA over any ember frame) */
+  .crypto-hero { min-height: 0; }
+  .crypto-hero-body { padding: var(--s-5); }
+  .crypto-hero-horizon { margin: var(--s-4) calc(var(--s-5) * -1) 0; height: 70px; }
+  .crypto-hero-stats { grid-template-columns: 1fr; gap: 0; padding: var(--s-2) var(--s-4); border-radius: var(--r-md); background: rgb(var(--bg-rgb) / 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .crypto-hstat { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 10px 0; border-left: 0; border-top: 1px solid rgb(var(--white-rgb) / 0.16); }
+  .crypto-hstat:first-child { border-top: 0; }
+  .crypto-hstat-value { grid-row: 1 / span 2; grid-column: 2; margin: 0; }
+  .crypto-hstat-sub { margin: 0; white-space: normal; }
+}
+
+/* ---------- Next run, slots, cash, drop from peak ---------- */
+.crypto-run { display: flex; flex-direction: column; container-type: inline-size; }
+.crypto-run-body { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-4); }
+@container (min-width: 540px) { .crypto-run-body { flex-direction: row; gap: var(--s-10); } .crypto-run-facts { flex: 1; } }
+.crypto-dial { position: relative; flex: none; width: 196px; height: 196px; margin-top: var(--s-2); }
+.crypto-dial svg { position: absolute; inset: 0; }
+.crypto-dial-track { stroke: rgb(var(--white-rgb) / 0.05); }
+.crypto-dial-rest { stroke: rgb(var(--white-rgb) / 0.26); }
+.crypto-dial-tick { stroke: rgb(var(--white-rgb) / 0.16); stroke-width: 1; }
+.crypto-dial-tick.is-major { stroke: rgb(var(--white-rgb) / 0.42); stroke-width: 1.5; }
+.crypto-dial-hour { font-family: var(--font-mono); font-size: var(--fs-label); fill: var(--ink-3); }
+.crypto-dial-glow { stroke: var(--crypto); opacity: 0.6; }
+.crypto-dial-now { fill: var(--ink); filter: drop-shadow(0 0 6px var(--crypto)); }
+.crypto-dial-ping { fill: var(--crypto-ink); }
+.crypto-dial-run { fill: var(--crypto); filter: drop-shadow(0 0 6px var(--crypto)); }
+.crypto-dial.is-paused .crypto-dial-arc { stroke: var(--warn); }
+.crypto-dial.is-paused .crypto-dial-glow { stroke: var(--warn); opacity: 0.4; }
+.crypto-dial.is-paused .crypto-dial-now { filter: drop-shadow(0 0 6px var(--warn)); }
+.crypto-dial.is-off .crypto-dial-run { fill: var(--ink-3); filter: none; }
+.crypto-dial-centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; pointer-events: none; }
+.crypto-dial-big { font-size: var(--fs-lg); line-height: 1; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.crypto-dial-big small { font-size: var(--fs-sm); font-weight: 500; color: var(--crypto-ink); }
+.crypto-dial-big.is-off { color: var(--ink-2); }
+.crypto-dial-sec { font-size: var(--fs-xs); font-weight: 500; color: var(--crypto-ink); }
+.crypto-dial.is-paused .crypto-dial-sec, .crypto-dial.is-paused .crypto-dial-big small { color: var(--warn); }
+.crypto-dial-centre .label { margin-top: 4px; }
+.crypto-dial-at { font-size: var(--fs-label); color: var(--ink-3); }
+.crypto-run-facts { display: grid; gap: var(--s-3); width: 100%; }
+.crypto-fact { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+.crypto-fact dt { font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); }
+.crypto-fact dd { display: flex; align-items: center; gap: var(--s-3); }
+.crypto-fact-num { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); white-space: nowrap; }
+.crypto-fact-sub { font-size: var(--fs-xs); color: var(--ink-3); }
+.crypto-fact--meter { display: block; padding-bottom: 0; border-bottom: 0; }
+.crypto-fact-limit { display: block; margin-top: 6px; font-size: var(--fs-label); color: var(--ink-3); text-align: right; }
+.crypto-pips { display: inline-flex; gap: 3px; }
+.crypto-pips i { width: 7px; height: 14px; border-radius: 3px; box-shadow: 0 0 0 1px rgb(var(--white-rgb) / 0.22) inset; }
+.crypto-pips i.is-on { background: var(--crypto); box-shadow: 0 0 8px rgb(var(--crypto-rgb) / 0.7); }
+
+/* ---------- Market mood (the centrepiece) ---------- */
+.crypto-coins { container-type: inline-size; overflow: clip; }
+.crypto-coins-body { margin-top: var(--s-4); }
+/* switched off: colour drains, text keeps its contrast */
+.crypto-coins.is-off .crypto-sky, .crypto-coins.is-off .crypto-rows, .crypto-coins.is-off .crypto-mood { filter: saturate(0.3) brightness(0.9); }
+.crypto-coins-empty { position: relative; display: grid; place-items: center; min-height: 240px; border-radius: var(--r-md); background: var(--glass-1); }
+.crypto-coins-empty::before { content: ""; position: absolute; left: var(--s-6); right: var(--s-6); top: 50%; border-top: 1px dashed var(--line-3); }
+.crypto-coins-empty .empty { position: relative; padding: var(--s-4) var(--s-6); border-radius: var(--r-md); background: var(--surface); }
+
+.crypto-mood { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-6); margin-bottom: var(--s-6); }
+.crypto-mood-fig { display: flex; align-items: baseline; gap: 12px; }
+.crypto-mood-fig.is-down { flex-direction: row-reverse; }
+.crypto-mood-fig .label { white-space: nowrap; }
+.crypto-mood-fig.is-up .label { color: var(--up); }
+.crypto-mood-fig.is-down .label { color: var(--down); }
+.crypto-mood-fig .bn--up { filter: drop-shadow(0 0 18px rgb(var(--up-rgb) / 0.35)); }
+.crypto-mood-fig .bn--down { filter: drop-shadow(0 0 18px rgb(var(--down-rgb) / 0.3)); }
+.crypto-mood-bar { display: flex; gap: 4px; height: 12px; }
+.crypto-mood-bar i { display: block; height: 100%; flex-basis: 0; border-radius: 99px; }
+.crypto-mood-bar .is-up { transform-origin: left; background: linear-gradient(90deg, rgb(var(--up-rgb) / 0.3), var(--up)); box-shadow: 0 0 18px rgb(var(--up-rgb) / 0.5); }
+.crypto-mood-bar .is-down { transform-origin: right; background: linear-gradient(90deg, var(--down), rgb(var(--down-rgb) / 0.3)); box-shadow: 0 0 18px rgb(var(--down-rgb) / 0.45); }
+.crypto-mood-bar .is-none { background: repeating-linear-gradient(45deg, rgb(var(--white-rgb) / 0.32) 0 1.5px, transparent 1.5px 4px); box-shadow: 0 0 0 1px var(--line-2) inset; }
+
+/* skyline: up-trends rise above the band, down-trends hang below it */
+.crypto-sky { --zone: 132px; --band: 54px; --gut: 30px; --reach: calc(var(--zone) - 20px); position: relative; padding-left: var(--gut); }
+@media (max-width: 1023px) { .crypto-sky { --zone: 112px; --band: 50px; } }
+.crypto-sky-grid { position: absolute; left: var(--gut); right: 0; top: 0; height: calc(var(--zone) * 2 + var(--band)); pointer-events: none; border-radius: var(--r-md);
+  /* above the band is the up side, below it the down side: a faint wash says so before any bar is read */
+  background: linear-gradient(180deg, rgb(var(--up-rgb) / 0.055), rgb(var(--up-rgb) / 0) 42%, rgb(var(--down-rgb) / 0) 58%, rgb(var(--down-rgb) / 0.05)); }
+.crypto-sky-mark { position: absolute; left: 0; right: 0; top: calc(var(--zone) - var(--reach) * var(--f)); }
+.crypto-sky-mark.is-down { top: calc(var(--zone) + var(--band) + var(--reach) * var(--f)); }
+.crypto-sky-mark i { position: absolute; left: 0; right: 0; top: 0; border-top: 1px dashed rgb(var(--white-rgb) / 0.08); }
+.crypto-sky-mark em { position: absolute; left: calc(var(--gut) * -1); top: -8px; font-style: normal; font-size: var(--fs-label); color: var(--ink-3); }
+.crypto-sky-note { position: absolute; left: var(--gut); right: 0; top: calc(var(--zone) / 2); display: flex; justify-content: center; translate: 0 -50%; pointer-events: none; }
+.crypto-sky-note.is-down { top: calc(var(--zone) * 1.5 + var(--band)); }
+.crypto-sky-note span { padding: 6px 14px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.02em; color: var(--ink-2); background: var(--surface); box-shadow: 0 0 0 1px var(--line-2) inset; }
+.crypto-sky-note.is-up span { box-shadow: 0 0 0 1px rgb(var(--up-rgb) / 0.3) inset; }
+.crypto-sky-note.is-down span { box-shadow: 0 0 0 1px rgb(var(--down-rgb) / 0.3) inset; }
+.crypto-sky-cols { position: relative; display: grid; grid-template-columns: repeat(var(--n, 20), minmax(0, 1fr)); gap: 4px; }
+.crypto-col { min-width: 0; }
+/* a focused coin dims the other bars only; every label keeps AA contrast */
+.crypto-bar, .crypto-hbar { transition: opacity var(--dur-med) var(--ease-out); }
+.crypto-sky-cols:has(.is-focus) .crypto-col:not(.is-focus) .crypto-bar, .crypto-rows:has(.is-focus) .crypto-row:not(.is-focus) .crypto-hbar { opacity: 0.35; }
+.crypto-col-btn { position: relative; display: grid; grid-template-rows: var(--zone) var(--band) var(--zone); width: 100%; border-radius: var(--r-sm); transition: background var(--dur-fast); }
+.crypto-col-btn:hover, .crypto-col.is-focus .crypto-col-btn { background: var(--glass-2); }
+.crypto-col-btn:focus-visible { outline-offset: 1px; }
+.crypto-col-zone { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 0; }
+.crypto-col-zone--up { justify-content: flex-end; }
+.crypto-col-zone--down { justify-content: flex-start; }
+.crypto-bar { display: block; flex: none; width: min(22px, 44%); height: calc(var(--reach) * var(--f)); min-height: 4px; }
+.crypto-bar--up { border-radius: 99px 99px 3px 3px; transform-origin: bottom; background: linear-gradient(0deg, rgb(var(--up-rgb) / 0.1), var(--up)); box-shadow: 0 0 18px -2px rgb(var(--up-rgb) / 0.6), 0 1px 0 rgb(var(--white-rgb) / 0.5) inset; }
+.crypto-bar--down { border-radius: 3px 3px 99px 99px; transform-origin: top; background: linear-gradient(180deg, rgb(var(--down-rgb) / 0.1), var(--down)); box-shadow: 0 0 18px -2px rgb(var(--down-rgb) / 0.55), 0 -1px 0 rgb(var(--white-rgb) / 0.35) inset; }
+.crypto-bar.is-unknown { height: 18px; background: repeating-linear-gradient(45deg, rgb(var(--white-rgb) / 0.3) 0 1.5px, transparent 1.5px 4px); box-shadow: 0 0 0 1px var(--line-3) inset; }
+.crypto-bar-days { flex: none; font-size: var(--fs-label); font-weight: 600; line-height: 18px; }
+.crypto-bar-days--up { color: var(--up); }
+.crypto-bar-days--down { color: var(--down); }
+.crypto-col-band { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; margin: 3px 1px; border-radius: var(--r-sm); background: var(--glass-1); box-shadow: 0 0 0 1px var(--line) inset; }
+.crypto-col-sym { max-width: 100%; overflow: hidden; text-overflow: clip; font-family: var(--font-display); font-variation-settings: "opsz" 36; font-stretch: 82%; font-size: var(--fs-sm); font-weight: 700; line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
+.crypto-col-rank { font-size: var(--fs-label); line-height: 1; color: var(--ink-3); }
+.crypto-col.is-none .crypto-col-sym { color: var(--ink-2); }
+.crypto-col-none { margin-top: 6px; font-size: var(--fs-label); color: var(--ink-3); }
+.crypto-col.is-held .crypto-col-band { background: rgb(var(--crypto-rgb) / 0.16); box-shadow: 0 0 0 1px rgb(var(--crypto-rgb) / 0.62) inset, 0 0 22px -6px rgb(var(--crypto-rgb) / 0.75); }
+.crypto-col.is-held .crypto-col-sym { color: var(--crypto-ink); }
+.crypto-col-held { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--crypto); box-shadow: 0 0 8px var(--crypto); }
+.crypto-col.is-focus .crypto-col-band { box-shadow: 0 0 0 1.5px var(--ink) inset; }
+.crypto-col.is-focus.is-held .crypto-col-band { box-shadow: 0 0 0 1.5px var(--crypto-ink) inset, 0 0 26px -4px rgb(var(--crypto-rgb) / 0.9); }
+
+/* inspector */
+.crypto-insp { display: flex; align-items: center; gap: var(--s-5); margin-top: var(--s-5); padding: var(--s-3) var(--s-5); border-radius: var(--r-md); background: var(--glass-1); box-shadow: 0 0 0 1px var(--line) inset; }
+.crypto-insp-sym { min-width: 64px; font-size: var(--fs-title); font-weight: 700; line-height: 1; }
+.crypto-insp-sym.is-held { color: var(--crypto-ink); text-shadow: 0 0 18px rgb(var(--crypto-rgb) / 0.5); }
+.crypto-insp-list { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+.crypto-insp-list > div { display: flex; align-items: baseline; gap: 8px; }
+.crypto-insp-list dt { font-size: var(--fs-xs); color: var(--ink-3); }
+.crypto-insp-list dd { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.crypto-insp-list dd.up { color: var(--up); } .crypto-insp-list dd.down { color: var(--down); } .crypto-insp-list dd.flat { color: var(--ink-2); }
+.crypto-insp-held { color: var(--crypto-ink); }
+
+/* phone: one coin per row, down to the left, up to the right */
+.crypto-rows { display: grid; gap: 2px; }
+/* an empty side (no coin trending that way) is labelled in its own half, over the rows */
+.crypto-rows-wrap { position: relative; }
+.crypto-rows-note { position: absolute; inset: 0; display: grid; grid-template-columns: 20px 60px minmax(0, 1fr) minmax(0, 1fr) 54px; align-items: center; gap: 0 6px; padding: 0 4px; pointer-events: none; }
+.crypto-rows-note span { grid-row: 1; justify-self: center; max-width: 9ch; font-size: var(--fs-label); font-weight: 600; line-height: 1.35; letter-spacing: 0.04em; text-align: center; color: var(--ink-3); }
+.crypto-rows-note .is-down { grid-column: 3; }
+.crypto-rows-note .is-up { grid-column: 4; }
+.crypto-row-btn { display: grid; grid-template-columns: 20px 60px minmax(0, 1fr) minmax(0, 1fr) 54px; align-items: center; gap: 0 6px; width: 100%; height: 30px; padding: 0 4px; border-radius: var(--r-xs); text-align: left; }
+.crypto-row.is-held .crypto-row-btn { background: rgb(var(--crypto-rgb) / 0.08); }
+.crypto-row.is-focus .crypto-row-btn { background: var(--glass-3); }
+.crypto-row-rank { font-size: var(--fs-label); color: var(--ink-3); text-align: right; }
+.crypto-row-sym { display: flex; align-items: center; gap: 5px; font-family: var(--font-display); font-variation-settings: "opsz" 36; font-stretch: 82%; font-size: var(--fs-sm); font-weight: 700; }
+.crypto-row-sym .crypto-col-held { position: static; flex: none; }
+.crypto-row.is-held .crypto-row-sym { color: var(--crypto-ink); }
+.crypto-row-half { display: flex; height: 10px; }
+.crypto-row-half--down { justify-content: flex-end; box-shadow: 1px 0 0 var(--line-3); }
+.crypto-hbar { display: block; height: 100%; width: calc(100% * var(--f)); min-width: 3px; border-radius: 99px; }
+.crypto-hbar--up { transform-origin: left; background: linear-gradient(90deg, rgb(var(--up-rgb) / 0.15), var(--up)); box-shadow: 0 0 12px rgb(var(--up-rgb) / 0.5); }
+.crypto-hbar--down { transform-origin: right; background: linear-gradient(270deg, rgb(var(--down-rgb) / 0.15), var(--down)); box-shadow: 0 0 12px rgb(var(--down-rgb) / 0.45); }
+.crypto-hbar.is-unknown { width: 22px; background: repeating-linear-gradient(45deg, rgb(var(--white-rgb) / 0.3) 0 1.5px, transparent 1.5px 4px); }
+.crypto-row-days { font-size: var(--fs-xs); text-align: right; white-space: nowrap; color: var(--ink-3); }
+.crypto-row-days.up { color: var(--up); } .crypto-row-days.down { color: var(--down); }
+@container (max-width: 599px) {
+  .crypto-mood { grid-template-columns: auto auto; justify-content: space-between; gap: var(--s-3); }
+  .crypto-mood-bar { grid-column: 1 / -1; grid-row: 2; }
+  .crypto-insp { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+  .crypto-insp-list { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+}
+
+/* ---------- Slots ---------- */
+.crypto-slots-tile { display: flex; flex-direction: column; container-type: inline-size; overflow: clip; }
+.crypto-slots { display: grid; flex: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(124px, 1fr); gap: var(--s-3); margin-top: var(--s-4); }
+@container (max-width: 559px) { .crypto-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.crypto-slot { position: relative; min-width: 0; min-height: 124px; border-radius: var(--r-md); }
+.crypto-slot.is-free { display: flex; flex-direction: column; justify-content: space-between; padding: var(--s-3) var(--s-4); background: rgb(var(--white-rgb) / 0.015); box-shadow: 0 0 0 1px var(--line-2) inset; background-image: repeating-linear-gradient(135deg, rgb(var(--white-rgb) / 0.035) 0 1px, transparent 1px 9px); }
+.crypto-slot-free { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.crypto-slot-btn { position: relative; display: flex; flex-direction: column; gap: 8px; width: 100%; height: 100%; min-height: 124px; padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); overflow: hidden; isolation: isolate; border-radius: inherit; text-align: left;
+  background: linear-gradient(160deg, rgb(var(--crypto-rgb) / 0.15), rgb(var(--crypto-rgb) / 0.04) 62%); box-shadow: 0 0 0 1px rgb(var(--crypto-rgb) / 0.32) inset;
+  transition: background var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur-fast) var(--ease-snap); }
+.crypto-slot-btn::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--crypto); box-shadow: 0 0 12px var(--crypto); }
+.crypto-slot-btn:hover, .crypto-slot.is-focus .crypto-slot-btn { transform: translateY(-2px); background: linear-gradient(160deg, rgb(var(--crypto-rgb) / 0.24), rgb(var(--crypto-rgb) / 0.07) 62%); box-shadow: 0 0 0 1px rgb(var(--crypto-rgb) / 0.7) inset, 0 12px 30px -14px rgb(var(--crypto-rgb) / 0.6); }
+.crypto-slot-head { display: flex; align-items: center; gap: 6px; }
+.crypto-slot-sym { font-size: var(--fs-num-md); font-weight: 700; line-height: 1; color: var(--crypto-ink); }
+.crypto-slot-no { margin-left: auto; font-size: var(--fs-label); color: var(--ink-3); }
+.crypto-slot.is-free .crypto-slot-no { margin-left: 0; font-size: var(--fs-sm); color: var(--ink-3); }
+.crypto-slot-value { line-height: 1; }
+.crypto-slot-dash { font-family: var(--font-display); font-size: var(--fs-num-md); font-weight: 650; color: var(--ink-2); }
+.crypto-slot-pnl { display: flex; margin-top: -2px; }
+.crypto-slot-qty { margin-top: auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-label); color: var(--ink-3); }
+.crypto-slot-pl { position: absolute; left: 0; right: 0; bottom: 0; height: 55%; pointer-events: none; z-index: -1; }
+/* nothing held: a compact rack of empty sockets (five across at every width) and the rule that fills them */
+.crypto-slots.is-idle { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(76px, 1fr); }
+.crypto-slots.is-idle .crypto-slot { min-height: 76px; }
+.crypto-slots.is-idle .crypto-slot.is-free { padding: var(--s-3); }
+@container (max-width: 559px) {
+  .crypto-slots.is-idle { gap: var(--s-2); grid-auto-rows: 64px; }
+  .crypto-slots.is-idle .crypto-slot { min-height: 64px; }
+  .crypto-slots.is-idle .crypto-slot.is-free { padding: var(--s-2); }
+  .crypto-slots.is-idle .crypto-slot-free { letter-spacing: 0.08em; }
+}
+.crypto-slots-rule { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-5); margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.crypto-slots-rule > div { display: flex; align-items: baseline; gap: 10px; min-width: 0; font-size: var(--fs-sm); }
+.crypto-slots-rule dt { flex: none; font-size: var(--fs-xs); font-weight: 650; }
+.crypto-slots-rule .is-up dt { color: var(--up); }
+.crypto-slots-rule .is-down dt { color: var(--down); }
+.crypto-slots-rule dd { color: var(--ink-2); }
+@container (max-width: 559px) { .crypto-slots-rule { grid-template-columns: 1fr; } }
+.crypto-slot.is-gain .crypto-slot-pl { background: radial-gradient(90% 100% at 50% 100%, rgb(var(--up-rgb) / calc(0.2 * var(--pl))), transparent 72%); }
+.crypto-slot.is-loss .crypto-slot-pl { background: radial-gradient(90% 100% at 50% 100%, rgb(var(--down-rgb) / calc(0.22 * var(--pl))), transparent 72%); }
+
+/* ---------- Last daily run ---------- */
+/* overflow: clip keeps BigNumber's hidden digit probe (absolute, 10 digits wide) from widening the page at the right edge */
+.crypto-last { display: flex; flex-direction: column; container-type: inline-size; overflow: clip; }
+.crypto-last-body { display: flex; flex: 1; flex-direction: column; gap: var(--s-4); margin-top: var(--s-4); }
+.crypto-last-abort { display: flex; align-items: baseline; gap: var(--s-3); padding: 10px 14px; border-radius: var(--r-sm); font-size: var(--fs-sm); color: var(--ink); background: rgb(var(--down-rgb) / 0.1); box-shadow: 0 0 0 1px rgb(var(--down-rgb) / 0.35) inset; }
+.crypto-last-abort b { color: var(--down); }
+.crypto-run-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--s-3); }
+.crypto-run-fig { min-width: 0; padding-left: var(--s-3); border-left: 1px solid var(--line-2); }
+.crypto-run-fig dd { margin-top: 8px; }
+.crypto-last-cap { margin-bottom: var(--s-2); }
+.crypto-trades { display: grid; gap: 6px; }
+.crypto-trade { --t: var(--up); --t-rgb: var(--up-rgb); display: grid; grid-template-columns: 78px 52px minmax(0, 1fr) auto 64px; align-items: baseline; gap: var(--s-3); padding: 9px 12px; border-radius: var(--r-sm); font-size: var(--fs-sm); background: rgb(var(--t-rgb) / 0.07); box-shadow: 2px 0 0 var(--t) inset; }
+.crypto-trade.is-sell { --t: var(--down); --t-rgb: var(--down-rgb); }
+.crypto-trade-side { font-size: var(--fs-xs); font-weight: 650; color: var(--t); white-space: nowrap; }
+.crypto-trade-sym { font-family: var(--font-display); font-variation-settings: "opsz" 36; font-stretch: 82%; font-weight: 700; }
+.crypto-trade-qty, .crypto-trade-px { font-size: var(--fs-xs); color: var(--ink-2); text-align: right; white-space: nowrap; }
+.crypto-trade-val { font-weight: 600; text-align: right; white-space: nowrap; }
+.crypto-skips { display: grid; }
+.crypto-skip { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 7px 0; border-bottom: 1px solid var(--line); }
+.crypto-skip:last-child { border-bottom: 0; }
+.crypto-skip-why { font-size: var(--fs-sm); color: var(--ink-2); }
+.crypto-skip-coins { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.crypto-last-body--empty { justify-content: center; }
+.crypto-last-none { font-size: var(--fs-sm); color: var(--ink-3); }
+.crypto-last-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-6); margin-top: auto; padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.crypto-last-foot > div { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); font-size: var(--fs-xs); }
+.crypto-last-foot dt { color: var(--ink-3); }
+.crypto-last-foot dd { color: var(--ink); font-weight: 600; }
+.crypto-last-foot .crypto-last-left { grid-column: 1 / -1; }
+.crypto-last-left dd { display: flex; flex-wrap: wrap; gap: 5px; }
+.crypto-last-why { color: var(--ink-2); }
+/* coins left out of the list, by the bot's categories: one share bar, then reason, count and the example coins */
+.crypto-left { display: grid; gap: var(--s-3); }
+.crypto-left-bar { display: flex; gap: 3px; height: 6px; }
+.crypto-left-bar i { display: block; flex-basis: 0; min-width: 4px; height: 100%; border-radius: 99px; transform-origin: left; background: rgb(var(--white-rgb) / var(--o)); }
+.crypto-left-list { display: grid; }
+.crypto-left-list li { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; grid-template-areas: "k why n" ". coins coins"; align-items: center; gap: 4px 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-xs); }
+.crypto-left-list li:last-child { border-bottom: 0; }
+.crypto-left-key { grid-area: k; width: 8px; height: 8px; border-radius: 2px; background: rgb(var(--white-rgb) / var(--o)); }
+.crypto-left-why { grid-area: why; color: var(--ink-2); }
+.crypto-left-n { grid-area: n; font-weight: 600; color: var(--ink); text-align: right; }
+.crypto-left-coins { grid-area: coins; display: flex; flex-wrap: wrap; gap: 5px; }
+.crypto-left-coins:empty { display: none; }
+@container (min-width: 421px) {
+  .crypto-left-list li { grid-template-columns: 8px minmax(0, 1fr) auto 48px; grid-template-areas: "k why coins n"; }
+  .crypto-left-coins { justify-content: flex-end; }
+}
+@container (max-width: 420px) {
+  .crypto-trade { grid-template-columns: 70px minmax(0, 1fr) auto; }
+  .crypto-trade-qty, .crypto-trade-px { display: none; }
+  .crypto-last-foot { grid-template-columns: 1fr; }
+}
+
+/* ---------- Performance ---------- */
+.crypto-perf-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-2); }
+.crypto-perf-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: var(--s-4) 0 var(--s-2); }
+.crypto-perf-date { min-width: 52px; margin-right: 6px; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-3); }
+.crypto-perf-date.is-hover { color: var(--accent); }
+.crypto-lg { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 10px; border-radius: var(--r-pill); font-size: var(--fs-xs); color: var(--ink); background: var(--glass-1); box-shadow: 0 0 0 1px var(--line) inset; transition: background var(--dur-fast); }
+.crypto-lg:hover, .crypto-lg.is-focus { background: var(--glass-3); }
+.crypto-lg.is-off .crypto-lg-label, .crypto-lg.is-off .crypto-lg-short { text-decoration: line-through; color: var(--ink-3); }
+.crypto-lg.is-off .crypto-lg-val { color: var(--ink-3); }
+.crypto-lg.is-off .crypto-lg-sw { background: transparent; box-shadow: 0 0 0 1.5px var(--c) inset; }
+.crypto-lg-sw { width: 16px; height: 3px; border-radius: 3px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.crypto-lg-sw.is-dashed { background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 7px); box-shadow: none; }
+.crypto-lg-label { font-weight: 500; color: var(--ink-2); }
+.crypto-lg-short { display: none; font-weight: 500; color: var(--ink-2); }
+.crypto-lg-val { min-width: 54px; font-weight: 500; text-align: right; }
+@media (max-width: 640px) {
+  .crypto-lg { padding: 0 9px 0 8px; gap: 6px; } .crypto-lg-label { display: none; } .crypto-lg-short { display: inline; } .crypto-lg-val { min-width: 0; }
+  .crypto-perf .tile-head { flex-wrap: wrap; } .crypto-perf-controls { justify-content: flex-start; }
+}
+@media (pointer: coarse) { .crypto-lg { height: 40px; } .crypto-perf .seg-btn { height: 36px; } }
+
+/* day one: one daily reading, so every line sits at its 100 baseline; dotted tracks wait for the next run (as on the dial) */
+.crypto-start-body { --name: 150px; --val: 64px; --next: 136px; position: relative; margin-top: var(--s-5); padding-right: var(--next); }
+.crypto-start-lanes { display: grid; }
+.crypto-start-lane { display: grid; grid-template-columns: var(--name) var(--val) minmax(0, 1fr); align-items: center; gap: var(--s-4); height: 50px; border-bottom: 1px solid var(--line); }
+.crypto-start-lane:first-child { border-top: 1px solid var(--line); }
+.crypto-start-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--fs-xs); }
+.crypto-start-name .crypto-lg-sw { flex: none; }
+.crypto-start-val { font-size: var(--fs-sm); font-weight: 600; text-align: right; color: var(--ink); }
+.crypto-start-lane.is-none .crypto-start-val { color: var(--ink-3); }
+.crypto-start-track { position: relative; display: flex; align-items: center; height: 14px; }
+.crypto-start-rest { position: absolute; left: 0; right: 0; top: 50%; display: block; border-top: 2px dotted rgb(var(--white-rgb) / 0.24); transform-origin: left; }
+.crypto-start-dot { position: relative; display: block; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.crypto-start-lane.is-crypto .crypto-start-dot { width: 12px; height: 12px; margin-left: -6px; box-shadow: 0 0 0 4px rgb(var(--crypto-rgb) / 0.22), 0 0 18px var(--crypto); }
+.crypto-start-next { position: absolute; top: 0; right: 0; bottom: 28px; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: var(--next); padding-left: var(--s-4); border-left: 1px dashed var(--line-3); }
+.crypto-start-next .mono { font-size: var(--fs-xs); font-weight: 600; color: var(--crypto-ink); }
+.crypto-start-axis { display: grid; grid-template-columns: var(--name) var(--val) minmax(0, 1fr); gap: var(--s-4); height: 28px; padding-top: 8px; font-size: var(--fs-label); color: var(--ink-3); }
+.crypto-start-axis span { grid-column: 3; translate: -50% 0; justify-self: start; }
+@media (max-width: 640px) { .crypto-start-body { --name: 62px; --val: 52px; --next: 92px; } .crypto-start-lane, .crypto-start-axis { gap: var(--s-3); } }
+
+/* earlier daily runs: date, then the coins bought (up) and sold (down) */
+.crypto-earlier { display: grid; gap: 6px; }
+.crypto-earlier li { display: flex; align-items: baseline; gap: var(--s-3); font-size: var(--fs-xs); }
+.crypto-earlier-date { flex: none; width: 48px; color: var(--ink-3); }
+.crypto-earlier-text { display: flex; flex-wrap: wrap; gap: 4px var(--s-3); }
+
+/* ---------- Alpaca account ---------- */
+.crypto-acct-body { display: flex; flex-direction: column; gap: var(--s-6); margin-top: var(--s-5); transition: opacity var(--dur-med); }
+.crypto-acct.is-stale .crypto-acct-body { opacity: 0.5; }
+.crypto-acct-stale { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-4); padding: var(--s-2) var(--s-4); border-radius: var(--r-md); font-size: var(--fs-sm); font-weight: 550; color: var(--warn); background: rgb(var(--warn-rgb) / 0.1); box-shadow: 0 0 0 1px rgb(var(--warn-rgb) / 0.4) inset; }
+.crypto-acct-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s-4); }
+.crypto-acct-money, .crypto-acct-match { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-5); border-radius: var(--r-md); background: var(--glass-1); box-shadow: 0 0 0 1px var(--line) inset; min-width: 0; }
+.crypto-acct-use { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); }
+.crypto-acct-use-label { font-size: var(--fs-sm); color: var(--ink-2); }
+.crypto-acct-use-of { font-size: var(--fs-sm); color: var(--ink-2); }
+.crypto-acct-use-of b { color: var(--ink); font-weight: 650; }
+.crypto-acct-bar { position: relative; height: 18px; border-radius: var(--r-pill); overflow: hidden; background: var(--glass-2); box-shadow: 0 0 0 1px var(--line-2) inset; }
+.crypto-acct-bar i { position: absolute; top: 0; bottom: 0; left: 0; transform-origin: left; }
+.crypto-acct-bar .is-use { background: linear-gradient(90deg, var(--crypto), var(--crypto-ink)); box-shadow: 0 0 18px rgb(var(--crypto-rgb) / 0.7); border-radius: var(--r-pill); }
+.crypto-acct-bar .is-res { background: repeating-linear-gradient(135deg, rgb(var(--warn-rgb) / 0.85) 0 4px, rgb(var(--warn-rgb) / 0.25) 4px 8px); }
+.crypto-acct-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s-2) var(--s-5); }
+.crypto-acct-legend > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.crypto-acct-legend dt { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--fs-xs); color: var(--ink-2); }
+.crypto-acct-legend dd { font-size: var(--fs-sm); color: var(--ink); }
+.crypto-acct-legend i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+.crypto-acct-legend .is-use { background: var(--crypto); box-shadow: 0 0 8px var(--crypto); }
+.crypto-acct-legend .is-cash { background: var(--glass-3); box-shadow: 0 0 0 1px var(--line-3) inset; }
+.crypto-acct-legend .is-scash { background: var(--crypto-ink); opacity: 0.6; }
+.crypto-acct-legend .is-res { background: var(--warn); }
+.crypto-acct-legend .is-reserved dt, .crypto-acct-legend .is-reserved dd { color: var(--warn); }
+.crypto-acct-match-row { display: flex; align-items: center; gap: var(--s-4); }
+.crypto-acct-match-mark { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: var(--ink-3); background: var(--glass-1); box-shadow: 0 0 0 1px var(--line-2) inset; }
+.crypto-acct-match.is-ok .crypto-acct-match-mark { color: var(--up); background: rgb(var(--up-rgb) / 0.12); box-shadow: 0 0 0 1px rgb(var(--up-rgb) / 0.5) inset, 0 0 26px rgb(var(--up-rgb) / 0.35); }
+.crypto-acct-match.is-bad .crypto-acct-match-mark { color: var(--down); background: rgb(var(--down-rgb) / 0.14); box-shadow: 0 0 0 1px rgb(var(--down-rgb) / 0.6) inset, 0 0 26px rgb(var(--down-rgb) / 0.4); }
+.crypto-acct-match.is-bad { background: linear-gradient(135deg, rgb(var(--down-rgb) / 0.12), transparent 70%), var(--glass-1); box-shadow: 0 0 0 1.5px rgb(var(--down-rgb) / 0.6) inset; }
+.crypto-acct-match-head { font-size: var(--fs-md); line-height: 1.15; font-weight: 650; }
+.crypto-acct-match.is-ok .crypto-acct-match-head { color: var(--up); }
+.crypto-acct-match.is-bad .crypto-acct-match-head { color: var(--down); }
+.crypto-acct-match-sub { margin-top: var(--s-1); font-size: var(--fs-xs); color: var(--ink-2); }
+.crypto-acct-diffs { display: flex; flex-direction: column; gap: var(--s-2); }
+.crypto-acct-diffs li { padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); font-size: var(--fs-sm); color: var(--ink); background: rgb(var(--down-rgb) / 0.1); box-shadow: 0 0 0 1px rgb(var(--down-rgb) / 0.3) inset; }
+.crypto-acct-orders { display: flex; flex-direction: column; gap: var(--s-3); }
+.crypto-acct-status { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.crypto-acct-note { font-size: var(--fs-xs); color: var(--ink-3); white-space: normal; max-width: 36ch; }
+.crypto-acct-dust { font-size: var(--fs-xs); color: var(--ink-3); }
+@media (max-width: 1023px) { .crypto-acct-top { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .crypto-acct-money, .crypto-acct-match { padding: var(--s-4); } .crypto-acct-match-mark { width: 44px; height: 44px; } }
+
+.crypto-acct-order { display: flex; flex-direction: column; gap: 4px; }
+.crypto-acct-order-top { display: inline-flex; align-items: center; gap: var(--s-2); }
+.crypto-acct-when { font-size: var(--fs-label); color: var(--ink-3); }
+.crypto-acct .dt td.is-wrap { min-width: 0; }
+@media (max-width: 559px) { .crypto-acct .dt td, .crypto-acct .dt th { padding-left: var(--s-2); padding-right: var(--s-2); } .crypto-acct-note { max-width: 18ch; } }
+
+/* a short slot list (a fixed coin list): as many columns as slots, tall enough to look intended */
+.crypto-slots-tile.is-few .crypto-slots { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); grid-auto-rows: minmax(168px, 1fr); }
+.crypto-slots-tile.is-few .crypto-slot { min-height: 168px; }
+.crypto-slots-tile.is-few .crypto-slot.is-free { padding: var(--s-4); justify-content: space-between; }
+.crypto-slot-name { font-size: var(--fs-num-md); font-weight: 700; line-height: 1; color: var(--ink-2); }
+.crypto-slots-tile.is-few .crypto-slot.is-free .crypto-slot-no { margin-left: 0; }
+@container (max-width: 559px) { .crypto-slots-tile.is-few .crypto-slots { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: var(--s-2); } .crypto-slots-tile.is-few .crypto-slot { min-height: 150px; } }
+
+/* ---------- The coins of a fixed list ---------- */
+.crypto-fx { overflow: clip; }
+.crypto-fx.is-off .crypto-fx-grid { filter: saturate(0.3) brightness(0.9); }
+.crypto-fx-body { margin-top: var(--s-5); }
+.crypto-fx-grid { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: var(--gap); }
+@media (max-width: 860px) { .crypto-fx-grid { grid-template-columns: minmax(0, 1fr); } }
+.crypto-fx-card { --t: var(--ink-3); --t-rgb: var(--white-rgb); position: relative; border-radius: var(--r-lg); background: var(--glass-1); box-shadow: 0 0 0 1px var(--line-2) inset; transition: box-shadow var(--dur-med), transform var(--dur-med) var(--ease-snap); }
+.crypto-fx-card.is-up { --t: var(--up); --t-rgb: var(--up-rgb); }
+.crypto-fx-card.is-down { --t: var(--down); --t-rgb: var(--down-rgb); }
+.crypto-fx-card::before { content: ""; position: absolute; left: var(--s-6); right: var(--s-6); top: 0; height: 2px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, transparent, var(--t), transparent); opacity: 0.85; }
+.crypto-fx-card.is-held { background: linear-gradient(160deg, rgb(var(--crypto-rgb) / 0.16), rgb(var(--crypto-rgb) / 0.04) 60%), var(--glass-1); box-shadow: 0 0 0 1px rgb(var(--crypto-rgb) / 0.5) inset, 0 0 60px -20px rgb(var(--crypto-rgb) / 0.5); }
+.crypto-fx-card.is-focus { box-shadow: 0 0 0 1.5px rgb(var(--crypto-rgb) / 0.85) inset, 0 0 60px -16px rgb(var(--crypto-rgb) / 0.55); }
+.crypto-fx-in { display: flex; flex-direction: column; gap: var(--s-5); padding: var(--s-6); min-height: 288px; border-radius: inherit; outline-offset: -3px; }
+.crypto-fx-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); }
+.crypto-fx-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.crypto-fx-sym { font-size: var(--fs-xl); line-height: 0.95; font-weight: 750; color: var(--crypto-ink); }
+.crypto-fx-name { font-size: var(--fs-sm); color: var(--ink-2); }
+.crypto-fx-trend { display: inline-flex; align-items: center; height: 28px; padding: 0 var(--s-3); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 650; white-space: nowrap; color: var(--t); background: rgb(var(--t-rgb) / 0.1); box-shadow: 0 0 0 1px rgb(var(--t-rgb) / 0.4) inset; }
+.crypto-fx-days-text { font-size: var(--fs-subtitle); font-weight: 600; line-height: 1.2; color: var(--ink); }
+.crypto-fx-track { height: 8px; margin-top: var(--s-3); border-radius: var(--r-pill); overflow: hidden; background: var(--glass-2); }
+.crypto-fx-track i { display: block; height: 100%; border-radius: var(--r-pill); transform-origin: left; background: var(--t); box-shadow: 0 0 14px var(--t); }
+.crypto-fx-track i.is-none { background: var(--ink-3); box-shadow: none; }
+.crypto-fx-hold { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-3) var(--s-4); min-height: 40px; }
+.crypto-fx-value { line-height: 1; }
+.crypto-fx-dash { font-family: var(--font-display); font-size: var(--fs-num-md); color: var(--ink-2); }
+.crypto-fx-pnl { display: inline-flex; align-items: baseline; gap: var(--s-2); }
+.crypto-fx-since, .crypto-fx-cash { font-size: var(--fs-sm); color: var(--ink-3); }
+.crypto-fx-next { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); font-size: var(--fs-base); line-height: 1.45; color: var(--ink); background: rgb(var(--black-rgb) / 0.28); box-shadow: 0 0 0 1px var(--line) inset; }
+@media (max-width: 640px) { .crypto-fx-in { padding: var(--s-5); min-height: 0; } }
+.crypto-slots-tile.is-few .crypto-slots { flex: 0 0 auto; grid-auto-rows: 196px; }
+.crypto-slots-tile.is-few .crypto-slot { min-height: 196px; }
+.crypto-slots-tile.is-few .crypto-slots-rule { margin-top: auto; }
+.crypto-slots-tile.is-few .crypto-slots + .crypto-slots-rule { margin-top: auto; }
+@container (max-width: 559px) { .crypto-slots-tile.is-few .crypto-slot { min-height: 150px; } .crypto-slots-tile.is-few .crypto-slots { grid-auto-rows: 150px; } }

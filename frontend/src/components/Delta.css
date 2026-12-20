@@ -1,0 +1,3 @@
+.delta { display: inline-flex; align-items: center; gap: 0.35em; white-space: nowrap; font-weight: 500; }
+.delta--up { color: var(--up); } .delta--down { color: var(--down); } .delta--flat { color: var(--ink-2); }
+.delta--sm { font-size: var(--fs-xs); } .delta--md { font-size: var(--fs-sm); } .delta--lg { font-size: 16px; font-weight: 600; }

@@ -1,0 +1,41 @@
+__pycache__/
+*.pyc
+*.env
+!/frontend/.env
+!.env.example
+*.session
+*.log
+history.db
+*.db
+*.db-wal
+*.db-shm
+.venv/
+/dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+logs/
+
+# Node.js
+node_modules/
+
+# Claude Code / OMC
+.claude/
+.superpowers/
+.omc/
+.playwright-mcp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# ML model artifacts (generated, not source)
+*.joblib
+
+# Build artifacts
+mrmrktkt/dashboard/static/styles.css
+*.png

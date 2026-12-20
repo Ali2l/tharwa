@@ -1,0 +1,95 @@
+/* Base: reset, type utilities, sky, layout grid, global motion rules. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--shell-h, 64px) + 12px); scroll-padding-bottom: 12px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-base);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input { font: inherit; color: inherit; }
+svg { display: block; }
+::selection { background: rgb(var(--hunt-rgb) / 0.35); color: #fff; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: var(--r-sm); }
+
+/* ---- Type utilities ---- */
+.tnum, .mono { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+.mono { font-family: var(--font-mono); font-feature-settings: "tnum" 1, "zero" 1; }
+.display { font-family: var(--font-display); font-variation-settings: "opsz" 96; font-optical-sizing: none; letter-spacing: -0.035em; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+.display-tight { font-family: var(--font-display); font-variation-settings: "opsz" 48; font-stretch: 82%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+.label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--ink-3); }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--ink-2); } .warn { color: var(--warn); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Sky: slow CSS aurora behind the whole app (cheap, no canvas), plus film grain ---- */
+.sky {
+  position: fixed; inset: 0; z-index: var(--z-sky); pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(1200px 520px at 12% -8%, rgb(var(--hold-rgb) / 0.17), transparent 62%),
+    radial-gradient(900px 480px at 88% -12%, rgb(var(--hunt-rgb) / 0.13), transparent 60%),
+    radial-gradient(900px 600px at 70% 112%, rgb(var(--crypto-rgb) / 0.07), transparent 60%),
+    var(--bg);
+}
+.sky::before, .sky::after {
+  content: ""; position: absolute; inset: -20%;
+  background: conic-gradient(from 210deg at 30% 20%, transparent 0deg, rgb(var(--up-rgb) / 0.07) 40deg, transparent 90deg, rgb(var(--hold-rgb) / 0.08) 160deg, transparent 220deg);
+  filter: blur(60px);
+  animation: sky-drift 38s ease-in-out infinite alternate;
+}
+.sky::after {
+  background: conic-gradient(from 20deg at 75% 30%, transparent 0deg, rgb(var(--hunt-rgb) / 0.06) 50deg, transparent 120deg);
+  animation-duration: 52s; animation-direction: alternate-reverse;
+}
+@keyframes sky-drift { 0% { transform: translate3d(-3%, -2%, 0) rotate(0deg); } 100% { transform: translate3d(4%, 3%, 0) rotate(8deg); } }
+.grain {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---- Page frame + bento grid ---- */
+.page { position: relative; z-index: var(--z-page); width: 100%; max-width: var(--page-max); margin: 0 auto; padding: var(--s-4) var(--page-pad) var(--s-16); }
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+/* Tile/Panel span: set via <Tile span={{ base: 12, md: 6, xl: 4 }}> (writes --c-base/--c-md/--c-xl) */
+.bento > * { grid-column: span var(--c-base, 12); min-width: 0; }
+@media (min-width: 768px) { .bento > * { grid-column: span var(--c-md, var(--c-base, 12)); } }
+@media (min-width: 1024px) { .bento > * { grid-column: span var(--c-lg, var(--c-md, var(--c-base, 12))); } }
+@media (min-width: 1280px) { .bento > * { grid-column: span var(--c-xl, var(--c-lg, var(--c-md, var(--c-base, 12)))); } }
+@media (max-width: 1023px) { .page { padding-bottom: 104px; } html { scroll-padding-bottom: 104px; } }
+
+* { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.15) transparent; }
+
+/* ---- Global motion rules ---- */
+/* Tab hidden: every CSS loop stops */
+[data-hidden="true"] *, [data-hidden="true"] *::before, [data-hidden="true"] *::after { animation-play-state: paused !important; }
+/* Paused bot: the screen visibly freezes. All CSS loops stop, colour drains, an amber frame appears. */
+[data-paused="true"] *, [data-paused="true"] *::before, [data-paused="true"] *::after { animation-play-state: paused !important; }
+[data-paused="true"] .sky::before, [data-paused="true"] .sky::after { opacity: 0.35; }
+.sr-only-focusable:focus { position: static; width: auto; height: auto; clip: auto; }
+/* Paused: a fixed backdrop layer drains the colour. It is not a filter on .page or .tile, so position:fixed
+   overlays (drawers, dialogs) inside a page are never trapped by an ancestor filter. */
+.freeze-drain { position: fixed; inset: 0; z-index: 20; pointer-events: none; backdrop-filter: saturate(1); -webkit-backdrop-filter: saturate(1); transition: backdrop-filter 700ms var(--ease-out), -webkit-backdrop-filter 700ms var(--ease-out); }
+[data-paused="true"] .freeze-drain { backdrop-filter: saturate(0.42); -webkit-backdrop-filter: saturate(0.42); }
+.freeze-frame {
+  position: fixed; inset: 0; z-index: var(--z-modal); pointer-events: none;
+  box-shadow: inset 0 0 0 2px rgb(var(--warn-rgb) / 0.75), inset 0 0 90px 0 rgb(var(--warn-rgb) / 0.16);
+  opacity: 0; transition: opacity 500ms var(--ease-out);
+}
+[data-paused="true"] .freeze-frame { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+.page-loading { min-height: 60vh; }

@@ -1,0 +1,6 @@
+.areachart { position: relative; width: 100%; }
+.ac-tick { font-family: var(--font-mono); font-size: 10px; fill: var(--ink-3); }
+.ac-tip { position: absolute; top: 4px; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: var(--r-sm); font-size: 11px; background: var(--surface-2); box-shadow: var(--e-pop); pointer-events: none; }
+.ac-tip b { color: var(--ink); font-weight: 600; }
+.ac-tip span { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.ac-tip i { width: 7px; height: 7px; border-radius: 50%; }

@@ -1,0 +1,22 @@
+.pill { --p: var(--ink-2); --p-rgb: 255 255 255;
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--r-pill);
+  font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; color: var(--p); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1;
+  background: rgb(var(--p-rgb) / 0.07); box-shadow: 0 0 0 1px rgb(var(--p-rgb) / 0.2) inset; }
+.pill--up { --p: var(--up); --p-rgb: var(--up-rgb); }
+.pill--down { --p: var(--down); --p-rgb: var(--down-rgb); }
+.pill--warn { --p: var(--warn); --p-rgb: var(--warn-rgb); }
+.pill--hold { --p: var(--hold-ink); --p-rgb: var(--hold-rgb); }
+.pill--hunt { --p: var(--hunt-ink); --p-rgb: var(--hunt-rgb); }
+.pill--crypto { --p: var(--crypto-ink); --p-rgb: var(--crypto-rgb); }
+.pill-dot { position: relative; width: 6px; height: 6px; border-radius: 50%; background: currentColor; color: inherit; }
+.pill-dot.is-live::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: currentColor; opacity: 0.45; animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes ping { 75%, 100% { transform: scale(2.1); opacity: 0; } }
+
+.sbadge { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; color: var(--s-ink); }
+.sbadge-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--s); box-shadow: 0 0 12px var(--s); flex: none; }
+.sbadge--sm { font-size: var(--fs-xs); } .sbadge--sm .sbadge-dot { width: 7px; height: 7px; }
+.sbadge--md { font-size: var(--fs-sm); }
+.sbadge--lg { font-family: var(--font-display); font-variation-settings: "opsz" 48; font-stretch: 82%; font-size: var(--fs-title); letter-spacing: -0.02em; line-height: 1; font-weight: 700; }
+.sbadge--lg .sbadge-dot { width: 11px; height: 11px; }
+
+.kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--ink-2); background: rgb(255 255 255 / 0.06); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12) inset, 0 -1px 0 rgb(0 0 0 / 0.4) inset; }

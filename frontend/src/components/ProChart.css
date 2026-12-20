@@ -1,0 +1,3 @@
+.prochart { width: 100%; position: relative; height: var(--h-base, 460px); }
+@media (min-width: 768px) { .prochart { height: var(--h-md, var(--h-base, 460px)); } }
+.prochart a[href*="tradingview"] { display: none; }

@@ -1,0 +1,47 @@
+# =================================================================
+# IBC Config for MrMrktkt — IB Gateway Auto-Restart
+# Copy to: %USERPROFILE%\Documents\IBC\config.ini
+# Then fill in IbLoginId and IbPassword
+# =================================================================
+
+# --- Login (FILL THESE IN) ---
+IbLoginId=
+IbPassword=
+
+# --- Trading Mode ---
+TradingMode=paper
+
+# --- Gateway Settings ---
+IbDir=C:\Jts
+MinimizeMainWindow=yes
+ExistingSessionDetectedAction=primary
+
+# --- Auto-Accept Dialogs ---
+AcceptNonBrokerageAccountWarning=yes
+AcceptBidAskLastSizeDisplayUpdateNotification=accept
+
+# --- API Connections ---
+AcceptIncomingConnectionAction=accept
+
+# --- Order Precautions ---
+BypassOrderPrecautions=yes
+
+# --- Auto-Restart (Mon-Sat, no 2FA needed) ---
+AutoRestartTime=23:45
+IbAutoClosedown=no
+
+# --- Sunday Cold Restart (requires IBKR Mobile 2FA approval) ---
+ColdRestartTime=06:00
+
+# --- 2FA Settings ---
+SecondFactorDevice=
+SecondFactorAuthenticationTimeout=180
+ReloginAfterSecondFactorAuthenticationTimeout=yes
+
+# --- Logging ---
+SuppressInfoMessages=yes
+LogStructureScope=known
+LogStructureWhen=never
+
+# --- FIX (disabled) ---
+FIX=no

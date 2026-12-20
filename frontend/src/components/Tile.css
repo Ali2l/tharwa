@@ -1,0 +1,47 @@
+.tile {
+  --mx: 50%; --my: 50%; --spot: 255 255 255; --spot-o: 0;
+  position: relative; isolation: isolate; padding: var(--s-6);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(140% 90% at 50% -10%, rgb(var(--spot) / 0.07), transparent 55%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0) 38%),
+    var(--tile-fill);
+  box-shadow: var(--e-tile), 0 0 48px -8px rgb(var(--spot) / 0.09) inset;
+  transition: box-shadow var(--dur-med) ease;
+}
+.tile--flush { padding: 0; }
+.tile::before { /* soft inner light that follows the pointer */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgb(var(--spot) / 0.085), transparent 45%);
+  opacity: var(--spot-o); transition: opacity 0.4s ease;
+}
+.tile::after { /* lit rim under the pointer */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: radial-gradient(280px circle at var(--mx) var(--my), rgb(var(--spot) / 0.75), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: var(--spot-o); transition: opacity 0.4s ease;
+}
+.tile:hover { --spot-o: 1; }
+.tile--calm:hover { --spot-o: 0; }
+@media (max-width: 767px) { .tile { padding: var(--s-5); } .tile--flush { padding: 0; } }
+
+.tile-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); }
+.tile-head-text { min-width: 0; }
+.tile-kicker { margin-bottom: var(--s-1); }
+.tile-title { font-size: var(--fs-md); line-height: 1; font-weight: 600; color: var(--ink); }
+.tile-aside { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; justify-content: flex-end; }
+
+/* Border beam: a light that travels round a tile's rim */
+@property --beam-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.beam {
+  position: absolute; inset: 0; border-radius: inherit; padding: 1.25px; pointer-events: none; z-index: 3;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 250deg,
+    rgb(var(--beam-a, 163 181 255) / 0) 262deg, rgb(var(--beam-a, 163 181 255) / 0.95) 300deg,
+    rgb(var(--beam-b, 242 168 255) / 1) 330deg, rgb(var(--beam-c, 255 185 138) / 0.9) 350deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: beam-spin 7s linear infinite;
+}
+@keyframes beam-spin { to { --beam-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .beam { animation: none; --beam-angle: 300deg; } }

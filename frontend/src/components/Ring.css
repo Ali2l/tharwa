@@ -1,0 +1,9 @@
+.ring { position: relative; flex: none; }
+.ring-seg { cursor: pointer; transition: opacity .25s; outline: none; }
+.ring-orbit { transform-origin: 0 0; animation: ring-orbit 8s linear infinite; }
+@keyframes ring-orbit { to { transform: rotate(360deg); } }
+.ring-centre { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
+.ring-big { font-size: clamp(24px, calc(var(--ring) * 0.15), 32px); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ring-sub { margin-top: 4px; font-size: var(--fs-xs); font-weight: 650; color: var(--ink); }
+.ring-sub2 { font-size: var(--fs-label); color: var(--ink-3); }
+.ring-centre .label { margin-top: 5px; }

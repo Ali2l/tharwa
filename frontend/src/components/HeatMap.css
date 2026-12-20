@@ -1,0 +1,25 @@
+.hm { position: relative; width: 100%; height: var(--h-base, 380px); }
+@media (min-width: 768px) { .hm { height: var(--h-md, var(--h-base, 380px)); } }
+.hm-scale { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-label); color: var(--ink-3); }
+.hm-scale i { width: 84px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, rgb(var(--heat-neg)), rgb(var(--heat-mid)), rgb(var(--heat-pos))); box-shadow: 0 0 0 1px var(--line-2); }
+.hm-group { position: absolute; pointer-events: none; }
+.hm-group-label { position: absolute; top: 0; left: 2px; right: 2px; display: flex; gap: 8px; align-items: baseline; white-space: nowrap; overflow: hidden; font-size: 11px; color: var(--ink-3); opacity: 1; }
+.hm-group-label b { font-weight: 650; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hm-group-label span { flex: none; }
+.hm-cell { position: absolute; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; padding: 7px 8px; overflow: hidden; border-radius: 10px; color: #fff; cursor: default; outline: none;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06) inset, 0 0 calc(24px * var(--glow)) -4px rgb(var(--gc) / calc(0.5 * var(--glow))) inset; transition: transform var(--dur-fast) var(--ease-snap), box-shadow var(--dur-fast), filter var(--dur-fast), background var(--dur-med); }
+.hm-cell:hover, .hm-cell:focus-visible, .hm-cell.is-hover { transform: scale(1.025); z-index: 2; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85) inset, 0 8px 30px -8px rgb(0 0 0 / 0.7); filter: brightness(1.15); }
+.hm-cell.is-spot { animation: hm-spot 1.4s ease-out 2; }
+@keyframes hm-spot { 0%, 100% { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06) inset; } 50% { box-shadow: 0 0 0 2px #fff inset, 0 0 28px rgb(255 255 255 / 0.5); } }
+.hm-cell.is-intro { opacity: 0; animation: hm-in 0.7s var(--ease-out) forwards; transform: perspective(600px) rotateX(24deg) translateY(10px) scale(0.92); }
+@keyframes hm-in { to { opacity: 1; transform: none; } }
+.hm-sym { font-family: var(--font-display); font-variation-settings: "opsz" 36; font-stretch: 85%; font-weight: 700; letter-spacing: -0.01em; line-height: 1; text-shadow: 0 1px 8px rgb(0 0 0 / 0.5); }
+.hm-mv { font-size: 12px; font-weight: 500; color: rgb(255 255 255 / 0.92); }
+.hm-val { font-size: var(--fs-label); color: rgb(255 255 255 / 0.92); }
+.hm-tip { position: absolute; z-index: 5; width: 224px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); box-shadow: var(--e-pop); pointer-events: none; font-size: 12px; }
+.hm-tip-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.hm-tip-head b { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+.hm-tip-head span { color: var(--ink-3); font-size: 11px; }
+.hm-tip dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.hm-tip dt { color: var(--ink-3); } .hm-tip dd { text-align: right; color: var(--ink); font-family: var(--font-mono); }
+.hm-tip--sheet { left: 4px; right: 4px; bottom: 4px; top: auto; width: auto; }

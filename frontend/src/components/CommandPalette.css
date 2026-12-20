@@ -1,0 +1,22 @@
+.palette-overlay { position: fixed; inset: 0; z-index: var(--z-modal); background: rgb(4 3 10 / 0.66); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fade-in 160ms ease-out; }
+.palette-content { position: fixed; z-index: calc(var(--z-modal) + 1); top: 14vh; left: 50%; transform: translateX(-50%); width: min(620px, calc(100vw - 24px)); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); box-shadow: var(--e-pop); animation: pal-in 220ms var(--ease-out); }
+@keyframes pal-in { from { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.98); } }
+@keyframes fade-in { from { opacity: 0; } }
+.palette-input { display: flex; align-items: center; gap: var(--s-3); padding: 0 var(--s-4); height: 56px; border-bottom: 1px solid var(--line-2); }
+.palette-icon { color: var(--ink-3); display: flex; }
+.palette-input input { flex: 1; height: 100%; background: none; border: 0; outline: none; font-size: 16px; color: var(--ink); }
+.palette-input input::placeholder { color: var(--ink-3); }
+.palette-list { max-height: min(420px, 56vh); overflow: auto; padding: var(--s-2); }
+.palette-list [cmdk-group-heading] { padding: 10px 10px 6px; font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); }
+.palette-list [cmdk-item] { display: flex; align-items: center; gap: var(--s-3); padding: 0 10px; height: 40px; border-radius: var(--r-sm); font-size: 14px; cursor: pointer; color: var(--ink); }
+.palette-list [cmdk-item][data-selected="true"] { background: rgb(255 255 255 / 0.09); box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / 0.3) inset; }
+.palette-list [cmdk-item][data-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+.pi-icon { display: flex; width: 20px; justify-content: center; color: var(--ink-2); }
+.pi-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pi-label.dim { color: var(--ink-3); font-size: 12px; }
+.pi-sym { font-family: var(--font-mono); font-weight: 600; width: 52px; }
+.pi-note { font-size: 11px; color: var(--ink-3); }
+.pi-fig { font-size: 12px; }
+.palette-empty { padding: var(--s-6); text-align: center; color: var(--ink-3); font-size: 13px; }
+.palette-foot { display: flex; gap: var(--s-4); padding: 10px var(--s-4); border-top: 1px solid var(--line); font-size: 11px; color: var(--ink-3); }
+.palette-foot span { display: flex; align-items: center; gap: 4px; }
