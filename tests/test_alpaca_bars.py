@@ -37,7 +37,12 @@ async def test_symbol_conversion_both_ways_with_fake_client():
 
         def get_stock_latest_trade(self, request):
             self.trades_request = request
-            return {"BRK.B": SimpleNamespace(price=511), "AAPL": SimpleNamespace(price=222)}
+            trades = {
+                "BRK.B": SimpleNamespace(price=511, timestamp=datetime.fromisoformat("2026-11-25T10:00:00-05:00")),
+                "AAPL": SimpleNamespace(price=222),
+                "MSFT": SimpleNamespace(price=350, timestamp=datetime(2026, 11, 25, 15)),
+            }
+            return {symbol: trades[symbol] for symbol in request.symbol_or_symbols}
 
     client = Client()
     source = AlpacaDailyBars("", "", client=client)
@@ -59,6 +64,11 @@ async def test_symbol_conversion_both_ways_with_fake_client():
     assert request.end - request.start == timedelta(days=34)
     assert await source.last_prices(["BRK-B", "AAPL"]) == {"BRK-B": 511, "AAPL": 222}
     assert client.trades_request.symbol_or_symbols == ["BRK.B", "AAPL"]
+    assert client.trades_request.feed == DataFeed.IEX
+    assert await source.latest_trade_snapshot(["BRK-B", "AAPL", "MSFT"]) == {
+        "BRK-B": (511, datetime(2026, 11, 25, 15, tzinfo=UTC)), "AAPL": (222, None), "MSFT": (350, None),
+    }
+    assert client.trades_request.symbol_or_symbols == ["BRK.B", "AAPL", "MSFT"]
     assert client.trades_request.feed == DataFeed.IEX
 
 
@@ -148,6 +158,7 @@ async def test_client_error_raises_broker_unavailable():
     source = AlpacaDailyBars("", "", client=Client())
     for call, safe in ((source.closes(["BRK-B"], 252), False),
                        (source.last_prices(["BRK-B"]), True),
+                       (source.latest_trade_snapshot(["BRK-B"]), True),
                        (source.latest_quotes(["BRK-B"]), True)):
         with pytest.raises(BrokerUnavailableError) as error:
             await call

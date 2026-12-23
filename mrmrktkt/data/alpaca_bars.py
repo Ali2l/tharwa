@@ -225,6 +225,35 @@ class AlpacaDailyBars:
         """Latest SIP trade prices, using the bot's dash-separated symbols."""
         return await self._last_prices(symbols, timeout=30)
 
+    async def latest_trade_snapshot(self, symbols: list[str]) -> dict[str, tuple[float, datetime | None]]:
+        """Keep undated IEX prices for valuation without assuming when they traded."""
+        if not symbols:
+            return {}
+        request = StockLatestTradeRequest(
+            symbol_or_symbols=list(dict.fromkeys(s.replace("-", ".") for s in symbols)),
+            feed=DataFeed.IEX,
+        )
+        try:
+            trades = await asyncio.wait_for(
+                asyncio.to_thread(self._client.get_stock_latest_trade, request), timeout=30,
+            )
+            result = {}
+            for symbol, trade in trades.items():
+                try:
+                    price = float(getattr(trade, "price", None))
+                except (TypeError, ValueError, OverflowError):
+                    continue
+                timestamp = getattr(trade, "timestamp", None)
+                try:
+                    aware = isinstance(timestamp, datetime) and timestamp.utcoffset() is not None
+                    at = timestamp.astimezone(UTC) if aware else None
+                except (TypeError, ValueError, OverflowError):
+                    at = None
+                result[symbol.replace(".", "-")] = (price, at)
+            return result
+        except Exception as exc:  # noqa: BLE001 -- sanitize every SDK/transport failure
+            raise _price_failure("Alpaca latest trades unavailable", exc) from None
+
     async def latest_trades(
         self, symbols: list[str], timeout: float = 20.0,
     ) -> dict[str, tuple[float, datetime]]:

@@ -51,10 +51,20 @@ from mrmrktkt.storage.operator_audit import record_reconciliation
 from mrmrktkt.strategy.signals import Instrument
 
 logger = logging.getLogger(__name__)
+LOSS_LIMIT_MAX_TRADE_AGE = timedelta(minutes=30)
+LOSS_LIMIT_CLOCK_SKEW = timedelta(seconds=30)
 
 
 def _utc(at: datetime) -> datetime:
     return at.replace(tzinfo=UTC) if at.tzinfo is None else at.astimezone(UTC)
+
+
+def _live_trade(at: object, observed: datetime) -> bool:
+    try:
+        return (isinstance(at, datetime) and at.utcoffset() is not None
+                and observed - LOSS_LIMIT_MAX_TRADE_AGE <= at <= observed + LOSS_LIMIT_CLOCK_SKEW)
+    except (TypeError, ValueError, OverflowError):
+        return False
 
 
 def _failure(text: str, cause_code: str, **details) -> ValueError:
@@ -361,16 +371,26 @@ class HuntSleeve:
         return prices
 
     async def _price_snapshot(self, symbols) -> tuple[dict[str, float], dict[str, float]]:
-        """Return live quotes and a copy supplemented with daily closes."""
+        """Only fresh trades can trigger a loss limit. All prices can value holdings."""
         symbols = sorted(set(symbols))
         if not symbols:
             return {}, {}
+        # Alpaca's market-context latest_trades assumes UTC for naive timestamps.
+        latest = getattr(self.bars, "latest_trade_snapshot", None) or getattr(self.bars, "latest_trades", None)
         try:
-            quoted = await self.bars.last_prices(symbols)
+            trades = await latest(symbols) if latest is not None else await self.bars.last_prices(symbols)
+            observed = _utc(self._clock())
+            if latest is None:
+                trades = {symbol: (price, None) for symbol, price in trades.items()}
         except Exception:  # noqa: BLE001 - unavailable quotes fall back to daily closes
-            quoted = {}
-        live_prices = {s: float(quoted[s]) for s in symbols if _price(quoted.get(s))}
-        prices = live_prices.copy()
+            trades = {}
+        live_prices, prices = {}, {}
+        for symbol in symbols:
+            price, at = trades.get(symbol, (None, None))
+            if _price(price):
+                prices[symbol] = float(price)
+                if _live_trade(at, observed):
+                    live_prices[symbol] = prices[symbol]
         missing = [s for s in symbols if s not in prices]
         if missing:
             try:
@@ -594,36 +614,54 @@ class HuntSleeve:
                 raise BrokerUnavailableError("Unfilled thesis exit; stopping cycle", cause_code="partial",
                                              details={"symbol": symbol})
 
+    def _time_close_reason(self, record, now) -> str | None:
+        return must_close(record.opened_at.astimezone(ET).date() if record.opened_at else None,
+                          date.fromisoformat(record.proposal["deadline"]), now.astimezone(ET).date(),
+                          _days(record.opened_at, now), record.renewed_until_day, self.cfg.hunt)
+
+    async def _save_loss_breach(self, record, now, report, live_prices) -> bool:
+        limit = record.proposal.get("max_loss_pct")
+        if (record.status not in ("open", "pending_entry") or limit is None
+                or self._time_close_reason(record, now)):
+            return False
+        if record.status == "pending_entry" and not await self._holdings(record.id):
+            return False
+        marked = marked_holdings_return(await self.store.events(record.id), live_prices)
+        if marked is None:
+            logger.warning("Skipping loss limit for thesis %s: missing or invalid prices for held shares",
+                           record.id)
+        elif marked * 100 <= -limit or math.isclose(marked * 100, -limit, rel_tol=1e-12):
+            if record.status == "pending_entry":
+                await self._finish_entry(record, now, report, "entry ended before exit")
+                record = await self.store.get(record.id)
+            await self.store.set_status(record.id, "closing", "loss_limit", now)
+            return True
+        return False
+
     async def _code_closes(self, now, report, live_prices) -> None:
-        today = now.astimezone(ET).date()
+        # Persist every breach before an exit lookup or order can abort the cycle.
+        for record in await self.store.open_and_waiting():
+            await self._save_loss_breach(record, now, report, live_prices)
+
         for record in await self.store.open_and_waiting():
             events = await self._events(record.id)
             done = {e.detail["plan_id"] for e in events if e.kind == "close_complete"}
-            for plan in (e for e in events if e.kind == "close_plan" and e.id not in done):
+            plans = [e for e in events if e.kind == "close_plan" and e.id not in done]
+            for plan in plans:
                 await self._close(record, [o["symbol"] for o in plan.detail["orders"]],
                                   plan.detail["reason"], now, report)
                 record = await self.store.get(record.id)
             if record.status in ("closed", "rejected"):
                 continue
             held = await self._holdings(record.id)
-            reason = must_close(record.opened_at.astimezone(ET).date() if record.opened_at else None,
-                                date.fromisoformat(record.proposal["deadline"]), today,
-                                _days(record.opened_at, now), record.renewed_until_day, self.cfg.hunt)
+            reason = self._time_close_reason(record, now)
             if record.status == "closing":
                 closing = [e for e in events if e.kind == "status" and e.detail["to"] == "closing"]
                 reason = closing[-1].detail["reason"] if closing else reason or "exit recovery"
-            limit = record.proposal.get("max_loss_pct")
-            if not reason and record.status == "open" and held and limit is not None:
-                # A recovered plan may have sold some picks since the cycle's gain mark.
-                marked = marked_holdings_return(await self.store.events(record.id), live_prices)
-                if marked is None:
-                    logger.warning("Skipping loss limit for thesis %s: missing or invalid prices for held shares",
-                                   record.id)
-                elif marked * 100 <= -limit or math.isclose(marked * 100, -limit, rel_tol=1e-12):
-                    reason = "loss_limit"
-                    # Preserve the breach even if the exit price lookup fails.
-                    await self.store.set_status(record.id, "closing", reason, now)
-                    record = await self.store.get(record.id)
+            elif plans and await self._save_loss_breach(record, now, report, live_prices):
+                # Plan recovery may have sold some picks, changing the remaining return.
+                reason = "loss_limit"
+                record = await self.store.get(record.id)
             if reason:
                 if held:
                     await self._close(record, held, reason, now, report)
