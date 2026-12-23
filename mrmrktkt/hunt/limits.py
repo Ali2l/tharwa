@@ -73,6 +73,9 @@ def validate_proposal(
         problems.append("wait_for_trigger requires a trigger")
     if not valid.proven_wrong_if.strip():
         problems.append("proven_wrong_if must not be empty")
+    if valid.max_loss_pct > valid.expected_gain_pct:
+        problem_codes[len(problems)] = "loss_above_gain"
+        problems.append("loss limit must not exceed expected gain")
     rejected.extend(Rejection(valid.title, reason, problem_codes.get(index, "rejection"))
                     for index, reason in enumerate(problems))
     return (None if problems else valid), rejected

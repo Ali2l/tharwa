@@ -28,7 +28,7 @@ from mrmrktkt.hunt.limits import (
     validate_proposal,
 )
 from mrmrktkt.hunt.schema import JudgeDecision, bounded_text
-from mrmrktkt.hunt.scoring import benchmark_return, stock_list_members
+from mrmrktkt.hunt.scoring import _price, benchmark_return, marked_holdings_return, stock_list_members
 from mrmrktkt.hunt.store import ThesisStore, thesis_gain_state
 from mrmrktkt.sleeves.execution import (
     QuoteBatch,
@@ -357,16 +357,20 @@ class HuntSleeve:
                                              if not math.isclose(totals.get(s, 0), actual.get(s, 0), abs_tol=1e-6, rel_tol=0)]})
 
     async def _prices(self, symbols) -> dict[str, float]:
+        _, prices = await self._price_snapshot(symbols)
+        return prices
+
+    async def _price_snapshot(self, symbols) -> tuple[dict[str, float], dict[str, float]]:
+        """Return live quotes and a copy supplemented with daily closes."""
         symbols = sorted(set(symbols))
         if not symbols:
-            return {}
+            return {}, {}
         try:
             quoted = await self.bars.last_prices(symbols)
         except Exception:  # noqa: BLE001 - unavailable quotes fall back to daily closes
             quoted = {}
-        prices = {s: float(quoted[s]) for s in symbols
-                  if s in quoted and quoted[s] is not None
-                  and math.isfinite(quoted[s]) and quoted[s] > 0}
+        live_prices = {s: float(quoted[s]) for s in symbols if _price(quoted.get(s))}
+        prices = live_prices.copy()
         missing = [s for s in symbols if s not in prices]
         if missing:
             try:
@@ -374,11 +378,11 @@ class HuntSleeve:
                 for symbol in missing:
                     if symbol in closes:
                         available = closes[symbol].dropna()
-                        if len(available) and math.isfinite(available.iloc[-1]) and available.iloc[-1] > 0:
+                        if len(available) and _price(available.iloc[-1]):
                             prices[symbol] = float(available.iloc[-1])
             except Exception:
                 logger.warning("Hunt daily price fallback unavailable", exc_info=True)
-        return prices
+        return live_prices, prices
 
     async def _record_prices(self, prices, now) -> None:
         for record in await self.store.open_and_waiting():
@@ -590,7 +594,7 @@ class HuntSleeve:
                 raise BrokerUnavailableError("Unfilled thesis exit; stopping cycle", cause_code="partial",
                                              details={"symbol": symbol})
 
-    async def _code_closes(self, now, report) -> None:
+    async def _code_closes(self, now, report, live_prices) -> None:
         today = now.astimezone(ET).date()
         for record in await self.store.open_and_waiting():
             events = await self._events(record.id)
@@ -608,6 +612,18 @@ class HuntSleeve:
             if record.status == "closing":
                 closing = [e for e in events if e.kind == "status" and e.detail["to"] == "closing"]
                 reason = closing[-1].detail["reason"] if closing else reason or "exit recovery"
+            limit = record.proposal.get("max_loss_pct")
+            if not reason and record.status == "open" and held and limit is not None:
+                # A recovered plan may have sold some picks since the cycle's gain mark.
+                marked = marked_holdings_return(await self.store.events(record.id), live_prices)
+                if marked is None:
+                    logger.warning("Skipping loss limit for thesis %s: missing or invalid prices for held shares",
+                                   record.id)
+                elif marked * 100 <= -limit or math.isclose(marked * 100, -limit, rel_tol=1e-12):
+                    reason = "loss_limit"
+                    # Preserve the breach even if the exit price lookup fails.
+                    await self.store.set_status(record.id, "closing", reason, now)
+                    record = await self.store.get(record.id)
             if reason:
                 if held:
                     await self._close(record, held, reason, now, report)
@@ -668,6 +684,12 @@ class HuntSleeve:
         elif gains["target_reached"] and review.verdict in ("keep", "trigger_not_yet"):
             await self.store.add_event(record.id, "review", review.model_dump(), now)
             await self._close(record, gains["target_reached_symbols"], "expected_gain_reached", now, report)
+            return
+        elif review.verdict == "close_other" and record.status == "waiting" and not await self._holdings(record.id):
+            await self.store.add_event(record.id, "review", review.model_dump(), now)
+            await self.store.set_status(record.id, "closed", "close_other", now)
+            report.closed.append({"id": record.id, "title": record.proposal["title"],
+                                  "reason": "close_other", "return": None})
             return
         elif review.verdict == "proven_wrong" and record.status in ("waiting", "pending_entry"):
             held = await self._holdings(record.id)
@@ -884,8 +906,9 @@ class HuntSleeve:
                 await self._reconcile()
                 report.reconciled = True
                 held_symbols = {position.symbol for position in await self.ledger.positions("hunt")}
-                await self._record_prices(await self._prices(held_symbols), now)
-                await self._code_closes(now, report)
+                live_prices, prices = await self._price_snapshot(held_symbols)
+                await self._record_prices(prices, now)
+                await self._code_closes(now, report, live_prices)
                 try:
                     members = await stock_list_members(self.stock_list_fn, now)
                     listed = {item[0] if isinstance(item, (tuple, list)) else item for item in members}

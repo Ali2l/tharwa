@@ -281,7 +281,7 @@ class MarketContext:
                                  ("status", {"waiting", "pending_entry", "open", "closing"})):
                 if item.get(key) in allowed:
                     entry[key] = item[key]
-            for key in ("days_held", "return_so_far", "expected_gain_pct"):
+            for key in ("days_held", "return_so_far", "expected_gain_pct", "max_loss_pct"):
                 if key in item:
                     entry[key] = _number(item[key])
             entry["target_reached"] = item.get("target_reached") is True
@@ -701,6 +701,7 @@ class ContextBuilder:
                                "kind": proposal["kind"], "status": record.status,
                                "scenario": record.active_scenario, "picks": picks,
                                "days_held": days_held, "return_so_far": None,
+                               "max_loss_pct": proposal.get("max_loss_pct"),
                                **thesis_gain_state(proposal, await self.store.events(record.id))})
             if any(item.get("target_reached") for item in result):
                 notes.append("Target-reached ideas require renew with a written reason and a higher expected gain, or a closing verdict. Keep or trigger_not_yet sells only stocks that reached the target after a successful analyst run.")

@@ -1954,7 +1954,7 @@ async def _seed_hunt_real_case(db):
                                   for symbol in ("XOM", "CVX", "COP", "EOG")]}],
             trigger="Shipping threat observed", deadline="2026-12-31",
             proven_wrong_if="Oil prices fall despite the shipping threat", conviction="low",
-            holding_days=10, expected_gain_pct=10,
+            holding_days=10, expected_gain_pct=10, max_loss_pct=5,
         )
         assert await store.create(proposal, run_id if identity == 3 else None, bought) == identity
     await store.set_status(3, "open", "Entry filled", bought)

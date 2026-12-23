@@ -32,11 +32,11 @@ class _TextModel(BaseModel):
     _multiline_fields: ClassVar[set[str]] = set()
     _literal_angle_fields: ClassVar[set[str]] = set()
 
-    @field_validator("expected_gain_pct", mode="before", check_fields=False)
+    @field_validator("expected_gain_pct", "max_loss_pct", mode="before", check_fields=False)
     @classmethod
-    def gain_is_number(cls, value):
+    def gain_is_number(cls, value, info):
         if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float))):
-            raise ValueError("expected_gain_pct must be a number")
+            raise ValueError(f"{info.field_name} must be a number")
         return value
 
     @field_validator("*")
@@ -77,6 +77,7 @@ class ThesisProposal(_TextModel):
     conviction: Literal["low", "medium", "high"]
     holding_days: int
     expected_gain_pct: float = Field(gt=0, le=300, allow_inf_nan=False)
+    max_loss_pct: float = Field(gt=0, le=50, allow_inf_nan=False)
 
 
 class ThesisReview(_TextModel):

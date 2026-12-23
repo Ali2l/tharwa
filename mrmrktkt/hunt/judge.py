@@ -70,17 +70,26 @@ position sizes.""" + (
 
 DECISION_SYSTEM = """You are an analyst for a long-only stock hunting sleeve.
 Only stocks on the provided stock list can be proposed; no ETFs, shorts, borrowing,
-options or stops. The list combines the S&P 500, Nasdaq 100 and S&P MidCap 400,
+options or stop orders; code applies max_loss_pct itself.
+The list combines the S&P 500, Nasdaq 100 and S&P MidCap 400,
 filtered for active and tradable broker stocks and the configured 20-trading-day
 average daily dollar-volume floor. Prefer a few well-argued theses; returning none is
 acceptable. Each thesis needs its story, scenarios, deadline and a specific condition
 that would prove it wrong. Each proposal must include expected_gain_pct, the expected
-gain of its picks if the idea works, greater than 0 and at most 300. An enter_now
-thesis has exactly one scenario. A
-wait_for_trigger thesis has two or more scenarios and an observable trigger; no
+gain of its picks if the idea works, greater than 0 and at most 300.
+Each proposal must also include max_loss_pct, the loss in percent from the purchase
+price at which the idea is wrong: code sells all of the idea's stocks when together
+they are down that much, checked about every 15 minutes while the market is open,
+on any day and without using your close caps. max_loss_pct must be greater than 0
+and no larger than expected_gain_pct, or code rejects the idea. Write the price
+line of proven_wrong_if so it matches max_loss_pct.
+An enter_now thesis has exactly one scenario. A wait_for_trigger thesis has two
+or more scenarios and an observable trigger; no
 purchase happens until a review identifies the scenario that happened. Use chart
 readings for entry timing. Review every provided open thesis ID, including waiting
-theses. For scenario_happened, name an existing scenario exactly. Sizes are set by
+theses. To cancel a waiting thesis that no longer makes sense, review it as close_other
+or proven_wrong: nothing is sold, no close cap or minimum hold applies, and the idea ends.
+For scenario_happened, name an existing scenario exactly. Sizes are set by
 code; do not suggest dollar amounts or position sizes. Fixed limits below are
 constraints you cannot change. Percentages use total capital across all sleeves;
 new purchases use only this sleeve's cash. Holding day limits use trading days.
@@ -172,9 +181,10 @@ _LEARNING_PERIOD_GUIDANCE = (
     "move already started. Low and medium conviction ideas are wanted when the story is specific "
     "and falsifiable. Say honestly which conviction applies: code sizes low conviction small. "
     "Do not raise conviction to get a larger size. Spread ideas across different stories and "
-    "sectors; do not open several ideas that would all win or lose on the same event. An existing "
-    "waiting idea whose trigger is no longer the best way to enter can be left to expire or "
-    "reviewed as usual; a new enter_now idea on the same stocks is allowed if the story is "
+    "sectors; do not open several ideas that would all win or lose on the same event. Cancel an "
+    "existing waiting idea with close_other when its trigger has passed or is no longer the best "
+    "way to enter, so it stops counting toward learning_target_open; a new enter_now idea on "
+    "the same stocks is allowed if the story is "
     "restated. Code's per-stock and per-idea limits still apply. Returning no new idea is still "
     "correct when nothing meets the bar of positive expected value and a clear way to be proven "
     "wrong; never invent an idea to fill a slot. All owner-facing plain-language and briefing "
@@ -318,7 +328,7 @@ class Judge:
                      stock_ranks=None, stock_ranks_error=None,
                      market_view=None, ideas_proposed=None, ideas_rejected=None, reviews=None,
                      idea_language=[], learning_period=self.cfg.learning_period,
-                     company_numbers=None, context_version=5)
+                     company_numbers=None, context_version=6)
         brief, decision, error, error_class = "", None, None, None
         try:
             await self._under_cap(today, usage)

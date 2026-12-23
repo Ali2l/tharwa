@@ -5,6 +5,7 @@ import html
 import json
 from datetime import UTC, date, datetime, timedelta
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import pandas as pd
 import pytest
@@ -45,7 +46,7 @@ def proposal(symbols=("AAA",), *, title="Catalyst thesis", kind="enter_now",
     return ThesisProposal(kind=kind, title=title, story="A scheduled demand catalyst",
                           scenarios=scenarios, trigger="Published demand figures",
                           deadline=deadline, proven_wrong_if="Demand contracts",
-                          conviction=conviction, holding_days=20, expected_gain_pct=100)
+                          conviction=conviction, holding_days=20, expected_gain_pct=100, max_loss_pct=5)
 
 
 def decision(*proposals, reviews=()):
@@ -294,6 +295,24 @@ async def test_waiting_thesis_buys_only_the_triggered_scenarios_picks(environmen
     assert second.aborted_reason is None and len(second.rejected) == 2
     assert record.status == "open" and record.active_scenario == "slowdown"
     assert [(order.symbol, order.quantity) for order in env.broker.orders] == [("CCC", 20)]
+
+
+async def test_close_other_cancels_waiting_idea_without_using_a_close_slot(environment):
+    env = environment
+    env.cfg.hunt.max_judge_closes_per_run = env.cfg.hunt.max_judge_closes_per_day = 1
+    waiting = await env.store.create(proposal(kind="wait_for_trigger"), None, OPEN)
+    held = await seed_holding(env, "BBB", OPEN)
+    env.judge.script.append(decision(reviews=[review(waiting, "close_other"), review(held, "proven_wrong")]))
+
+    report = await env.executor().cycle(OPEN, call_judge=True)
+
+    assert report.aborted_reason is None and not report.rejected
+    assert report.closed[0] == {"id": waiting, "title": "Catalyst thesis", "reason": "close_other", "return": None}
+    assert (await env.store.get(waiting)).status == "closed"
+    assert (await events(env, waiting, "review"))[0].detail["verdict"] == "close_other"
+    assert not await events(env, waiting, "judge_close_reserved")
+    assert len(await events(env, held, "judge_close_reserved")) == 1
+    assert [(order.symbol, order.action) for order in env.broker.orders] == [("BBB", Action.SELL)]
 
 
 async def test_proven_wrong_closes_early_but_discretionary_close_waits(environment):
@@ -1047,6 +1066,98 @@ async def test_same_day_reservations_obey_lowered_daily_cap(environment, reserve
     assert all([(await env.store.get(thesis_id)).status == "open" for thesis_id in ids])
     assert len(await events(env, ids[0], "judge_close_reserved")) == 1
     assert len(await events(env, ids[0], "review")) == 1
+
+
+@pytest.mark.parametrize("aaa,bbb,should_close", [
+    (325, 83, True),   # $1,805 on $1,900 cost, exactly 5% down.
+    (328, 84, False),  # $1,824, down 4% despite the large loss on BBB.
+    (None, 70, False),
+])
+async def test_loss_limit_uses_combined_held_cost_and_requires_every_price(environment, aaa, bbb, should_close):
+    env = environment
+    env.cfg.hunt.max_judge_closes_per_run = env.cfg.hunt.max_judge_closes_per_day = 0
+    env.bars.prices["AAA"] = env.broker.prices["AAA"] = 300
+    env.judge.script.append(decision(proposal(("AAA", "BBB"))))
+    sleeve = env.executor()
+    opened = await sleeve.cycle(OPEN, call_judge=True)
+    assert opened.opened[0]["picks"] == {"AAA": 3, "BBB": 10}
+    thesis_id = opened.opened[0]["id"]
+
+    env.clock.now += timedelta(minutes=15)
+    env.bars.prices.update(AAA=aaa, BBB=bbb)
+    env.bars.history = pd.DataFrame({"BBB": [bbb]})  # No daily fallback for a missing AAA.
+    env.broker.prices.update(env.bars.prices)
+    report = await sleeve.cycle(env.clock.now, call_judge=False)
+
+    assert report.aborted_reason is None
+    sells = [(order.symbol, order.quantity) for order in env.broker.orders if order.action == Action.SELL]
+    record = await env.store.get(thesis_id)
+    if not should_close:
+        assert record.status == "open" and not report.closed and not sells
+        return
+    assert record.status == "closed" and report.closed[0]["reason"] == "loss_limit"
+    assert sells == [("AAA", 3), ("BBB", 10)]
+    assert not await events(env, thesis_id, "judge_close_reserved")
+    plan, = await events(env, thesis_id, "close_plan")
+    complete, = await events(env, thesis_id, "close_complete")
+    assert plan.detail["reason"] == "loss_limit" and complete.detail["plan_id"] == plan.id
+
+
+async def test_loss_limit_ignores_daily_close_for_missing_live_quote(environment):
+    env = environment
+    env.judge.script.append(decision(proposal(("AAA", "BBB"))))
+    sleeve = env.executor()
+    opened = await sleeve.cycle(OPEN, call_judge=True)
+    thesis_id = opened.opened[0]["id"]
+
+    env.clock.now += timedelta(minutes=15)
+    env.bars.prices.update(AAA=None, BBB=100)
+    env.bars.history = pd.DataFrame({"AAA": [80]})
+    report = await sleeve.cycle(env.clock.now, call_judge=False)
+
+    assert report.aborted_reason is None and not report.closed
+    assert (await env.store.get(thesis_id)).status == "open"
+    assert not any(order.action == Action.SELL for order in env.broker.orders)
+    mark = (await events(env, thesis_id, "gain_mark"))[-1]
+    assert mark.detail["gains"] == pytest.approx({"AAA": -20, "BBB": 0})
+
+
+async def test_loss_limit_survives_missing_exit_price_and_rebound(environment):
+    env = environment
+    thesis_id = await seed_holding(env, "AAA", OPEN)
+    env.clock.now += timedelta(minutes=15)
+    env.bars.history = pd.DataFrame({"AAA": [float("nan")]})
+    with patch.object(env.bars, "last_prices", side_effect=[{"AAA": 90}, {}]):
+        failed = await env.executor().cycle(env.clock.now, call_judge=False)
+
+    assert failed.aborted_reason == "Missing exit prices: AAA" and not env.broker.orders
+    assert (await env.store.get(thesis_id)).status == "closing"
+    closing = (await events(env, thesis_id, "status"))[-1]
+    assert closing.detail["to"] == "closing" and closing.detail["reason"] == "loss_limit"
+
+    env.clock.now += timedelta(minutes=15)
+    env.bars.prices["AAA"] = env.broker.prices["AAA"] = 105
+    recovered = await env.executor().cycle(env.clock.now, call_judge=False)
+
+    assert recovered.aborted_reason is None and recovered.closed[0]["reason"] == "loss_limit"
+    assert (await env.store.get(thesis_id)).status == "closed"
+    order, = env.broker.orders
+    assert (order.symbol, order.action, order.quantity) == ("AAA", Action.SELL, 1)
+
+
+async def test_old_proposal_without_loss_limit_stays_open_after_large_loss(environment):
+    env = environment
+    thesis_id = await seed_holding(env, "AAA", OPEN)
+    async with env.db.session() as session:
+        row = await session.get(Thesis, thesis_id)
+        row.proposal = {key: value for key, value in row.proposal.items() if key != "max_loss_pct"}
+        await session.commit()
+    env.bars.prices["AAA"] = 70
+
+    report = await env.executor().cycle(OPEN, call_judge=False)
+
+    assert report.aborted_reason is None and not report.closed and not env.broker.orders
+    assert (await env.store.get(thesis_id)).status == "open"
 
 
 @pytest.mark.parametrize("verdict", ["keep", "trigger_not_yet"])

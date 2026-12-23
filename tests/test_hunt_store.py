@@ -37,7 +37,7 @@ def proposal(kind="enter_now"):
     return ThesisProposal(kind=kind, title="Demand", story="Full multiline story\nwith details.",
                           scenarios=scenarios, trigger="Earnings release" if kind == "wait_for_trigger" else "",
                           deadline=date(2026, 12, 25), proven_wrong_if="Orders decline",
-                          conviction="high", holding_days=20, expected_gain_pct=100)
+                          conviction="high", holding_days=20, expected_gain_pct=100, max_loss_pct=5)
 
 
 async def test_create_get_round_trip_preserves_full_proposal(store):

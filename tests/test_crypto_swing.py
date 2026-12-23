@@ -319,7 +319,7 @@ async def test_hunt_total_capital_includes_crypto_value(env):
     proposal = ThesisProposal(kind="enter_now", title="Demand", story="Published demand catalyst",
         scenarios=[Scenario(name="growth", description="Demand rises", picks=[Pick(symbol="AAA", reason="supplier")])],
         trigger="Published figures", deadline="2026-12-01", proven_wrong_if="Demand falls",
-        conviction="medium", holding_days=20, expected_gain_pct=100)
+        conviction="medium", holding_days=20, expected_gain_pct=100, max_loss_pct=5)
     record = await store.get(await store.create(proposal, None, now))
 
     class Broker:

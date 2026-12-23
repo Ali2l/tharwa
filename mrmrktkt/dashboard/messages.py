@@ -242,6 +242,7 @@ HUNTING_CAUSES = {
     "ai_error": "the AI's answer was unusable",
     "proven_wrong": "the sign that it was wrong showed up", "deadline": "its end date arrived",
     "time_limit": "it reached the 60-day limit", "close_other": "the AI chose to end it early",
+    "loss_limit": "it fell to its loss limit",
     "expected_gain_reached": "expected gain reached, not renewed", "not_listed": "not on the stock list",
     "deadline_late": "ends too late", "deadline_passed": "its end date had passed",
     "too_small": "too small to buy", "duplicate": "the same idea is already open",
@@ -2521,7 +2522,7 @@ def _pointer(title: str, tail: str = "") -> Message:
 def _close_reason(code: str, max_days: int = 60) -> str:
     if code == "time_limit":
         return f"it reached the {max_days}-day limit"
-    if code in ("proven_wrong", "deadline", "close_other", "expected_gain_reached"):
+    if code in ("proven_wrong", "deadline", "close_other", "expected_gain_reached", "loss_limit"):
         return cause_phrase(code, domain="hunting")
     return "it was closed after an interrupted order"
 

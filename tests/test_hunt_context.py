@@ -180,7 +180,8 @@ async def sample(tmp_path, monkeypatch):
     proposal = ThesisProposal(
         kind="enter_now", title="Capacity", story="Manufacturing expands", trigger="",
         scenarios=[Scenario(name="expansion", description="Orders rise", picks=[Pick(symbol="AAA", reason="Producer")])],
-        deadline=date(2026, 12, 15), proven_wrong_if="Orders fall", conviction="low", holding_days=10, expected_gain_pct=25,
+        deadline=date(2026, 12, 15), proven_wrong_if="Orders fall", conviction="low", holding_days=10,
+        expected_gain_pct=25, max_loss_pct=5,
     )
     opened = NOW - timedelta(days=7)
     thesis_id = await store.create(proposal, None, opened)

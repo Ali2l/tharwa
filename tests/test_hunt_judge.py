@@ -45,7 +45,7 @@ def proposal(**updates):
                   "scenarios": [Scenario(name="growth", description="Demand grows",
                                       picks=[Pick(symbol="AAA", reason="Supplier")])],
                   "trigger": "", "deadline": date(2026, 12, 10), "proven_wrong_if": "Orders decline",
-                  "conviction": "high", "holding_days": 10, "expected_gain_pct": 100}
+                  "conviction": "high", "holding_days": 10, "expected_gain_pct": 100, "max_loss_pct": 5}
     values.update(updates)
     return ThesisProposal(**values)
 
@@ -170,9 +170,9 @@ def test_plain_language_flags_match_whole_words_case_insensitively(texts, expect
 
 
 @pytest.mark.parametrize("updates,digest", [
-    ({}, "80db3909b4465815f388b095972406b9c14589e909f8048acd32f09fde94bddb"),
+    ({}, "b78b570c4dcd97943cec5fdefea10cd554f93fad6a75cded7bfb4c55ae69b4b4"),
     ({"max_stock_pct": 2.5, "max_open_theses": 6, "min_hold_days": 7},
-     "09036c0740d5f979ee5ef753a28f07d5b2a7c2a47fe05f5dac4a6a6f7262200c"),
+     "5a3c9aca77ae8ddf0b1f5c3535e4bfeaf324fbc26fd521ee9045b24ef1610a7b"),
 ])
 def test_learning_period_off_preserves_complete_decision_prompt_bytes(updates, digest):
     # Full decision prompts including company numbers, learning period off.
@@ -259,9 +259,10 @@ async def test_happy_path_cost_arguments_prompts_and_individual_semantic_rejecti
             "move already started. Low and medium conviction ideas are wanted when the story is specific "
             "and falsifiable. Say honestly which conviction applies: code sizes low conviction small. "
             "Do not raise conviction to get a larger size. Spread ideas across different stories and "
-            "sectors; do not open several ideas that would all win or lose on the same event. An existing "
-            "waiting idea whose trigger is no longer the best way to enter can be left to expire or "
-            "reviewed as usual; a new enter_now idea on the same stocks is allowed if the story is "
+            "sectors; do not open several ideas that would all win or lose on the same event. Cancel an "
+            "existing waiting idea with close_other when its trigger has passed or is no longer the best "
+            "way to enter, so it stops counting toward learning_target_open; a new enter_now idea on "
+            "the same stocks is allowed if the story is "
             "restated. Code's per-stock and per-idea limits still apply. Returning no new idea is still "
             "correct when nothing meets the bar of positive expected value and a clear way to be proven "
             "wrong; never invent an idea to fill a slot. All owner-facing plain-language and briefing "
@@ -313,7 +314,7 @@ async def test_company_numbers_block_is_optional_and_never_fails_the_run(mode):
     research, output = [kwargs["messages"][0]["content"] for _, kwargs in api.calls]
     assert "Company numbers:\n" not in research
     usage = store.runs[0][3]
-    assert usage["context_version"] == 5
+    assert usage["context_version"] == 6
     chart_text = 'Chart table:\n{"AAA":{"last":10},"BBB":{"last":10}}'
     ranks = "Stock ranks: leave rank_best and rank_worst empty."
     assert ranks not in research
@@ -346,7 +347,7 @@ async def test_untrusted_headlines_and_brief_cannot_escape_their_json_blocks():
     store = Store()
     result = await Judge(HuntSleeveConfig(), store, api.client()).run(ctx, lambda _: {}, AT)
     assert result.ok
-    assert store.runs[0][3]["context_version"] == 5
+    assert store.runs[0][3]["context_version"] == 6
     for (_, kwargs), expected_sources in zip(api.calls, (
         ["news_headlines", "stored_thesis_text", "closed_thesis_titles"],
         ["news_headlines", "stored_thesis_text", "closed_thesis_titles", "research_brief"],

@@ -30,7 +30,8 @@ def proposal(**updates):
             "scenarios": [Scenario(name="growth", description="Orders grow",
                                    picks=[Pick(symbol="AAA", reason="Supplier")])],
             "trigger": "", "deadline": TODAY + timedelta(days=28),
-            "proven_wrong_if": "Orders fall", "conviction": "high", "holding_days": 20, "expected_gain_pct": 100}
+            "proven_wrong_if": "Orders fall", "conviction": "high", "holding_days": 20,
+            "expected_gain_pct": 100, "max_loss_pct": 5}
     data.update(updates)
     return ThesisProposal(**data)
 
@@ -222,6 +223,18 @@ def test_rejects_wrong_counts_past_far_deadline_empty_trigger_and_invalidation()
         one[0], Scenario(name="other", description="Other", picks=one[0].picks),
     ]), {"AAA"}, TODAY, CFG)
     assert [s.picks[0].symbol for s in accepted.scenarios] == ["AAA", "AAA"]
+
+
+def test_rejects_loss_limit_above_expected_gain():
+    p = proposal(expected_gain_pct=10, max_loss_pct=22)
+    accepted, rejected = validate_proposal(p, {"AAA"}, TODAY, CFG)
+    assert accepted is None
+    assert [item.cause_code for item in rejected] == ["loss_above_gain"]
+
+
+def test_accepts_loss_limit_equal_to_expected_gain():
+    p = proposal(expected_gain_pct=10, max_loss_pct=10)
+    assert validate_proposal(p, {"AAA"}, TODAY, CFG) == (p, [])
 
 
 def test_sizes_conviction_budget_equally_in_whole_shares():

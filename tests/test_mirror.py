@@ -174,7 +174,7 @@ async def test_copy_serves_saved_hunting_data_without_an_analyst_or_writes(tmp_p
             scenarios=[{"name": "base", "description": "The catalyst works",
                         "picks": [{"symbol": "AAA", "reason": "The stored catalyst"}]}],
             trigger="Already observed", deadline="2026-12-15", proven_wrong_if="The catalyst fails",
-            conviction="medium", holding_days=10, expected_gain_pct=12,
+            conviction="medium", holding_days=10, expected_gain_pct=12, max_loss_pct=5,
         )
         thesis_id = await store.create(proposal, run_id, opened)
         await store.set_status(thesis_id, "open", "Entry filled", opened)
