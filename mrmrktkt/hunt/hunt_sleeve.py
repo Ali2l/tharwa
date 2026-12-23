@@ -822,8 +822,11 @@ class HuntSleeve:
             return
         held_all = [p for sleeve in ("hold", "hunt") for p in await self.ledger.positions(sleeve)]
         live_prices, prices = await self._price_snapshot(set(symbols) | {p.symbol for p in held_all})
-        if (record.status == "pending_entry" and await self._holdings(record.id)
-                and await self._save_loss_breach(record, now, report, live_prices)):
+        held = await self._holdings(record.id) if record.status == "pending_entry" else {}
+        if record.proposal.get("max_loss_pct") is not None and held.keys() - live_prices.keys():
+            logger.warning("Deferring entry for thesis %s: no fresh price to check its loss limit", record.id)
+            return
+        if held and await self._save_loss_breach(record, now, report, live_prices):
             record = await self.store.get(record.id)
             await self._close(record, await self._holdings(record.id), "loss_limit", now, report)
             return

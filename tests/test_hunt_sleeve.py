@@ -1255,6 +1255,33 @@ async def test_pending_entry_rechecks_loss_limit_when_stale_trade_refreshes(envi
     ]
 
 
+async def test_pending_entry_defers_remaining_leg_until_held_trade_is_fresh(environment):
+    env = environment
+    thesis_id = await env.store.create(proposal(("AAA", "BBB")), None, OPEN)
+    env.broker.fail_symbol = "BBB"
+    interrupted = await env.executor().cycle(OPEN, call_judge=False)
+    assert "interrupted" in interrupted.aborted_reason
+    assert (await env.store.get(thesis_id)).status == "pending_entry"
+    assert env.broker.positions == {"AAA": 10}
+
+    env.clock.now += timedelta(minutes=31)
+    env.bars.prices["AAA"] = 101
+    env.bars.timestamps["AAA"] = OPEN
+    stale = await env.executor().cycle(env.clock.now, call_judge=False)
+    assert stale.aborted_reason is None and not stale.closed and not stale.fills
+    assert (await env.store.get(thesis_id)).status == "pending_entry"
+    assert [(order.symbol, order.action) for order in env.broker.orders] == [("AAA", Action.BUY)]
+
+    env.clock.now += timedelta(minutes=1)
+    env.bars.timestamps["AAA"] = env.clock.now
+    fresh = await env.executor().cycle(env.clock.now, call_judge=False)
+    assert fresh.aborted_reason is None and not fresh.closed
+    assert (await env.store.get(thesis_id)).status == "open"
+    assert [(order.symbol, order.action, order.quantity) for order in env.broker.orders] == [
+        ("AAA", Action.BUY, 10), ("BBB", Action.BUY, 10),
+    ]
+
+
 async def test_old_proposal_without_loss_limit_stays_open_after_large_loss(environment):
     env = environment
     thesis_id = await seed_holding(env, "AAA", OPEN)
