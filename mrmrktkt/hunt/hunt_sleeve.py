@@ -821,7 +821,12 @@ class HuntSleeve:
             await self._unsized(record, now, report)
             return
         held_all = [p for sleeve in ("hold", "hunt") for p in await self.ledger.positions(sleeve)]
-        prices = await self._prices(set(symbols) | {p.symbol for p in held_all})
+        live_prices, prices = await self._price_snapshot(set(symbols) | {p.symbol for p in held_all})
+        if (record.status == "pending_entry" and await self._holdings(record.id)
+                and await self._save_loss_breach(record, now, report, live_prices)):
+            record = await self.store.get(record.id)
+            await self._close(record, await self._holdings(record.id), "loss_limit", now, report)
+            return
         if set(symbols) - prices.keys():
             await self._unsized(record, now, report)
             return

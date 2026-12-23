@@ -1229,6 +1229,32 @@ async def test_loss_limit_ends_interrupted_entry_before_buying_remaining_leg(env
     ]
 
 
+async def test_pending_entry_rechecks_loss_limit_when_stale_trade_refreshes(environment):
+    env = environment
+    thesis_id = await env.store.create(proposal(("AAA", "BBB")), None, OPEN)
+    env.broker.fail_symbol = "BBB"
+    interrupted = await env.executor().cycle(OPEN, call_judge=False)
+    assert "interrupted" in interrupted.aborted_reason
+    assert (await env.store.get(thesis_id)).status == "pending_entry"
+    assert env.broker.positions == {"AAA": 10}
+
+    env.clock.now += timedelta(minutes=31)
+    env.broker.prices["AAA"] = 92
+    stale = {"AAA": (92, OPEN)}
+    fresh = {"AAA": (92, env.clock.now)}
+    # Keep the planned ten BBB shares affordable even after AAA's loss.
+    entry = {**fresh, "BBB": (99, env.clock.now)}
+    with patch.object(env.bars, "latest_trades", side_effect=[stale, entry, fresh]):
+        report = await env.executor().cycle(env.clock.now, call_judge=False)
+
+    assert report.aborted_reason is None
+    assert [(row["id"], row["reason"]) for row in report.closed] == [(thesis_id, "loss_limit")]
+    assert (await env.store.get(thesis_id)).status == "closed"
+    assert [(order.symbol, order.action, order.quantity) for order in env.broker.orders] == [
+        ("AAA", Action.BUY, 10), ("AAA", Action.SELL, 10),
+    ]
+
+
 async def test_old_proposal_without_loss_limit_stays_open_after_large_loss(environment):
     env = environment
     thesis_id = await seed_holding(env, "AAA", OPEN)
