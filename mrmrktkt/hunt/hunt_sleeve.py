@@ -970,9 +970,13 @@ class HuntSleeve:
                     report.ran_judge = True
                     try:
                         context, closes = await self.context_builder.build(now)
+                        bars = getattr(self.context_builder, "last_bars", None)
 
                         def chart_fn(symbols):
-                            return chart_table(closes, symbols, getattr(self.context_builder, "last_volumes", None))
+                            if bars is None:
+                                return chart_table(closes, symbols, getattr(self.context_builder, "last_volumes", None))
+                            return chart_table(closes, symbols, bars.volumes, opens=bars.opens,
+                                               highs=bars.highs, lows=bars.lows)
 
                         if self.sec is not None:
                             async def company_fn(symbols):

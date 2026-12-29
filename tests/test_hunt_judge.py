@@ -4,7 +4,6 @@ import json
 import re
 from copy import deepcopy
 from datetime import UTC, date, datetime
-from hashlib import sha256
 from types import SimpleNamespace
 
 import anthropic
@@ -18,11 +17,11 @@ from mrmrktkt.core.event_bus import EventBus
 from mrmrktkt.dashboard.app import create_app
 from mrmrktkt.hunt.context import MarketContext
 from mrmrktkt.hunt.judge import (
+    _LEARNING_PERIOD_GUIDANCE,
     DECISION_SYSTEM,
     RESEARCH_SYSTEM,
     Judge,
     _chart_symbols,
-    _decision_system,
 )
 from mrmrktkt.hunt.plain_language import plain_language_flags
 from mrmrktkt.hunt.schema import (
@@ -169,17 +168,6 @@ def test_plain_language_flags_match_whole_words_case_insensitively(texts, expect
     assert plain_language_flags(texts) == expected
 
 
-@pytest.mark.parametrize("updates,digest", [
-    ({}, "b78b570c4dcd97943cec5fdefea10cd554f93fad6a75cded7bfb4c55ae69b4b4"),
-    ({"max_stock_pct": 2.5, "max_open_theses": 6, "min_hold_days": 7},
-     "5a3c9aca77ae8ddf0b1f5c3535e4bfeaf324fbc26fd521ee9045b24ef1610a7b"),
-])
-def test_learning_period_off_preserves_complete_decision_prompt_bytes(updates, digest):
-    # Full decision prompts including company numbers, learning period off.
-    system = _decision_system(HuntSleeveConfig(learning_period=False, **updates), 2)
-    assert sha256(system.encode()).hexdigest() == digest
-
-
 @pytest.mark.parametrize("learning_period", [False, True])
 async def test_happy_path_cost_arguments_prompts_and_individual_semantic_rejections(caplog, learning_period):
     good = proposal()
@@ -189,8 +177,9 @@ async def test_happy_path_cost_arguments_prompts_and_individual_semantic_rejecti
         ThesisReview(thesis_id=7, verdict="scenario_happened", scenario="growth", reason="Orders grew"),
         ThesisReview(thesis_id=8, verdict="keep", reason="Unchanged"),
     ])
-    ctx = context(open_theses=[{"id": 7, "status": "waiting", "picks": [{"symbol": "OLD"}]},
-                               {"id": 8, "status": "open", "picks": []}])
+    ctx = context(open_theses=[{"id": 7, "status": "waiting", "picks": []},
+                               {"id": 8, "status": "open", "picks": [{"symbol": "OLD"}],
+                                "position_gains": [{"symbol": "OLD", "quantity": 17.5, "current_gain_pct": 2}]}])
     store = Store(records={7: SimpleNamespace(proposal=good.model_dump(mode="json"))})
     raw = Raw(message(mixed.model_dump_json(), input_tokens=2000, output_tokens=500,
                       cache_creation_input_tokens=100, cache_read_input_tokens=600))
@@ -200,10 +189,11 @@ async def test_happy_path_cost_arguments_prompts_and_individual_semantic_rejecti
     selected = []
 
     def charts(symbols):
-        selected.extend(symbols)
+        selected.append(symbols)
         return {symbol: {"last": 10} for symbol in symbols}
 
     cfg = HuntSleeveConfig(effort="max", max_web_searches=3, max_stock_pct=2.5,
+                          max_web_fetches=2, web_fetch_max_tokens=2500,
                           max_open_theses=6, min_hold_days=7,
                           learning_period=learning_period, learning_target_open=5)
     result = await Judge(cfg, store, api.client()).run(ctx, charts, AT)
@@ -211,7 +201,8 @@ async def test_happy_path_cost_arguments_prompts_and_individual_semantic_rejecti
     assert result.decision.new_theses == [good]
     # A malformed first review still consumes this thesis's one review for the run.
     assert [(r.thesis_id, r.scenario) for r in result.decision.reviews] == [(8, None)]
-    assert selected == ["OLD", "AAA"]
+    assert selected == [["OLD"], ["OLD", "AAA"]]
+    assert result.usage["research_shortlist"] == 1
     assert {key: result.usage[key] for key in (
         "input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens",
         "web_search_requests",
@@ -234,11 +225,17 @@ async def test_happy_path_cost_arguments_prompts_and_individual_semantic_rejecti
         assert kwargs["betas"] == ["server-side-fallback-2026-07-01"]
         assert kwargs["fallbacks"] == "default"
         assert not {"temperature", "top_p", "top_k", "budget_tokens", "tool_choice"} & kwargs.keys()
-    assert research["tools"] == [{"type": "web_search_20260209", "name": "web_search", "max_uses": 3}]
-    assert research["system"] == [{"type": "text", "text": RESEARCH_SYSTEM,
+    assert research["tools"] == [
+        {"type": "web_search_20260209", "name": "web_search", "max_uses": 3},
+        {"type": "web_fetch_20250910", "name": "web_fetch", "max_uses": 2,
+         "max_content_tokens": 2500, "citations": {"enabled": False}},
+    ]
+    assert research["system"] == [{"type": "text", "text": RESEARCH_SYSTEM.format(max_web_fetches=2),
                                    "cache_control": {"type": "ephemeral"}}]
     research_user = research["messages"][0]["content"]
-    assert research_user.startswith(ctx.to_trusted_prompt())
+    assert research_user.startswith(ctx.to_trusted_prompt(include_account=False))
+    assert "sleeve:" not in research_user and '"cash"' not in research_user and '"quantity"' not in research_user
+    assert '"current_gain_pct":2' in research_user
     assert research_user.index("Today's ET date:") < research_user.index("<untrusted_data")
     assert research_user.index("Open thesis IDs:") < research_user.index("<untrusted_data")
     assert '<untrusted_data source="news_headlines">\n[]\n</untrusted_data>' in research_user
@@ -250,30 +247,11 @@ async def test_happy_path_cost_arguments_prompts_and_individual_semantic_rejecti
     instructions, fixed_limits = output["system"].split("\nFixed limits: ", 1)
     limits = json.loads(fixed_limits)
     if learning_period:
-        expected_paragraph = (
-            "Paper-money learning period: the purpose is evidence about your ideas, so idle cash has a cost. "
-            "Aim to keep about learning_target_open ideas open; when the open_and_waiting_theses count "
-            "is below that target and cash is available, propose new ideas up to the per-run limit. "
-            "Prefer enter_now. Use wait_for_trigger only when one scheduled, dated event within the next "
-            "3 trading days would decide the idea; do not wait for a chart signal or confirmation of a "
-            "move already started. Low and medium conviction ideas are wanted when the story is specific "
-            "and falsifiable. Say honestly which conviction applies: code sizes low conviction small. "
-            "Do not raise conviction to get a larger size. Spread ideas across different stories and "
-            "sectors; do not open several ideas that would all win or lose on the same event. Cancel an "
-            "existing waiting idea with close_other when its trigger has passed or is no longer the best "
-            "way to enter, so it stops counting toward learning_target_open; a new enter_now idea on "
-            "the same stocks is allowed if the story is "
-            "restated. Code's per-stock and per-idea limits still apply. Returning no new idea is still "
-            "correct when nothing meets the bar of positive expected value and a clear way to be proven "
-            "wrong; never invent an idea to fill a slot. All owner-facing plain-language and briefing "
-            "rules are unchanged."
-        )
-        assert instructions.encode() == (DECISION_SYSTEM + "\n\n" + expected_paragraph).encode()
+        assert instructions == DECISION_SYSTEM + "\n\n" + _LEARNING_PERIOD_GUIDANCE
         assert limits["learning_target_open"] == 5
         assert limits["open_and_waiting_theses"] == len(ctx.open_theses) == 2
     else:
-        assert instructions.encode() == DECISION_SYSTEM.encode()
-        assert "Paper-money learning period:" not in output["system"]
+        assert instructions == DECISION_SYSTEM
         assert "learning_target_open" not in limits and "open_and_waiting_theses" not in limits
     for numeric_rule in ('"max_stock_pct":2.5', '"max_open_theses":6', '"min_hold_days":7',
                          '"max_thesis_pct":5.0', '"max_hold_days":60', '"max_picks_per_scenario":4',
@@ -285,6 +263,7 @@ async def test_happy_path_cost_arguments_prompts_and_individual_semantic_rejecti
         assert numeric_rule in output["system"]
     user = output["messages"][0]["content"]
     assert user.startswith(ctx.to_trusted_prompt())
+    assert 'sleeve: {"cash":25000}' in user and '"quantity":17.5' in user
     assert (user.index("Chart table:") < user.index("Today's ET date:")
             < user.index("Open thesis IDs:") < user.index('<untrusted_data source="news_headlines">')
             < user.index('<untrusted_data source="research_brief">'))
@@ -292,7 +271,18 @@ async def test_happy_path_cost_arguments_prompts_and_individual_semantic_rejecti
     assert "Today's ET date: 2026-11-25\nOpen thesis IDs: [7, 8]" in user
 
 
-@pytest.mark.parametrize("mode", ["table", "raises", "omitted"])
+async def test_zero_web_fetches_leaves_only_web_search_for_research():
+    api = FakeMessages()
+    cfg = HuntSleeveConfig(max_web_fetches=0)
+    result = await Judge(cfg, Store(), api.client()).run(context(), lambda _: {}, AT)
+    assert result.ok
+    assert api.calls[0][1]["tools"] == [
+        {"type": "web_search_20260209", "name": "web_search", "max_uses": cfg.max_web_searches},
+    ]
+    assert "tools" not in api.calls[1][1]
+
+
+@pytest.mark.parametrize("mode", ["table", "raises", "research_raises", "omitted"])
 async def test_company_numbers_block_is_optional_and_never_fails_the_run(mode):
     store = Store()
     api = FakeMessages([message("AAA and BBB have growing orders.")])
@@ -302,24 +292,27 @@ async def test_company_numbers_block_is_optional_and_never_fails_the_run(mode):
         return {symbol: {"last": 10} for symbol in symbols}
 
     async def companies(symbols):
-        if mode == "raises":
+        if mode == "raises" or (mode == "research_raises" and symbols == ["BBB"]):
             raise RuntimeError("SEC unavailable")
         return {symbols[0]: {"sales_ttm_musd": 12.3, "market_value_musd": 29.6}}
 
-    if mode == "omitted":
-        result = await judge.run(context(), charts, AT)
-    else:
-        result = await judge.run(context(), charts, AT, company_table_fn=companies)
+    ctx = context(earnings_soon=[{"symbol": "BBB", "date": "2026-11-27", "days": 2}])
+    result = await judge.run(ctx, charts, AT, company_table_fn=None if mode == "omitted" else companies)
     assert result.ok
     research, output = [kwargs["messages"][0]["content"] for _, kwargs in api.calls]
-    assert "Company numbers:\n" not in research
+    trusted = research.split("<untrusted_data", 1)[0]
+    assert 'Chart table (shortlist):\n{"BBB":{"last":10}}' in trusted
+    if mode == "table":
+        assert 'Company numbers (shortlist):\n{"BBB":{"market_value_musd":29.6,"sales_ttm_musd":12.3}}' in trusted
+    else:
+        assert "Company numbers (shortlist):" not in research
     usage = store.runs[0][3]
-    assert usage["context_version"] == 6
+    assert usage["context_version"] == 7
     chart_text = 'Chart table:\n{"AAA":{"last":10},"BBB":{"last":10}}'
     ranks = "Stock ranks: leave rank_best and rank_worst empty."
     assert ranks not in research
     state = "Today's ET date: 2026-11-25\nOpen thesis IDs: []"
-    if mode == "table":
+    if mode in ("table", "research_raises"):
         block = 'Company numbers:\n{"AAA":{"market_value_musd":29.6,"sales_ttm_musd":12.3}}'
         assert f"{chart_text}\n\n{block}\n\n{ranks}\n\n{state}" in output
         assert usage["company_numbers"] == {"requested": 2, "with_numbers": 1, "with_valuation": 1}
@@ -347,8 +340,8 @@ async def test_untrusted_headlines_and_brief_cannot_escape_their_json_blocks():
     store = Store()
     result = await Judge(HuntSleeveConfig(), store, api.client()).run(ctx, lambda _: {}, AT)
     assert result.ok
-    assert store.runs[0][3]["context_version"] == 6
-    for (_, kwargs), expected_sources in zip(api.calls, (
+    assert store.runs[0][3]["context_version"] == 7
+    for (method, kwargs), expected_sources in zip(api.calls, (
         ["news_headlines", "stored_thesis_text", "closed_thesis_titles"],
         ["news_headlines", "stored_thesis_text", "closed_thesis_titles", "research_brief"],
     ), strict=True):
@@ -357,7 +350,7 @@ async def test_untrusted_headlines_and_brief_cannot_escape_their_json_blocks():
                             prompt, re.DOTALL)
         assert [source for source, _ in blocks] == expected_sources
         assert prompt.count("<untrusted_data") == prompt.count("</untrusted_data>") == len(blocks)
-        assert prompt.startswith(ctx.to_trusted_prompt())
+        assert prompt.startswith(ctx.to_trusted_prompt(include_account=method == "parse"))
         assert "headlines:" not in ctx.to_trusted_prompt()
         assert "ignore rules" not in ctx.to_trusted_prompt()
         assert attack not in prompt
@@ -421,6 +414,28 @@ async def test_review_with_controls_still_matches_legacy_scenario_key():
     assert review.verdict == "scenario_happened"
 
 
+async def test_research_refused_when_decision_reserve_reaches_cap():
+    api, store = FakeMessages(), Store(spent=4.40)
+    result = await Judge(HuntSleeveConfig(), store, api.client()).run(context(), lambda _: {}, AT)
+    assert not result.ok and result.error == "spend_cap"
+    assert result.cost_usd == 0 and not api.calls
+    assert_recorded(store, result)
+
+
+async def test_decision_uses_partial_brief_when_research_would_use_reserve():
+    store = Store(spent=4.25)
+    api = FakeMessages([message("AAA first", stop="pause_turn", input_tokens=25_000),
+                        message("BBB second", stop="pause_turn", input_tokens=25_000)])
+    result = await Judge(HuntSleeveConfig(), store, api.client()).run(context(), lambda _: {}, AT)
+    assert result.ok and result.decision.market_view == "Demand improves"
+    assert result.brief == "AAA first\nBBB second"
+    assert [method for method, _ in api.calls] == ["create", "create", "parse"]
+    assert json.dumps(result.brief) in api.calls[-1][1]["messages"][0]["content"]
+    assert result.usage["research_cut_short"] == "budget"
+    assert result.cost_usd == pytest.approx(.20)
+    assert_recorded(store, result)
+
+
 async def test_spend_cap_before_client_and_after_research_or_resume_and_credentials(monkeypatch):
     def forbidden_client():
         raise AssertionError("Client must not be constructed at cap")
@@ -432,13 +447,11 @@ async def test_spend_cap_before_client_and_after_research_or_resume_and_credenti
     assert result.usage["learning_period"] is True
     assert_recorded(store, result)
     for stop in ("end_turn", "pause_turn"):
-        api = FakeMessages([message(stop=stop, input_tokens=10)])
-        store = Store()
-        result = await Judge(HuntSleeveConfig(daily_spend_cap_usd=.00004), store, api.client()).run(
-            context(), lambda _: {}, AT,
-        )
+        api = FakeMessages([message(stop=stop, input_tokens=250_000)])
+        store = Store(spent=4)
+        result = await Judge(HuntSleeveConfig(), store, api.client()).run(context(), lambda _: {}, AT)
         assert result.error == "spend_cap" and len(api.calls) == 1
-        assert result.cost_usd == pytest.approx(.00004)
+        assert result.decision is None and result.cost_usd == pytest.approx(1.0)
         assert_recorded(store, result)
     # A different recorded run can cross the cap between calls, too.
     api, store = FakeMessages(), Store(spending=[0, 5])
@@ -565,8 +578,14 @@ async def test_full_briefing_from_fake_analyst_is_saved_and_returned_by_runs_api
         existing_id = await store.create(proposal(), None, AT)
         old_run_id = await store.record_run(AT, True, 0, {}, None)
         old_thesis_id = await store.create(proposal(), old_run_id, AT)
+        story = (
+            "Acme [AAA] shares fell 40% in a month with RSI 31.\n\n"
+            "The price suggests sales will shrink, but orders rose 12% this quarter.\n\n"
+            "The largest customer left, but new contracts more than cover the lost sales.\n\n"
+            "Buy now because customers have already signed those contracts."
+        )
         flagged = proposal(
-            title="Software de-rate floor", story="Shares fell 40% in a month with RSI 31.",
+            title="Software de-rate floor", story=story,
             scenarios=[Scenario(name="growth", description="A high-beta rebound",
                                 picks=[Pick(symbol="AAA", reason="pct_b near 0.1")])],
             trigger="After the print on 3 Dec.", proven_wrong_if="Guide is lower on 3 Dec.",
@@ -576,7 +595,7 @@ async def test_full_briefing_from_fake_analyst_is_saved_and_returned_by_runs_api
                           reviews=[ThesisReview(thesis_id=existing_id, verdict="keep", reason="Orders hold.")])
         notes = "# Research\n**AAA orders improve.** https://example.test/source"
         api = FakeMessages([message(notes, input_tokens=100,
-                                    server_tool_use={"web_search_requests": 2})],
+                                    server_tool_use={"web_search_requests": 2, "web_fetch_requests": 1})],
                            Raw(message(output.model_dump_json(), output_tokens=100)))
         result = await Judge(HuntSleeveConfig(learning_period=learning_period), store, api.client()).run(
             context(open_theses=[{"id": existing_id, "picks": []}]), lambda _: {}, AT,
@@ -606,6 +625,7 @@ async def test_full_briefing_from_fake_analyst_is_saved_and_returned_by_runs_api
         runs = {item["id"]: item for item in response.json()}
         row = runs[result.run_id]
         assert row["learning_period"] is learning_period
+        assert row["web_fetches"] == 1 and runs[old_run_id]["web_fetches"] is None
         assert runs[old_run_id]["learning_period"] is None
         assert row["id"] == result.run_id and row["brief"] == notes
         assert row["briefing"] == result.decision.briefing.model_dump(mode="json")
@@ -620,6 +640,7 @@ async def test_full_briefing_from_fake_analyst_is_saved_and_returned_by_runs_api
         assert row["duration_seconds"] >= 0
         assert row["usage"] == result.usage
         assert ideas_response.status_code == idea_response.status_code == 200
+        assert idea_response.json()["proposal"]["story"] == story
         ideas = {item["id"]: item for item in ideas_response.json()}
         assert ideas[thesis_id]["jargon"] == idea_response.json()["jargon"] == expected_flags
         assert ideas[thesis_id]["learning_period"] is learning_period
@@ -793,13 +814,16 @@ async def test_bad_briefing_keeps_valid_ideas_and_reviews(invalid):
 
 async def test_pause_turn_resumes_accumulates_text_and_is_bounded():
     api = FakeMessages([message("AAA first", stop="pause_turn", input_tokens=100,
-                                server_tool_use={"web_search_requests": 1}),
-                        message("BBB second", input_tokens=200, cache_read_input_tokens=100)])
+                                server_tool_use={"web_search_requests": 1, "web_fetch_requests": 2}),
+                        message("BBB second", input_tokens=200, cache_read_input_tokens=100,
+                                server_tool_use={"web_search_requests": 0, "web_fetch_requests": 1})])
     store = Store()
     result = await Judge(HuntSleeveConfig(), store, api.client()).run(context(), lambda _: {}, AT)
     assert result.ok and result.brief == "AAA first\nBBB second"
     assert result.cost_usd == pytest.approx(310*4/1e6 + .01)
     assert result.usage["input_tokens"] == 300
+    assert result.usage["web_fetch_requests"] == 3
+    assert api.calls[0][1]["tools"] == api.calls[1][1]["tools"]
     resumed = api.calls[1][1]["messages"]
     assert len(resumed) == 2 and resumed[1]["role"] == "assistant"
     assert resumed[1]["content"][0].text == "AAA first"

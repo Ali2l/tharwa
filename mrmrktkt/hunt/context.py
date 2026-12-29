@@ -15,14 +15,17 @@ import tempfile
 import unicodedata
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, time, timedelta
+from html.parser import HTMLParser
+from itertools import zip_longest
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pandas as pd
 from sqlalchemy import select
 
 from mrmrktkt.core.config import HuntSleeveConfig
 from mrmrktkt.core.scheduler import ET, is_trading_day
-from mrmrktkt.data.alpaca_bars import AlpacaDailyBars
+from mrmrktkt.data.alpaca_bars import AlpacaDailyBars, DailyBarFrames
 from mrmrktkt.data.stock_list import BROKER_ASSET_NOTES, STOCK_LIST_UNAVAILABLE_NOTES
 from mrmrktkt.data.universes import STOCK_INDEX_NOTES
 from mrmrktkt.hunt.charts import _period_return, _rounded, _valid_tail
@@ -44,7 +47,7 @@ _TRUSTED_NOTES = frozenset({
     *STOCK_LIST_UNAVAILABLE_NOTES,
     "Stock list unavailable or empty; no eligible symbols.",
     "Stock list unavailable; no eligible symbols.",
-    "Chart UT Bot uses close-only candles (O=H=L=C); intraday ranges are unavailable.",
+    "Chart UT Bot uses close-only candles (O=H=L=C).",
     "Sectors unavailable; sector moves omitted.",
     "Some sectors unavailable or unspecified; labelled Other.",
     "Earnings source unavailable; upcoming earnings omitted.",
@@ -95,6 +98,42 @@ def _iso_date(value: str) -> str | None:
 def _short(value: str, words: int) -> str:
     parts = value.split()
     return " ".join(parts[:words]) + (" …" if len(parts) > words else "")
+
+
+class _SummaryText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"br", "p", "div", "li"}:
+            self.parts.append(" ")
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def _summary(snippet: str, title_key: str) -> str:
+    if not snippet:
+        return ""
+    parser = _SummaryText()
+    try:
+        parser.feed(snippet)
+        parser.close()
+    except (AssertionError, ValueError):
+        return ""
+    text = " ".join("".join(parser.parts).split())
+    return "" if unicodedata.normalize("NFKC", text).casefold() == title_key else text
+
+
+def _article_url(url: str) -> str:
+    if not url or len(url) > 250 or re.search(r"[\s\x00-\x1f\x7f]", url):
+        return ""
+    try:
+        parsed = urlsplit(url)
+        return url if parsed.scheme in {"http", "https"} and parsed.hostname else ""
+    except ValueError:
+        return ""
 
 
 def prompt_json(value: object) -> str:
@@ -256,19 +295,27 @@ class MarketContext:
 
     def headlines_for_prompt(self) -> list[dict]:
         """Return bounded, deterministic news data separately from computed context."""
-        headlines = [dict(item, published=_minute(item["published"]),
-                          title=_short(item["title"], 45),
-                          source=_short(item["source"], 10),
-                          symbols=sorted(set(item["symbols"]))) for item in self.headlines]
+        headlines = []
+        for item in self.headlines:
+            headline = {"published": _minute(item["published"]), "title": _short(item["title"], 45),
+                        "source": _short(item["source"], 10), "symbols": sorted(set(item["symbols"]))}
+            if item.get("summary"):
+                headline["summary"] = _short(item["summary"], 60)
+            if item.get("url"):
+                headline["url"] = item["url"]
+            headlines.append(headline)
         headlines.sort(key=lambda item: (
             item["published"], item["title"], item["source"], item["symbols"],
         ))
         headlines.sort(key=lambda item: item["published"], reverse=True)
         return headlines[:60]
 
-    def to_trusted_prompt(self) -> str:
+    def to_trusted_prompt(self, *, include_account: bool = True) -> str:
         """Project only typed computed state and fixed enumerations into trusted data."""
         returns = ("ret_1d", "ret_5d", "ret_21d")
+        gain_fields = ("highest_gain_pct", "current_gain_pct", "close_gain_pct")
+        if include_account:
+            gain_fields += ("quantity",)
         theses = []
         for item in self.open_theses:
             if type(item.get("id")) is not int:
@@ -289,9 +336,7 @@ class MarketContext:
                 symbol for symbol in item.get("target_reached_symbols", []) if valid_symbol(symbol)
             })
             entry["position_gains"] = [
-                {"symbol": gain["symbol"], **{key: _number(gain.get(key)) for key in (
-                    "highest_gain_pct", "current_gain_pct", "close_gain_pct", "quantity",
-                )}}
+                {"symbol": gain["symbol"], **{key: _number(gain.get(key)) for key in gain_fields}}
                 for gain in item.get("position_gains", []) if valid_symbol(gain.get("symbol"))
             ]
             theses.append(entry)
@@ -325,11 +370,12 @@ class MarketContext:
                 "closed", "never_bought", "scored", "mean_return_pct", "mean_excess_pts",
                 "beat_benchmark", "reached_expected_gain",
             ) if key in self.track_record},
-            "sleeve": {key: _number(self.sleeve[key]) for key in (
-                "cash", "value", "total_capital", "open_thesis_count", "free_slots",
-            ) if key in self.sleeve},
-            "notes": sorted(set(self.notes) & _TRUSTED_NOTES),
         }
+        if include_account:
+            values["sleeve"] = {key: _number(self.sleeve[key]) for key in (
+                "cash", "value", "total_capital", "open_thesis_count", "free_slots",
+            ) if key in self.sleeve}
+        values["notes"] = sorted(set(self.notes) & _TRUSTED_NOTES)
         return "\n".join(f"{name}: {prompt_json(value)}" for name, value in values.items())
 
     def to_prompt(self) -> str:
@@ -337,6 +383,22 @@ class MarketContext:
         return (self.to_trusted_prompt() + "\nheadlines: " + prompt_json(self.headlines_for_prompt())
                 + "\nstored_thesis_text: " + prompt_json(self.stored_thesis_text_for_prompt())
                 + "\nclosed_thesis_titles: " + prompt_json(self.closed_thesis_titles_for_prompt()))
+
+
+def research_shortlist(context: MarketContext) -> list[str]:
+    """Prioritize existing ideas, near earnings, alternating movers and recent news."""
+    listed = {symbol for symbol in context.stock_symbols if valid_symbol(symbol)}
+    picks = [pick["symbol"] for thesis in context.open_theses for pick in thesis.get("picks", [])
+             if valid_symbol(pick.get("symbol"))]
+    candidates = [item.get("symbol") for item in context.earnings_soon
+                  if (days := _number(item.get("days"))) is not None and days <= 5]
+    groups = [context.movers.get(key, []) for key in ("up_1d", "down_1d", "up_5d", "down_5d")]
+    for row in zip_longest(*groups):
+        candidates.extend(item.get("symbol") for item in row if item is not None)
+    for item in sorted(context.headlines, key=lambda item: _minute(item["published"]), reverse=True):
+        candidates.extend(item["symbols"])
+    picks.extend(symbol for symbol in candidates if valid_symbol(symbol) and symbol in listed)
+    return list(dict.fromkeys(picks))[:30]
 
 
 class ContextBuilder:
@@ -350,7 +412,7 @@ class ContextBuilder:
         self.stock_list_provider, self.cache_dir = stock_list_provider, Path(cache_dir)
         self.cfg, self.alpaca_news = cfg or HuntSleeveConfig(), alpaca_news
         self.crypto_value_fn = crypto_value_fn
-        self.last_volumes = pd.DataFrame()
+        self.last_bars: DailyBarFrames | None = None
         self._prepared_at, self._prepared = None, None
 
     async def _prepare_market(self, now: datetime):
@@ -361,7 +423,7 @@ class ContextBuilder:
         held = {row.symbol for row in snapshot or []
                 if row.name in (SLEEVE_HOLD, SLEEVE_HUNT) and valid_symbol(row.symbol)}
         indexes = {"SPY", "QQQ", self.cfg.benchmark_symbol}
-        ranked, closes, self.last_volumes = await self.stock_list_provider.prepare(
+        ranked, bars = await self.stock_list_provider.prepare_with_bars(
             now, extra_symbols=sorted(held | indexes), lookback_days=274,
         )
         if self.stock_list_provider.source_note:
@@ -373,7 +435,7 @@ class ContextBuilder:
         if not ranked:
             notes.append("Stock list unavailable or empty; no eligible symbols.")
         self._prepared_at = now
-        self._prepared = ranked, closes, snapshot, notes, held | indexes
+        self._prepared = ranked, bars, snapshot, notes, held | indexes
         return self._prepared
 
     async def stock_list(self, now: datetime | None = None) -> list[tuple[str, float]]:
@@ -382,11 +444,12 @@ class ContextBuilder:
 
     async def stock_closes(self, now: datetime) -> pd.DataFrame:
         """Reuse the list preparation's completed daily bars for weekly reports."""
-        return (await self._prepare_market(_utc(now)))[1]
+        return (await self._prepare_market(_utc(now)))[1].closes
 
     async def build(self, now: datetime) -> tuple[MarketContext, pd.DataFrame]:
         now = _utc(now)
-        weighted, closes, snapshot, prepared_notes, required = await self._prepare_market(now)
+        weighted, bars, snapshot, prepared_notes, required = await self._prepare_market(now)
+        closes = bars.closes
         notes = list(prepared_notes)
         ranked = [symbol for symbol, _ in weighted]
         symbols = sorted(ranked)
@@ -442,7 +505,8 @@ class ContextBuilder:
             except Exception:  # noqa: BLE001 - unavailable crypto marks omit only capital context
                 crypto_value = None
         sleeve = self._sleeve_context(snapshot, prices, records, notes, crypto_value)
-        notes.append("Chart UT Bot uses close-only candles (O=H=L=C); intraday ranges are unavailable.")
+        notes.append("Chart UT Bot uses close-only candles (O=H=L=C).")
+        self.last_bars = bars
         return MarketContext(
             as_of=now, last_close_date=last_close_date.isoformat(), stock_symbols=symbols,
             index_moves={symbol: {key: _rounded(value) for key, value in returns[symbol].items()}
@@ -618,33 +682,37 @@ class ContextBuilder:
             google = list(await self.news.poll())
             for query in [*biggest, "stock market today"]:
                 google.extend(await self.news.search(query))
-            events.extend(google)
+            events.extend((event, False) for event in google)
         except Exception:  # noqa: BLE001 - the second source remains available
             notes.append("News source unavailable; headlines omitted.")
         if self.alpaca_news is not None:
             try:
-                events.extend(await self.alpaca_news.fetch(
+                alpaca = await self.alpaca_news.fetch(
                     sorted(set(biggest) | set(held)), now, general_symbols=general_symbols,
-                ))
+                )
+                events.extend((event, True) for event in alpaca)
                 if getattr(self.alpaca_news, "failed", False):
                     notes.append("Alpaca news source unavailable; available headlines retained.")
             except Exception:  # noqa: BLE001 - keep the first source working
                 notes.append("Alpaca news source unavailable; available headlines retained.")
         headlines = {}
-        for event in events:
+        for event, is_alpaca in events:
             title = " ".join(event.headline.split())
             if not title:
                 continue
-            item = {"title": title, "source": event.source,
-                    "published": _minute(event.timestamp), "symbols": sorted(set(event.symbols))}
             key = unicodedata.normalize("NFKC", title).casefold()
+            item = {"title": title, "source": event.source,
+                    "published": _minute(event.timestamp), "symbols": sorted(set(event.symbols)),
+                    "summary": _summary(event.content_snippet, key) if is_alpaca else "",
+                    "url": _article_url(event.url) if is_alpaca else ""}
             previous = headlines.get(key)
-            if previous is None or item["published"] > previous["published"]:
-                if previous is not None:
-                    item["symbols"] = sorted(set(item["symbols"]) | set(previous["symbols"]))
-                headlines[key] = item
-            else:
-                previous["symbols"] = sorted(set(previous["symbols"]) | set(item["symbols"]))
+            if previous is not None:
+                if previous["published"] >= item["published"]:
+                    item, previous = previous, item
+                item["symbols"] = sorted(set(item["symbols"]) | set(previous["symbols"]))
+                item["summary"] = item["summary"] or previous["summary"]
+                item["url"] = item["url"] or previous["url"]
+            headlines[key] = item
         result = sorted(headlines.values(), key=lambda item: (item["title"], item["source"]))
         result.sort(key=lambda item: item["published"], reverse=True)
         if not result:

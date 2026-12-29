@@ -15,6 +15,7 @@ from weakref import WeakKeyDictionary
 
 MAX_BYTES = 2 * 1024 * 1024
 MAX_IDEAS = 500
+COHORT_START_VERSIONS = (1, 7)
 SUMMARY_LIMIT = 400
 TITLE_LIMIT = 200
 STRING_LIMIT = 100
@@ -25,7 +26,8 @@ COMPARISON_REASONS = frozenset({"not_bought", "no_membership_at_open", "too_few_
 _CACHE = OrderedDict()
 _CACHE_LOCK = Lock()
 _PENDING = WeakKeyDictionary()
-_TOP_LEVEL = {"as_of", "verdict", "summary", "facts", "rule", "ideas", "generated_at", "source_backup", "job"}
+_TOP_LEVEL = {"as_of", "verdict", "summary", "facts", "rule", "ideas", "cohorts", "generated_at", "source_backup", "job"}
+_COHORT_KEYS = {"from_version", "to_version", "first_run_at", "verdict", "summary", "facts"}
 _COUNTS = ("closed_ideas", "total_closed_ideas", "ideas_needed", "excess_count", "percentile_count", "wait_count")
 _MEANS = ("mean_excess_after_cost", "mean_pick_percentile", "mean_wait_value", "dollars_above_sp500", "api_spend_usd", "net_usd")
 _IDEA_KEYS = {"id", "title", "opened", "closed", "return", "excess_after_cost", "pick_percentile", "wait_value", "invested_usd", "provisional", "pick_comparison", "measurement_window"}
@@ -100,7 +102,9 @@ def _safe_tree(value, depth=0, field=None):
 
 def validate_idea(idea):
     """Validate one published idea, including partially unavailable measures."""
-    if not isinstance(idea, dict) or set(idea) != _IDEA_KEYS or not _safe_tree(idea):
+    if not isinstance(idea, dict) or set(idea) - {"cohort"} != _IDEA_KEYS or not _safe_tree(idea):
+        return False
+    if "cohort" in idea and (not _count(idea["cohort"]) or not 1 <= idea["cohort"] <= len(COHORT_START_VERSIONS)):
         return False
     if not _count(idea["id"]) or not isinstance(idea["title"], str) or type(idea["provisional"]) is not bool:
         return False
@@ -133,27 +137,52 @@ def validate_idea(idea):
                             and all(_nullable(value) for value in wait.values()))
 
 
+def cohort_ranges():
+    """Inclusive version bounds in publication order."""
+    for index, start in enumerate(COHORT_START_VERSIONS, 1):
+        end = COHORT_START_VERSIONS[index] - 1 if index < len(COHORT_START_VERSIONS) else None
+        yield start, end
+
+
+def _valid_score(value):
+    if value["verdict"] not in ("too_early", "adds_value", "worse", "no_evidence") or not isinstance(value["summary"], str):
+        return False
+    facts = value["facts"]
+    if not isinstance(facts, dict) or set(facts) != set(_COUNTS + _MEANS):
+        return False
+    if any(not _count(facts[key]) for key in _COUNTS) or any(not _nullable(facts[key]) for key in _MEANS):
+        return False
+    return (facts["total_closed_ideas"] >= facts["closed_ideas"]
+            and all(facts[key] <= facts["closed_ideas"] for key in ("excess_count", "percentile_count", "wait_count"))
+            and (facts["mean_pick_percentile"] is None or 0 <= facts["mean_pick_percentile"] <= 100)
+            and (facts["api_spend_usd"] is None or facts["api_spend_usd"] >= 0))
+
+
+def _valid_cohorts(cohorts):
+    if not isinstance(cohorts, list) or len(cohorts) != len(COHORT_START_VERSIONS):
+        return False
+    for cohort, (start, end) in zip(cohorts, cohort_ranges(), strict=True):
+        if (not isinstance(cohort, dict) or set(cohort) != _COHORT_KEYS
+                or type(cohort["from_version"]) is not int or cohort["from_version"] != start
+                or (end is not None and type(cohort["to_version"]) is not int) or cohort["to_version"] != end
+                or (cohort["first_run_at"] is not None and not _timestamp(cohort["first_run_at"]))
+                or not _valid_score(cohort)):
+            return False
+    return True
+
+
 def validate_result(value) -> bool:
     """Validate the wire schema only; never compute measurements or a verdict."""
     try:
-        if (not isinstance(value, dict) or set(value) not in (_TOP_LEVEL, _TOP_LEVEL | {"ideas_truncated"})
+        if (not isinstance(value, dict) or set(value) - {"ideas_truncated"} not in (_TOP_LEVEL, _TOP_LEVEL - {"cohorts"})
                 or ("ideas_truncated" in value and type(value["ideas_truncated"]) is not bool)
                 or not _safe_tree(value)):
             return False
-        if not _timestamp(value["as_of"]) or not _timestamp(value["generated_at"]):
+        if not _timestamp(value["as_of"]) or not _timestamp(value["generated_at"]) or not _valid_score(value):
             return False
-        if value["verdict"] not in ("too_early", "adds_value", "worse", "no_evidence") or not isinstance(value["summary"], str):
+        if "cohorts" in value and not _valid_cohorts(value["cohorts"]):
             return False
-        facts, rule, source, job = value["facts"], value["rule"], value["source_backup"], value["job"]
-        if not isinstance(facts, dict) or set(facts) != set(_COUNTS + _MEANS):
-            return False
-        if any(not _count(facts[key]) for key in _COUNTS) or any(not _nullable(facts[key]) for key in _MEANS):
-            return False
-        if (facts["total_closed_ideas"] < facts["closed_ideas"]
-                or any(facts[key] > facts["closed_ideas"] for key in ("excess_count", "percentile_count", "wait_count"))
-                or (facts["mean_pick_percentile"] is not None and not 0 <= facts["mean_pick_percentile"] <= 100)
-                or (facts["api_spend_usd"] is not None and facts["api_spend_usd"] < 0)):
-            return False
+        rule, source, job = value["rule"], value["source_backup"], value["job"]
         if (not isinstance(rule, dict) or set(rule) != {"min_ideas", "percentile_pass", "percentile_fail", "assumed_cost_bps", "registered"}
                 or rule["min_ideas"] != 10 or rule["percentile_pass"] != 55 or rule["percentile_fail"] != 45
                 or rule["registered"] != "2026-11-28" or not _number(rule["assumed_cost_bps"]) or rule["assumed_cost_bps"] < 0):
@@ -170,7 +199,8 @@ def validate_result(value) -> bool:
                 or any(not isinstance(error, str) or error not in ERROR_CATEGORIES for error in job["errors"])):
             return False
         return (isinstance(value["ideas"], list) and len(value["ideas"]) <= MAX_IDEAS
-                and all(validate_idea(idea) for idea in value["ideas"]))
+                and all(validate_idea(idea) and ("cohort" in idea) == ("cohorts" in value)
+                        for idea in value["ideas"]))
     except (KeyError, TypeError, ValueError, OverflowError, RecursionError):
         return False
 

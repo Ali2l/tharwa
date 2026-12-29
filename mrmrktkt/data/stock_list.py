@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from mrmrktkt.data.alpaca_bars import DailyBarFrames
 from mrmrktkt.data.universes import fetch_stock_universe, format_stock_index_status
 
 logger = logging.getLogger(__name__)
@@ -127,6 +128,11 @@ class StockListProvider:
 
     async def prepare(self, now: datetime, extra_symbols=(), lookback_days: int = 274):
         """Return ranked ``(symbol, dollar volume)`` pairs, closes and volumes."""
+        ranked, bars = await self.prepare_with_bars(now, extra_symbols, lookback_days)
+        return ranked, bars.closes, bars.volumes
+
+    async def prepare_with_bars(self, now: datetime, extra_symbols=(), lookback_days: int = 274):
+        """Keep the ranking and all available chart prices together in the run cache."""
         now = now.replace(tzinfo=UTC) if now.tzinfo is None else now.astimezone(UTC)
         extra = {normal for symbol in extra_symbols if (normal := _symbol(symbol))}
         async with self._lock:
@@ -151,16 +157,19 @@ class StockListProvider:
             )
             candidates = sorted(set(members) & eligible)
             requested = sorted(set(candidates) | extra)
+            # Close/volume-only sources leave the optional chart frames unset.
+            fetch = getattr(self.bars, "daily_ohlcv", None) or self.bars.daily_bars
             try:
-                closes, volumes = await self.bars.daily_bars(requested, lookback_days, now=now)
+                bars = DailyBarFrames(*await fetch(requested, lookback_days, now=now))
             except Exception:  # noqa: BLE001 - unavailable candidate data closes new entries
                 # A batch failure closes entry but can leave held-stock review available.
                 candidates = []
                 try:
-                    closes, volumes = await self.bars.daily_bars(sorted(extra), lookback_days, now=now)
+                    bars = DailyBarFrames(*await fetch(sorted(extra), lookback_days, now=now))
                 except Exception as exc:
                     self._at, self._error = now, exc
                     raise
+            closes, volumes = bars.closes, bars.volumes
             ranked = []
             for symbol in candidates:
                 if symbol not in closes or symbol not in volumes:
@@ -180,7 +189,7 @@ class StockListProvider:
                 logger.warning(self.unavailable_reason)
             self._at, self._symbols, self._lookback = now, set(requested), lookback_days
             self._error = None
-            self._snapshot = ranked, closes, volumes
+            self._snapshot = ranked, bars
             return self._snapshot
 
     async def __call__(self, now: datetime | None = None):

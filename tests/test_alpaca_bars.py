@@ -196,6 +196,33 @@ async def test_hunting_daily_bars_batches_and_shares_fields_without_partial_sess
     assert closes.iloc[0, 0] == 24 and volumes.iloc[0, 0] == 2400
 
 
+async def test_daily_ohlcv_shares_one_request_and_keeps_closes_when_optional_prices_are_missing():
+    requests = []
+
+    class Client:
+        def get_stock_bars(self, request):
+            requests.append(request)
+            return SimpleNamespace(data={
+                "BRK.B": [
+                    SimpleNamespace(timestamp=datetime(2026, 11, day, 5, tzinfo=UTC),
+                                    open=day - 1, high=day + 2, low=day - 3, close=day, volume=day * 100)
+                    for day in (23, 24, 25)
+                ],
+                "AAA": [SimpleNamespace(timestamp=datetime(2026, 11, 24, 5, tzinfo=UTC),
+                                        close=50, volume=500, high=None)],
+            })
+
+    source = AlpacaDailyBars("", "", client=Client())
+    frames = await source.daily_ohlcv(["BRK-B", "AAA"], 1, now=datetime(2026, 11, 25, 18, tzinfo=UTC))
+    assert len(requests) == 1 and requests[0].symbol_or_symbols == ["BRK.B", "AAA"]
+    for frame, expected in ((frames.closes, 24), (frames.volumes, 2400), (frames.opens, 23),
+                            (frames.highs, 26), (frames.lows, 21)):
+        assert frame.index.tolist() == [pd.Timestamp("2026-11-24")]
+        assert frame["BRK-B"].tolist() == [expected]
+    assert frames.closes["AAA"].tolist() == [50] and frames.volumes["AAA"].tolist() == [500]
+    assert all(frame["AAA"].isna().all() for frame in (frames.opens, frames.highs, frames.lows))
+
+
 async def test_latest_quotes_one_batch_isolates_retries_and_preserves_audit_fields():
     calls = []
     timestamp = datetime(2026, 11, 25, 15, tzinfo=UTC)

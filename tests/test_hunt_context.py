@@ -15,9 +15,9 @@ from mrmrktkt.data.stock_list import StockListProvider
 from mrmrktkt.data.alpaca_news import AlpacaNewsSource
 from mrmrktkt.data.base import EarningsInfo, FundamentalData, MarketData, NewsEvent
 from mrmrktkt.data.sec_fundamentals import CompanyNumbers
-from mrmrktkt.hunt.charts import chart_reading
+from mrmrktkt.hunt.charts import chart_reading, chart_table
 from mrmrktkt.hunt.company import company_table
-from mrmrktkt.hunt.context import ContextBuilder
+from mrmrktkt.hunt.context import ContextBuilder, MarketContext, research_shortlist
 from mrmrktkt.hunt.schema import Pick, Scenario, ThesisProposal
 from mrmrktkt.hunt.store import ThesisStore
 from mrmrktkt.sleeves.ledger import SleeveLedger
@@ -54,6 +54,39 @@ def test_chart_reading_matches_returns_indicators_and_ut_state():
     assert chart_reading(flat_finish)["pct_b_20"] is None
     for prices, expected in ((pd.Series(range(100, 150)), "bull"), (pd.Series(range(150, 100, -1)), "bear")):
         assert chart_reading(prices)["ut_bot"] == expected
+
+
+def test_atr_uses_previous_close_and_requires_fourteen_complete_ranges():
+    closes = pd.Series([90.0, 110.0] + [100.0] * 13)
+    highs, lows = closes + 1, closes - 1
+    # Gap up to 111 from 90, gap down to 99 from 110, then twelve ranges of 2.
+    reading = chart_reading(closes, highs=highs, lows=lows)
+    assert reading["atr_14_pct"] == (21 + 11 + 12 * 2) / 14 / 100
+    assert chart_reading(closes.iloc[1:], highs=highs, lows=lows)["atr_14_pct"] is None
+    assert chart_reading(closes, highs=highs.drop(7), lows=lows)["atr_14_pct"] is None
+    assert chart_reading(closes, highs=highs, lows=lows.drop(7))["atr_14_pct"] is None
+
+
+def test_relative_returns_use_matching_spy_dates_and_require_enough_history():
+    closes = pd.DataFrame({
+        "AAA": [80.0] * 42 + [100.0] * 21 + [110.0],
+        "SPY": [200.0] * 42 + [210.0] * 21 + [252.0],
+    })
+    reading = chart_table(closes, ["AAA"])["AAA"]
+    assert reading["rs_21_vs_spy"] == -0.1  # 10% minus 20%
+    assert reading["rs_63_vs_spy"] == 0.115  # 37.5% minus 26%
+    short = chart_reading(closes["AAA"], spy_closes=closes["SPY"].tail(22))
+    assert short["rs_21_vs_spy"] == -0.1 and short["rs_63_vs_spy"] is None
+    short = chart_reading(closes["AAA"], spy_closes=closes["SPY"].tail(21))
+    assert short["rs_21_vs_spy"] is None and short["rs_63_vs_spy"] is None
+
+
+def test_gap_uses_latest_open_and_previous_close_without_falling_back_to_an_older_open():
+    closes = pd.DataFrame({"AAA": [100.0, 110.0]})
+    opens = pd.DataFrame({"AAA": [99.0, 103.0]})
+    assert chart_table(closes, ["AAA"], opens=opens)["AAA"]["gap_1d"] == 0.03
+    missing = chart_table(closes, ["AAA"], opens=opens.iloc[:1])["AAA"]
+    assert missing["gap_1d"] is None and missing["ret_1d"] == 0.1
 
 
 def test_short_history_returns_none_without_compressing_price_gaps():
@@ -313,6 +346,56 @@ async def test_missing_stock_list_retains_open_ideas_and_stock_holdings(sample, 
     assert [item["id"] for item in context.open_theses] == [1, 2]
     assert sample.bars.requests == [(["AAA", "OFF", "QQQ", "SPY"], 274)]
     assert "stock list unavailable" in context.to_trusted_prompt().lower()
+
+
+def test_research_shortlist_prioritizes_open_picks_earnings_movers_then_recent_news():
+    older = [f"N{i:02}" for i in range(30)]
+    context = MarketContext(
+        as_of=NOW, index_moves={}, sector_moves=[], sleeve={},
+        stock_symbols=["HELD", "SOON", "LATER", "UP", "DOWN", "RISE", "FALL", "NEXT", "NEW", *older],
+        open_theses=[{"picks": [{"symbol": "OLD"}, {"symbol": "HELD"}, {"symbol": "BAD!"}]},
+                     {"picks": [{"symbol": "HELD"}]}],
+        earnings_soon=[{"days": 1, "symbol": "HELD"}, {"days": 2, "symbol": "OFF"},
+                       {"days": 5, "symbol": "SOON"}, {"days": 6, "symbol": "LATER"}],
+        movers={"up_1d": [{"symbol": "UP"}, {"symbol": "NEXT"}],
+                "down_1d": [{"symbol": "DOWN"}, {"symbol": "OFF"}],
+                "up_5d": [{"symbol": "RISE"}], "down_5d": [{"symbol": "FALL"}, {"symbol": "UP"}]},
+        headlines=[{"published": NOW - timedelta(hours=1), "symbols": older},
+                   {"published": NOW, "symbols": ["OFF", "SOON", "NEW"]}],
+    )
+    assert research_shortlist(context) == [
+        "OLD", "HELD", "SOON", "UP", "DOWN", "RISE", "FALL", "NEXT", "NEW", *older[:21],
+    ]
+
+
+async def test_alpaca_headline_details_survive_merging_and_are_bounded_in_prompt(sample):
+    sample.news.event.content_snippet = "Google redirect"
+    sample.news.event.url = "https://news.google.com/redirect"
+    words = [f"word{i}" for i in range(61)]
+    url = "https://example.test/release"
+    articles = [
+        ("AAA expands production", "<p><b>New</b>\n  orders</p><p>" + " ".join(words) + "</p>", None),
+        (" AAA  EXPANDS production ", "", url),
+        ("Sales grow", "<b>Sales  grow</b>", "ftp://example.test/sales"),
+        ("New factory", "", url.ljust(251, "x")),
+    ]
+
+    def get_news(request):
+        return SimpleNamespace(data={"news": [
+            SimpleNamespace(headline=title, symbols=["BBB"], source="Publisher", summary=summary,
+                            url=link, created_at=NOW - timedelta(minutes=i + 1))
+            for i, (title, summary, link) in enumerate(articles)
+        ]})
+
+    sample.builder.alpaca_news = AlpacaNewsSource("", "", client=SimpleNamespace(get_news=get_news))
+    context, _ = await sample.builder.build(NOW)
+    headlines = {item["title"]: item for item in context.headlines_for_prompt()}
+    merged = headlines["AAA expands production"]
+    assert merged["symbols"] == ["AAA", "BBB"]
+    assert merged["summary"] == "New orders " + " ".join(words[:58]) + " …"
+    assert merged["url"] == url
+    for title in ("Sales grow", "New factory", "Earlier report"):
+        assert "summary" not in headlines[title] and "url" not in headlines[title]
 
 
 async def test_alpaca_news_requests_merge_duplicates_cap_and_source_failure(sample):

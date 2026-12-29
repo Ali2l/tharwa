@@ -11,6 +11,7 @@ import pandas as pd
 import pytest
 
 from mrmrktkt.hunt import analyst_test_job as job
+from mrmrktkt.hunt.analyst_test_result import validate_result
 from mrmrktkt.ops import main
 
 NOW = datetime(2026, 11, 28, 12, tzinfo=UTC)
@@ -25,13 +26,13 @@ def fixture_backup(tmp_path, *, malformed=True, count=1):
     with sqlite3.connect(backup) as db:
         db.executescript("""
         CREATE TABLE theses(id INTEGER PRIMARY KEY, proposal TEXT, status TEXT,
-          opened_at TEXT, closed_at TEXT, created_at TEXT, score TEXT);
+          opened_at TEXT, closed_at TEXT, created_at TEXT, score TEXT, run_id INTEGER);
         CREATE TABLE thesis_events(id INTEGER PRIMARY KEY, thesis_id INTEGER, kind TEXT, detail TEXT, at TEXT);
         CREATE TABLE events(id INTEGER PRIMARY KEY, source TEXT, event_type TEXT, headline TEXT, content_snippet TEXT);
-        CREATE TABLE judge_runs(id INTEGER PRIMARY KEY, cost_usd REAL);
+        CREATE TABLE judge_runs(id INTEGER PRIMARY KEY, cost_usd REAL, usage TEXT, at TEXT);
         """)
         for identity in range(1, count + 1):
-            db.execute("INSERT INTO theses VALUES(?,?,?,?,?,?,?)", (
+            db.execute("INSERT INTO theses VALUES(?,?,?,?,?,?,?,NULL)", (
                 identity, json.dumps({"title": "QQQ-benchmarked idea", "kind": "enter_now", "benchmark": "QQQ"}),
                 "closed", OPEN, CLOSE, OPEN,
                 json.dumps({"return": .1, "excess": .08}),
@@ -45,9 +46,9 @@ def fixture_backup(tmp_path, *, malformed=True, count=1):
                 db.execute("INSERT INTO events(source,event_type,headline,content_snippet) VALUES(?,?,?,?)",
                            ("v2-hunt", "order_intent", order, json.dumps({"cost": {"expected_real_cost_bps": 5}})))
         if malformed:
-            db.execute("INSERT INTO theses VALUES(?,?,?,?,?,?,?)",
+            db.execute("INSERT INTO theses VALUES(?,?,?,?,?,?,?,NULL)",
                        (count + 1, "{broken", "broken_status", OPEN, CLOSE, OPEN, None))
-        db.execute("INSERT INTO judge_runs VALUES(1,2.5)")
+        db.execute("INSERT INTO judge_runs VALUES(1,2.5,'{}',?)", (OPEN,))
     membership = tmp_path / "analyst_test" / "membership"
     membership.mkdir(parents=True)
     (membership / "2026-11-23.json").write_text(json.dumps({"at": "2026-11-23T14:00:00+00:00", "symbols": MEMBERS}))
@@ -150,6 +151,55 @@ def test_backup_job_measures_spy_keeps_damage_caches_and_publishes_atomically(tm
     short_summary, code = job.run_job(tmp_path, now=NOW, fetch_closes=unexpected_fetch)
     assert code == 0 and short_summary["summary"] == "First complete sentence."
     assert len(job._truncate_text("longword " * 100, 400)) <= 400
+
+
+def test_cohorts_split_originating_runs_and_spend_without_changing_pooled_score(tmp_path):
+    backup = fixture_backup(tmp_path, malformed=False, count=10)
+    early = "2026-11-20T15:00:00+00:00"
+    with sqlite3.connect(backup) as db:
+        db.executemany("INSERT INTO judge_runs VALUES(?,?,?,?)", [
+            (2, 1.0, '{"context_version":5}', early),
+            (3, .5, '{"context_version":6}', OPEN),
+            (4, 2.0, '{"context_version":6}', OPEN),
+            (5, 1.5, '{}', CLOSE),
+        ])
+        db.execute("UPDATE theses SET run_id=id WHERE id<=4")
+        db.execute("UPDATE theses SET run_id=4 WHERE id=5")
+        db.execute("UPDATE theses SET run_id=99 WHERE id=6")
+    pooled, code = job.run_job(tmp_path, now=NOW, fetch_closes=closes)
+    assert code == 0 and pooled["facts"]["api_spend_usd"] == 7.5
+    assert pooled["facts"]["closed_ideas"] == 10
+    assert pooled["cohorts"][0]["facts"] == pooled["facts"]
+    empty = pooled["cohorts"][1]
+    assert empty["first_run_at"] is None and empty["verdict"] == "too_early"
+    assert empty["facts"]["closed_ideas"] == empty["facts"]["total_closed_ideas"] == 0
+    assert empty["facts"]["api_spend_usd"] == 0
+
+    # Run 4 proposed two ideas, run 5 proposed none. Both costs count once.
+    with sqlite3.connect(backup) as db:
+        db.execute("UPDATE judge_runs SET usage=? WHERE id=4", ('{"context_version":7}',))
+        db.execute("UPDATE judge_runs SET usage=? WHERE id=5", ('{"context_version":8}',))
+    split, code = job.run_job(tmp_path, now=NOW, fetch_closes=closes)
+    assert code == 0
+    for key in ("facts", "verdict", "summary", "rule"):
+        assert split[key] == pooled[key]
+    assert [idea["cohort"] for idea in split["ideas"]] == [1, 1, 1, 2, 2, 1, 1, 1, 1, 1]
+    old, new = split["cohorts"]
+    assert (old["from_version"], old["to_version"], old["first_run_at"]) == (1, 6, early)
+    assert (new["from_version"], new["to_version"], new["first_run_at"]) == (7, None, OPEN)
+    assert old["facts"]["closed_ideas"] == 8 and old["facts"]["api_spend_usd"] == 4
+    assert new["facts"]["closed_ideas"] == 2 and new["facts"]["api_spend_usd"] == 3.5
+    assert old["verdict"] == new["verdict"] == "too_early"
+
+
+def test_stored_result_before_cohorts_still_validates(tmp_path):
+    fixture_backup(tmp_path, malformed=False)
+    job.run_job(tmp_path, now=NOW, fetch_closes=closes)
+    legacy = json.loads((tmp_path / "analyst_test/result.json").read_text())
+    del legacy["cohorts"]
+    for idea in legacy["ideas"]:
+        del idea["cohort"]
+    assert validate_result(legacy)
 
 
 def test_ten_qqq_benchmarked_ideas_do_not_pass_against_spy(tmp_path):

@@ -17,7 +17,8 @@ from mrmrktkt.data.base import MarketData
 _KEYS = (
     "last", "ret_1d", "ret_5d", "ret_21d", "mom_12_1", "rsi_14", "pct_b_20",
     "vs_sma20", "vs_sma50", "vs_sma200", "macd_hist_pct", "dist_52w_high",
-    "vol_21d_ann", "rel_volume", "ut_bot",
+    "vol_21d_ann", "rel_volume", "ut_bot", "atr_14_pct", "rs_21_vs_spy",
+    "rs_63_vs_spy", "gap_1d",
 )
 
 
@@ -40,7 +41,24 @@ def _period_return(closes: pd.Series, days: int) -> float | None:
     return float(closes.iloc[-1] / closes.iloc[-1 - days] - 1)
 
 
-def chart_reading(closes: pd.Series, volumes: pd.Series | None = None) -> dict:
+def _atr_14_pct(prices: pd.Series, highs: pd.Series | None, lows: pd.Series | None) -> float | None:
+    """Simple mean of 14 completed daily true ranges, as a fraction of the last close."""
+    if len(prices) < 15 or highs is None or lows is None:
+        return None
+    dates = prices.index[-14:]
+    high = _valid_tail(highs.reindex(dates))
+    low = _valid_tail(lows.reindex(dates))
+    if len(high) < 14 or len(low) < 14 or not prices.iloc[-14:].between(low, high).all():
+        return None
+    ranges = (max(h, prev) - min(l, prev)
+              for h, l, prev in zip(high, low, prices.iloc[-15:-1], strict=True))
+    return math.fsum(ranges) / 14 / prices.iloc[-1]
+
+
+def chart_reading(
+    closes: pd.Series, volumes: pd.Series | None = None, *, opens: pd.Series | None = None,
+    highs: pd.Series | None = None, lows: pd.Series | None = None, spy_closes: pd.Series | None = None,
+) -> dict:
     """Read oldest-first daily closes using the existing analyzer's defaults.
 
     Missing or invalid prices reset the available history. RSI, Bollinger and
@@ -55,6 +73,18 @@ def chart_reading(closes: pd.Series, volumes: pd.Series | None = None) -> dict:
     result["last"] = _rounded(last)
     for days in (1, 5, 21):
         result[f"ret_{days}d"] = _rounded(_period_return(prices, days))
+    result["atr_14_pct"] = _rounded(_atr_14_pct(prices, highs, lows))
+    if spy_closes is not None:
+        spy = _valid_tail(spy_closes.reindex(prices.index[-64:]))
+        for days in (21, 63):
+            stock_return = _period_return(prices, days)
+            spy_return = _period_return(spy, days)
+            if stock_return is not None and spy_return is not None:
+                result[f"rs_{days}_vs_spy"] = _rounded(stock_return - spy_return)
+    if opens is not None and len(prices) >= 2:
+        latest = _valid_tail(opens.reindex(prices.index[-1:]))
+        if not latest.empty:
+            result["gap_1d"] = _rounded(latest.iloc[-1] / prices.iloc[-2] - 1)
     if len(prices) >= 274:
         result["mom_12_1"] = _rounded(prices.iloc[-22] / prices.iloc[-274] - 1)
 
@@ -101,12 +131,17 @@ def chart_reading(closes: pd.Series, volumes: pd.Series | None = None) -> dict:
 
 def chart_table(
     closes: pd.DataFrame, symbols: list[str], volumes: pd.DataFrame | None = None,
+    *, opens: pd.DataFrame | None = None, highs: pd.DataFrame | None = None, lows: pd.DataFrame | None = None,
 ) -> dict[str, dict]:
     """Return stable symbol ordering, including unavailable requested symbols."""
     return {
         symbol: chart_reading(
             closes[symbol] if symbol in closes else pd.Series(dtype=float),
-            volumes[symbol] if volumes is not None and symbol in volumes else None,
+            volumes.get(symbol) if volumes is not None else None,
+            opens=opens.get(symbol) if opens is not None else None,
+            highs=highs.get(symbol) if highs is not None else None,
+            lows=lows.get(symbol) if lows is not None else None,
+            spy_closes=closes.get("SPY"),
         )
         for symbol in sorted(set(symbols))
     }

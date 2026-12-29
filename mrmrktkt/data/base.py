@@ -43,6 +43,7 @@ class NewsEvent:
     impact_level: str = "low"  # low, medium, high
     event_type: str = "news"  # news, social, filing, high_impact
     timestamp: datetime = field(default_factory=_utcnow)
+    url: str = ""
 
 
 @dataclass

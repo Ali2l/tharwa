@@ -52,6 +52,7 @@ class AlpacaNewsSource:
                 events.append(NewsEvent(
                     source=article.source, headline=article.headline,
                     symbols=article_symbols,
-                    content_snippet=article.summary, timestamp=created,
+                    content_snippet=article.summary or "", timestamp=created,
+                    url=getattr(article, "url", "") or "",
                 ))
         return events

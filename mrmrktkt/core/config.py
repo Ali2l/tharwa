@@ -309,11 +309,16 @@ class HuntSleeveConfig(BaseModel):
     effort: str = "high"
     run_times_et: list[str] = ["10:15", "13:00", "15:15"]
     daily_spend_cap_usd: float = 5.0
+    decision_reserve_usd: float = Field(default=0.60, ge=0, allow_inf_nan=False)
     assumed_cost_bps: float = Field(default=5.0, ge=0, lt=10000, allow_inf_nan=False)
     input_usd_per_mtok: float = 4.0
     output_usd_per_mtok: float = 20.0
+    cache_read_multiplier: float = Field(default=0.10, ge=0, allow_inf_nan=False)
+    cache_write_multiplier: float = Field(default=1.25, ge=0, allow_inf_nan=False)
     web_search_usd_per_use: float = 0.01
     max_web_searches: int = 8
+    max_web_fetches: int = Field(default=4, ge=0, le=10)
+    web_fetch_max_tokens: int = Field(default=4000, ge=500, le=20000)
     conviction_pct: dict[str, float] = {"low": 1.0, "medium": 2.0, "high": 3.0}
     max_thesis_pct: float = 5.0
     max_stock_pct: float = 3.0

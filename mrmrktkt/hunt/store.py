@@ -400,6 +400,7 @@ class ThesisStore:
                                        + int(rejected or 0)) if semantic_rejects is not None else None,
                     "reviews": count(usage.get("reviews")),
                     "web_searches": count(usage.get("web_search_requests")),
+                    "web_fetches": count(usage.get("web_fetch_requests")),
                     "duration_seconds": duration, "error_class": usage.get("error_class"),
                 })
             return result

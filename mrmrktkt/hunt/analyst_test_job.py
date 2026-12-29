@@ -22,6 +22,7 @@ import sys
 import time
 import types
 import unicodedata
+from bisect import bisect_right
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -48,6 +49,7 @@ from mrmrktkt.hunt.analyst_test import (
     trading_day,
     wait_value,
 )
+from mrmrktkt.hunt.analyst_test_result import COHORT_START_VERSIONS, cohort_ranges
 
 MAX_FILE_BYTES = 2_000_000
 MAX_ROW_BYTES = 262_144
@@ -420,16 +422,18 @@ def _load_evidence(connection, memberships, cost, now, deadline):
     connection.row_factory = sqlite3.Row
     for raw in connection.execute(
         "SELECT id, CASE WHEN length(CAST(proposal AS BLOB))<=262144 THEN proposal ELSE NULL END AS proposal, "
-        "status, opened_at, closed_at, created_at FROM theses ORDER BY id",
+        "status, opened_at, closed_at, created_at, run_id FROM theses ORDER BY id",
     ):
         if len(rows) >= MAX_IDEAS or time.monotonic() > deadline:
             raise ResourceLimitError("Evidence bound")
         record = dict(raw)
+        # Run attribution is independent of the cached measurement fingerprint.
+        run_id = record.pop("run_id")
         unknown_status = record["status"] not in {"waiting", "pending_entry", "open", "closing", "closed", "rejected"}
         if unknown_status:
             # Corrupt lifecycle evidence cannot safely exclude a possible closed purchase.
             record["status"] = "closed"
-        evidence = {"record": record, "bought": bool(record["opened_at"]), "malformed": False,
+        evidence = {"record": record, "run_id": run_id, "bought": bool(record["opened_at"]), "malformed": False,
                     "events": [], "intents": {}, "membership": None, "symbols": set(),
                     "start": None, "end": None, "price_start": None}
         rows.append(evidence)
@@ -524,16 +528,47 @@ def _load_evidence(connection, memberships, cost, now, deadline):
             evidence["bought"] = evidence["bought"] or record["status"] == "closed"
         if bytes_read > MAX_EVIDENCE_BYTES:
             raise ResourceLimitError("Evidence too large")
-    spend = []
-    for (value,) in connection.execute("SELECT cost_usd FROM judge_runs"):
+    return rows
+
+
+def _run_cohort(usage):
+    try:
+        version = _json(usage).get("context_version")
+    except (ValueError, AttributeError, RecursionError):
+        return 1
+    return bisect_right(COHORT_START_VERSIONS, version) if type(version) is int and version >= 1 else 1
+
+
+def _load_runs(connection, deadline):
+    """Count each run once, including runs that proposed no ideas."""
+    spend, by_run = [], {}
+    costs = {i: [] for i in range(1, len(COHORT_START_VERSIONS) + 1)}
+    first_runs = {}
+    for run_id, at, value, usage in connection.execute(
+        "SELECT id, at, cost_usd, CASE WHEN length(CAST(usage AS BLOB))<=262144 THEN usage END FROM judge_runs",
+    ):
         if time.monotonic() > deadline:
             raise ResourceLimitError("Evidence deadline")
-        if not finite(value) or value < 0:
-            return rows, None
-        spend.append(value)
-        if len(spend) > 100_000:
+        if len(spend) >= 100_000:
             raise ResourceLimitError("Too many analyst runs")
-    return rows, finite_sum(spend)
+        number = _run_cohort(usage)
+        by_run[run_id] = number
+        cost = value if finite(value) and value >= 0 else None
+        spend.append(cost)
+        costs[number].append(cost)
+        try:
+            stamp = _utc(at)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if number not in first_runs or stamp < first_runs[number]:
+            first_runs[number] = stamp
+
+    def total(values):
+        return None if None in values else finite_sum(values)
+
+    cohorts = [(first_runs[i].isoformat() if i in first_runs else None, total(values))
+               for i, values in costs.items()]
+    return total(spend), by_run, cohorts
 
 
 class _NoTradingImports(importlib.abc.MetaPathFinder):
@@ -745,6 +780,15 @@ def _measure(evidence, frame, cost, now):
     return json_safe(item), unavailable
 
 
+def _score(rows, measured, spend):
+    closed = [row for row in rows if row["record"]["status"] == "closed"]
+    bought = [measured[row["record"]["id"]] for row in closed if row["bought"]]
+    score = analyst_verdict(bought, spend)
+    score["facts"]["total_closed_ideas"] = len(closed)
+    score["summary"] = _truncate_text(score["summary"], 400)
+    return score
+
+
 def run_job(data_dir, db_path=None, *, now=None, fetch_closes=None):
     """Return (published result, exit code); tests inject one synchronous fake fetch.
 
@@ -771,7 +815,8 @@ def _run_measurement(data_dir, backup, now, fetch_closes, began, deadline, outpu
         connection.execute("PRAGMA query_only=ON")
         connection.execute("PRAGMA cache_size=-2048")
         connection.set_progress_handler(lambda: int(time.monotonic() > deadline), 10_000)
-        evidence, spend = _load_evidence(connection, memberships, cost, now, deadline)
+        evidence = _load_evidence(connection, memberships, cost, now, deadline)
+        spend, by_run, cohort_runs = _load_runs(connection, deadline)
     if spend is None:
         errors.add("malformed_evidence")
     measured, reused, pending, symbols, earliest = {}, 0, [], set(), None
@@ -852,8 +897,17 @@ def _run_measurement(data_dir, backup, now, fetch_closes, began, deadline, outpu
             _atomic_write(output, "ideas", f"{identity}.json", {
                 "fingerprint": row["fingerprint"], "membership": row["membership"], "idea": item,
             })
-    cohort = [measured[row["record"]["id"]] for row in evidence
-              if row["record"]["status"] == "closed" and row["bought"]]
+    # Score all evidence before limiting the published list to recent ideas.
+    grouped = {i: [] for i in range(1, len(COHORT_START_VERSIONS) + 1)}
+    for row in evidence:
+        number = by_run.get(row["run_id"], 1)
+        measured[row["record"]["id"]]["cohort"] = number
+        grouped[number].append(row)
+    cohorts = []
+    for rows, (start, end), (first_run, subtotal) in zip(grouped.values(), cohort_ranges(), cohort_runs, strict=True):
+        cohorts.append({"from_version": start, "to_version": end, "first_run_at": first_run,
+                        **_score(rows, measured, subtotal)})
+
     def recent(row):
         record = row["record"]
         for field in ("closed_at", "opened_at", "created_at"):
@@ -866,16 +920,15 @@ def _run_measurement(data_dir, backup, now, fetch_closes, began, deadline, outpu
     published = sorted(evidence, key=recent, reverse=True)[:MAX_PUBLISHED_IDEAS]
     # Keep the existing stable presentation order within the retained recent set.
     published_ids = {row["record"]["id"] for row in published}
-    result = {"as_of": now.isoformat(), **analyst_verdict(cohort, spend),
+    result = {"as_of": now.isoformat(), **_score(evidence, measured, spend),
               "rule": {"min_ideas": MIN_IDEAS, "percentile_pass": PERCENTILE_PASS,
                        "percentile_fail": PERCENTILE_FAIL, "assumed_cost_bps": cost, "registered": REGISTERED},
               "ideas": [measured[row["record"]["id"]] for row in evidence if row["record"]["id"] in published_ids],
+              "cohorts": cohorts,
               "ideas_truncated": len(evidence) > MAX_PUBLISHED_IDEAS, "generated_at": now.isoformat(),
               "source_backup": {"file": backup.name, "date": _backup_date(backup)},
               "job": {"duration_seconds": round(time.monotonic() - began, 6),
                       "ideas_measured": len(evidence) - reused, "ideas_reused": reused, "errors": sorted(errors)}}
-    result["facts"]["total_closed_ideas"] = sum(row["record"]["status"] == "closed" for row in evidence)
-    result["summary"] = _truncate_text(result["summary"], 400)
     from mrmrktkt.hunt.analyst_test_result import validate_result
 
     if not validate_result(result):

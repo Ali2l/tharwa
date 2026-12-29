@@ -8,6 +8,7 @@ import math
 from collections.abc import Mapping
 from datetime import UTC, date, datetime, time, timedelta
 from threading import Lock, Thread
+from typing import NamedTuple
 
 import pandas as pd
 from alpaca.common.enums import Sort
@@ -27,6 +28,14 @@ from mrmrktkt.data.errors import BrokerUnavailableError
 
 logger = logging.getLogger(__name__)
 _session_warning_logged = False
+
+
+class DailyBarFrames(NamedTuple):
+    closes: pd.DataFrame
+    volumes: pd.DataFrame
+    opens: pd.DataFrame | None = None
+    highs: pd.DataFrame | None = None
+    lows: pd.DataFrame | None = None
 
 
 def _price_failure(message: str, exc: Exception) -> BrokerUnavailableError:
@@ -92,11 +101,20 @@ class AlpacaDailyBars:
     async def daily_bars(
         self, symbols: list[str], lookback_days: int, *, now: datetime | None = None,
     ) -> tuple[pd.DataFrame, pd.DataFrame]:
-        """Completed adjusted closes and volumes from one fetch per 200-symbol batch.
+        """Completed adjusted closes and volumes for callers needing only those fields."""
+        bars = await self._daily_frames(symbols, lookback_days, now, include_ohlc=False)
+        return bars.closes, bars.volumes
 
-        Hunting shares this snapshot for liquidity, movers and chart readings.
-        Existing single-field callers keep their established request semantics.
-        """
+    async def daily_ohlcv(
+        self, symbols: list[str], lookback_days: int, *, now: datetime | None = None,
+    ) -> DailyBarFrames:
+        """Share one completed, adjusted snapshot for liquidity, movers and charts."""
+        return await self._daily_frames(symbols, lookback_days, now, include_ohlc=True)
+
+    async def _daily_frames(
+        self, symbols: list[str], lookback_days: int, now: datetime | None, *, include_ohlc: bool,
+    ) -> DailyBarFrames:
+        """Fetch once per 200-symbol batch, regardless of the fields requested."""
         if lookback_days <= 0:
             raise ValueError("lookback_days must be positive")
         symbols = list(dict.fromkeys(symbol.replace("-", ".") for symbol in symbols))
@@ -108,6 +126,8 @@ class AlpacaDailyBars:
         if eastern.time() < get_market_close(eastern.date()):
             last_day -= pd.Timedelta(days=1)
         fields = {"close": {}, "volume": {}}
+        if include_ohlc:
+            fields.update(open={}, high={}, low={})
         try:
             for offset in range(0, len(symbols), 200):
                 request = StockBarsRequest(
@@ -124,7 +144,12 @@ class AlpacaDailyBars:
                     dates = pd.to_datetime([row.timestamp for row in rows], utc=True)
                     dates = dates.tz_convert("America/New_York").normalize().tz_localize(None)
                     for field, columns in fields.items():
-                        values = pd.Series([float(getattr(row, field)) for row in rows], index=dates)
+                        if field in ("close", "volume"):
+                            values = pd.Series([float(getattr(row, field)) for row in rows], index=dates)
+                        else:
+                            # Missing optional prices must not discard usable closes or volume.
+                            raw = pd.Series([getattr(row, field, None) for row in rows], index=dates)
+                            values = pd.to_numeric(raw, errors="coerce")
                         values = values.groupby(level=0).last()
                         columns[symbol.replace(".", "-")] = values.loc[values.index <= last_day]
             frames = []
@@ -132,7 +157,7 @@ class AlpacaDailyBars:
                 frame = pd.DataFrame(columns).sort_index().tail(lookback_days)
                 frame.index = pd.DatetimeIndex(frame.index, name="date")
                 frames.append(frame)
-            return frames[0], frames[1]
+            return DailyBarFrames(*frames)
         except Exception as exc:
             raise BrokerUnavailableError("Alpaca daily bars unavailable", cause_code="prices") from exc
 
