@@ -462,7 +462,8 @@ def hold_view(positions, prices, snapshot, *, today, month_complete, cash=None,
     settings.update(cfg.model_dump() if hasattr(cfg, "model_dump") else cfg or {})
     scheduled = next_rebalance_date(today, month_complete)
     rule = {"group_size": settings["size_group"], "holdings": settings["holdings"],
-            "keep_rank": settings["keep_rank"], "quality": "return on equity",
+            "keep_rank": settings["keep_rank"], "keep_size_rank": settings["keep_size_rank"],
+            "quality": "return on equity",
             "trend": "price change over 12 months, ignoring the latest month", "next_rebalance": scheduled}
     snapshot = snapshot or {}
     ranking_snapshot = ranking_snapshot or {}

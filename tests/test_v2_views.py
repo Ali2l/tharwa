@@ -1240,7 +1240,7 @@ def test_hold_why_first_purchase_saved_factors_and_configured_rule():
                     "12-month trend +325% beat 97%; today it ranks 3, so it stays.",
     }
     assert result["rule"] == {"group_size": 60, "holdings": 25, "keep_rank": 40,
-                               "quality": "return on equity",
+                               "keep_size_rank": 80, "quality": "return on equity",
                                "trend": "price change over 12 months, ignoring the latest month",
                                "next_rebalance": "2026-12-01"}
     # The request's mark-to-market price cannot change the saved explanation.
@@ -1285,6 +1285,15 @@ def test_hold_why_current_retention_status(rank, off_list, missing, flags, statu
         assert "next daily check" in why["sentence"]
     elif status == "leaving":
         assert "next rebalance" in why["sentence"]
+
+
+def test_hold_why_leaving_outside_the_ranked_group():
+    kwargs = _hold_why_example()
+    kwargs["ranking_snapshot"]["selection"]["candidates"].pop(2)
+    why = hold_view(**kwargs)["positions"][0]["why"]
+    assert why["now"]["rank"] is None and why["now"]["of"] == 59
+    assert why["sentence"].endswith(
+        "today it is outside the group the bot ranks, so it will be sold at the next rebalance.")
 
 
 def test_hold_why_trend_only_and_legacy_percentiles_require_complete_factor_columns():
@@ -1413,9 +1422,9 @@ def test_hold_why_first_ranking_approximation_uses_earliest_legacy_factors():
     current.update(rank=None, momentum=None, trend_better_than_pct=None, flags=["no_roe", "no_momentum"])
     why = hold_view(**kwargs)["positions"][0]["why"]
     assert why["sentence"] == (
-        "Bought on 25 Nov; ranked 3 of 60 on 26 Nov, the first saved ranking: return on equity 61% "
-        "beat 100% of the group; 12-month trend +325% beat 53%; now quality and trend data were unavailable; "
-        "today, so it will be sold at the next rebalance.")
+        "Bought 25 Nov; first saved ranking, 26 Nov: rank 3 of 60: ROE 61% beat 100%; "
+        "12-month trend +325% beat 53%; now quality and trend data were unavailable; "
+        "today it is outside the group the bot ranks, so it will be sold at the next rebalance.")
     assert len(why["sentence"]) <= 240 and "trend alone" not in why["sentence"]
     earliest["selection"]["candidates"][2].update(roe=None, flags=["no_roe"])
     kwargs["events"][1] = _event("v2-hold", "ranking_snapshot", earliest)

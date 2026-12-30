@@ -27,7 +27,7 @@ from mrmrktkt.sleeves.execution import (
     open_orders,  # noqa: F401 - retained for the v2 engine
     recover_orders,
 )
-from mrmrktkt.sleeves.hold_selection import Selection, momentum_12_1, select_holdings
+from mrmrktkt.sleeves.hold_selection import Selection, momentum_12_1, ranking_group, select_holdings
 from mrmrktkt.sleeves.ledger import SleeveLedger, make_client_order_id
 from mrmrktkt.sleeves.rebalance import PlannedOrder, plan_rebalance, round_quantity_down
 from mrmrktkt.storage.models import EventRecord, Sleeve, SleevePosition
@@ -350,7 +350,7 @@ class HoldSleeve:
                 raise _failure("Halal list unavailable; no orders", "halal_list")
             if not dry_run:
                 await self._clear("halal_list")
-            group = [symbol for symbol, _ in ranked[:self.cfg.hold.size_group]]
+            group = list(ranking_group(ranked, list(held), self.cfg.hold))
             symbols = sorted(set(held) | (set() if off_list else set(group)))
             length = self.cfg.hold.momentum_lookback_days + self.cfg.hold.momentum_skip_days + 1
             closes = await self.bars.closes(symbols, 1 if off_list else length)

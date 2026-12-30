@@ -62,6 +62,20 @@ def momentum_12_1(
     return result
 
 
+def ranking_group(
+    halal_ranked: list[tuple[str, float]],
+    held: list[str],
+    cfg: HoldSleeveConfig,
+) -> dict[str, float]:
+    """Include held stocks through the wider size cutoff in halal list order."""
+    held_symbols = set(held)
+    return {
+        symbol: weight
+        for position, (symbol, weight) in enumerate(halal_ranked[:cfg.keep_size_rank], 1)
+        if position <= cfg.size_group or symbol in held_symbols
+    }
+
+
 def select_holdings(
     halal_ranked: list[tuple[str, float]],
     roe: dict[str, RoeResult],
@@ -72,7 +86,7 @@ def select_holdings(
     if not halal_ranked:
         return Selection(list(held), [], [], ["halal list unavailable"])
 
-    group = dict(halal_ranked[:cfg.size_group])
+    group = ranking_group(halal_ranked, held, cfg)
     roe_values = {
         symbol: roe[symbol].roe for symbol in group
         if symbol in roe and roe[symbol].roe is not None and isfinite(roe[symbol].roe)

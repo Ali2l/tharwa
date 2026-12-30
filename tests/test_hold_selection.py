@@ -45,10 +45,35 @@ def test_hysteresis_keeps_rank_33_and_replaces_rank_45():
     assert symbols[32] in result.targets
     assert symbols[44] not in result.targets
     assert symbols[25] not in result.targets
-    # Still halal but outside the size group: dropped without an off-list exit.
+    # Still halal but ranked below the retention cutoff.
     assert symbols[60] not in result.targets
     assert result.exits_off_list == []
     assert held == symbols[:23] + [symbols[32], symbols[44], symbols[60]]
+
+
+@pytest.mark.parametrize("rank,kept", [(40, True), (41, False)])
+def test_held_stock_at_size_61_still_uses_keep_rank(rank, kept):
+    symbols, ranked, roe, momentum = _universe(70)
+    stock = symbols[60]
+    # Place both factors between the stocks just above and below the desired rank.
+    factor = 1 / (rank - 0.5)
+    roe[stock] = RoeResult(stock, factor, None, None, "ok")
+    momentum[stock] = factor
+    result = select_holdings(ranked, roe, momentum, [stock], HoldSleeveConfig())
+    ranks = {candidate.symbol: candidate.rank for candidate in result.candidates}
+    assert ranks[stock] == rank
+    assert (stock in result.targets) is kept
+
+
+def test_held_stock_at_size_81_and_unheld_stock_at_size_61_are_outside_ranking():
+    symbols, ranked, roe, momentum = _universe(81)
+    stock = symbols[80]
+    result = select_holdings(ranked, roe, momentum, [stock], HoldSleeveConfig())
+    candidates = {candidate.symbol for candidate in result.candidates}
+    assert stock not in candidates
+    assert stock not in result.targets
+    assert stock not in result.exits_off_list
+    assert symbols[60] not in candidates
 
 
 def test_missing_roe_uses_momentum_and_missing_momentum_is_unranked():

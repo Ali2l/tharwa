@@ -289,6 +289,7 @@ class HoldSleeveConfig(BaseModel):
     size_group: int = 60
     holdings: int = 25
     keep_rank: int = 40
+    keep_size_rank: int = 80
     drift_low: float = 0.5
     drift_high: float = 1.5
     momentum_lookback_days: int = 252
@@ -297,6 +298,14 @@ class HoldSleeveConfig(BaseModel):
     drawdown_pause_pct: float = 15.0
     underperform_pause_pts: float = 5.0
     underperform_after_days: int = 182
+
+    @model_validator(mode="after")
+    def validate_keep_size_rank(self) -> "HoldSleeveConfig":
+        if self.keep_size_rank < self.size_group:
+            raise ValueError(
+                f"keep_size_rank ({self.keep_size_rank}) must be at least size_group ({self.size_group})"
+            )
+        return self
 
 
 class HuntSleeveConfig(BaseModel):

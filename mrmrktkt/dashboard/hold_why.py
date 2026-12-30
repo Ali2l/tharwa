@@ -7,6 +7,8 @@ from datetime import UTC, date, datetime
 from mrmrktkt.core.scheduler import ET
 from mrmrktkt.sleeves.hold_selection import factor_percentiles
 
+_OUTSIDE_GROUP = "today it is outside the group the bot ranks"
+
 
 def _number(value):
     return value if isinstance(value, (int, float)) and not isinstance(value, bool) \
@@ -208,6 +210,11 @@ def _dated_factors_sentence(bought, now, status, source_flags, current_flags, ke
         "unknown": "; no saved ranking is available to explain whether it stays",
     }
     ending = endings[status]
+    if status == "leaving" and current is None:
+        if approximate:
+            current_text = _OUTSIDE_GROUP
+        else:
+            ending = "; " + _OUTSIDE_GROUP + ending
     for concise in range(4):
         prefix = ("Bought on " if concise < 2 else "Bought ") + _format_day(day, day) if day else "Purchase date unavailable"
         if not approximate and concise == 0 and bought.get("reason") == "top_25":
@@ -272,7 +279,7 @@ def hold_sentence(bought, now, status, flags=(), *, keep_rank=40, bought_flags=(
     if rank is not None:
         prefix += f" at rank {rank:g}" + (f" of {group:g}" if group is not None else "")
     current = now.get("rank")
-    rank_text = f"today it ranks {current:g}" if current is not None else "today"
+    rank_text = f"today it ranks {current:g}" if current is not None else _OUTSIDE_GROUP
     ending = {
         "keep_top": rank_text + ", so it stays",
         "keep_band": rank_text + f": it would not be bought now, but is kept at rank {keep_rank} or better",
@@ -355,7 +362,8 @@ def hold_whys(positions, latest, snapshot, transactions, events, rule):
                     and symbol in first_ranking_rows):
                 bought.update(first_ranking_rows[symbol], approx_from=first_ranking_day.isoformat())
                 historical = next(row for row in first_ranking["selection"]["candidates"] if row.get("symbol") == symbol)
-        now = {**blank, "of": group_size, **current_rows.get(symbol, {}), "as_of": latest.get("date")}
+        now = {**blank, **current_rows.get(symbol, {}), "of": len(candidates) or group_size,
+               "as_of": latest.get("date")}
         flags = sorted(_flags(historical) | _flags(candidates.get(symbol, {})))
         rank = now["rank"]
         if symbol in (selection.get("exits_off_list") or []):
