@@ -8,6 +8,8 @@ from mrmrktkt.core.scheduler import ET
 from mrmrktkt.sleeves.hold_selection import factor_percentiles
 
 _OUTSIDE_GROUP = "today it is outside the group the bot ranks"
+_NO_TREND = "today it has no price trend data, so it cannot be ranked"
+_NO_CURRENT_QUALITY = "no current quality data"
 
 
 def _number(value):
@@ -183,6 +185,10 @@ def _has_factors(row):
     return any(_number(row.get(key)) is not None for key in ("roe", "momentum"))
 
 
+def _missing_trend(now, current_flags):
+    return "no_trend_data" in current_flags and now.get("momentum") is None
+
+
 def _dated_factors_sentence(bought, now, status, source_flags, current_flags, keep_rank, holdings):
     """Shorten complete wording before sacrificing any saved factor figures."""
     from mrmrktkt.dashboard.readiness import _format_day
@@ -198,7 +204,8 @@ def _dated_factors_sentence(bought, now, status, source_flags, current_flags, ke
     rank_text = f"{rank:g}" + (f" of {group:g}" if group is not None else "") if rank is not None else None
     current = now.get("rank")
     current_text = f"today it ranks {current:g}" if current is not None else "today"
-    current_unranked = "no_trend_data" in current_flags and now.get("momentum") is None
+    current_unranked = _missing_trend(now, current_flags)
+    leaving_without_trend = status == "leaving" and current is None and current_unranked
     source_unranked = "no_trend_data" in source_flags and not trend
     changed_quality = (approximate and "no_quality_data" in current_flags
                        and ("no_quality_data" not in source_flags or current_unranked != source_unranked))
@@ -211,10 +218,11 @@ def _dated_factors_sentence(bought, now, status, source_flags, current_flags, ke
     }
     ending = endings[status]
     if status == "leaving" and current is None:
+        reason = _NO_TREND if current_unranked else _OUTSIDE_GROUP
         if approximate:
-            current_text = _OUTSIDE_GROUP
+            current_text = reason
         else:
-            ending = "; " + _OUTSIDE_GROUP + ending
+            ending = "; " + reason + ending
     for concise in range(4):
         prefix = ("Bought on " if concise < 2 else "Bought ") + _format_day(day, day) if day else "Purchase date unavailable"
         if not approximate and concise == 0 and bought.get("reason") == "top_25":
@@ -225,6 +233,8 @@ def _dated_factors_sentence(bought, now, status, source_flags, current_flags, ke
                     f"the first saved ranking on {saved_day}")
             if concise >= 2:
                 lead = f"first saved ranking, {saved_day}" + (f": rank {rank_text}" if rank_text else "")
+        elif leaving_without_trend:
+            lead = "Current figures"
         else:
             lead = ("Today it ranks " if concise < 2 else "Today rank ") + rank_text if rank_text else "Today"
         factors = []
@@ -234,7 +244,9 @@ def _dated_factors_sentence(bought, now, status, source_flags, current_flags, ke
             comparison = f" {verb} {quality}" + (" of the group" if concise == 0 else "") if quality else ""
             factors.append(f"{label} {roe}" + comparison)
         if "no_quality_data" in source_flags:
-            if "no_trend_data" in source_flags and not trend:
+            if leaving_without_trend and not approximate:
+                factors.append(_NO_CURRENT_QUALITY)
+            elif "no_trend_data" in source_flags and not trend:
                 factors.append("quality and trend data were unavailable")
             elif concise < 2:
                 tense = "was" if approximate else "is"
@@ -246,7 +258,9 @@ def _dated_factors_sentence(bought, now, status, source_flags, current_flags, ke
         details = lead + (": " + "; ".join(factors) if factors else "")
         current_note = ""
         if changed_quality:
-            if current_unranked:
+            if leaving_without_trend:
+                current_note = _NO_CURRENT_QUALITY
+            elif current_unranked:
                 current_note = "now quality and trend data were unavailable"
             else:
                 current_note = ("now ranked on trend alone: filings gave no usable return on equity" if concise < 3 else
@@ -269,8 +283,8 @@ def hold_sentence(bought, now, status, flags=(), *, keep_rank=40, bought_flags=(
     """Describe saved purchase and retention facts in at most 240 characters."""
     from mrmrktkt.dashboard.readiness import _format_day
 
+    current_flags = flags if now_flags is None else now_flags
     if bought.get("approx_from") or (not _has_factors(bought) and _has_factors(now)):
-        current_flags = flags if now_flags is None else now_flags
         source_flags = bought_flags if bought.get("approx_from") else current_flags
         return _dated_factors_sentence(bought, now, status, source_flags, current_flags, keep_rank, holdings)
     day = _day(bought.get("date"))
@@ -279,7 +293,11 @@ def hold_sentence(bought, now, status, flags=(), *, keep_rank=40, bought_flags=(
     if rank is not None:
         prefix += f" at rank {rank:g}" + (f" of {group:g}" if group is not None else "")
     current = now.get("rank")
-    rank_text = f"today it ranks {current:g}" if current is not None else _OUTSIDE_GROUP
+    leaving_without_trend = status == "leaving" and current is None and _missing_trend(now, current_flags)
+    if current is not None:
+        rank_text = f"today it ranks {current:g}"
+    else:
+        rank_text = _NO_TREND if leaving_without_trend else _OUTSIDE_GROUP
     ending = {
         "keep_top": rank_text + ", so it stays",
         "keep_band": rank_text + f": it would not be bought now, but is kept at rank {keep_rank} or better",
@@ -294,10 +312,12 @@ def hold_sentence(bought, now, status, flags=(), *, keep_rank=40, bought_flags=(
     quality_note = None
     if "no_quality_data" in flags:
         when = "then" if "no_quality_data" in bought_flags else "now"
-        unranked = ("no_trend_data" in bought_flags if when == "then" else
-                    "no_trend_data" in flags and now.get("momentum") is None)
-        quality_note = (f"{when} quality and trend data were unavailable" if unranked else
-                        f"{when} ranked on trend alone because filings gave no usable return on equity")
+        unranked = "no_trend_data" in bought_flags if when == "then" else _missing_trend(now, flags)
+        if leaving_without_trend and when == "now":
+            quality_note = _NO_CURRENT_QUALITY
+        else:
+            quality_note = (f"{when} quality and trend data were unavailable" if unranked else
+                            f"{when} ranked on trend alone because filings gave no usable return on equity")
         factors.append(quality_note)
     trend, percentile = _pct(bought.get("momentum"), fraction=True, signed=True), _pct(bought.get("trend_better_than_pct"))
     if trend:

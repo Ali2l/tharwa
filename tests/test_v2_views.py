@@ -1270,6 +1270,8 @@ def test_hold_why_current_retention_status(rank, off_list, missing, flags, statu
         kwargs["ranking_snapshot"]["date"] = "2026-11-29"
     selection = kwargs["ranking_snapshot"]["selection"]
     selection["candidates"][2].update(rank=rank, flags=flags)
+    if "no_momentum" in flags:
+        selection["candidates"][2].update(momentum=None, trend_better_than_pct=None)
     if missing:
         selection["candidates"].pop(2)
     if off_list:
@@ -1285,6 +1287,9 @@ def test_hold_why_current_retention_status(rank, off_list, missing, flags, statu
         assert "next daily check" in why["sentence"]
     elif status == "leaving":
         assert "next rebalance" in why["sentence"]
+        if "no_momentum" in flags:
+            assert "today it has no price trend data, so it cannot be ranked" in why["sentence"]
+            assert "outside the group" not in why["sentence"]
 
 
 def test_hold_why_leaving_outside_the_ranked_group():
@@ -1423,8 +1428,8 @@ def test_hold_why_first_ranking_approximation_uses_earliest_legacy_factors():
     why = hold_view(**kwargs)["positions"][0]["why"]
     assert why["sentence"] == (
         "Bought 25 Nov; first saved ranking, 26 Nov: rank 3 of 60: ROE 61% beat 100%; "
-        "12-month trend +325% beat 53%; now quality and trend data were unavailable; "
-        "today it is outside the group the bot ranks, so it will be sold at the next rebalance.")
+        "12-month trend +325% beat 53%; no current quality data; "
+        "today it has no price trend data, so it cannot be ranked, so it will be sold at the next rebalance.")
     assert len(why["sentence"]) <= 240 and "trend alone" not in why["sentence"]
     earliest["selection"]["candidates"][2].update(roe=None, flags=["no_roe"])
     kwargs["events"][1] = _event("v2-hold", "ranking_snapshot", earliest)
@@ -1548,7 +1553,7 @@ def test_hold_why_purchase_snapshot_matches_order_retry_not_later_recovery_selec
     ("off_list", None, [], "next daily check"),
     ("unknown", None, [], "no saved ranking"),
     ("keep_band", 31, ["no_quality_data"], "trend alone"),
-    ("leaving", None, ["no_quality_data", "no_trend_data"], "quality and trend data were unavailable"),
+    ("leaving", None, ["no_quality_data", "no_trend_data"], "no current quality data"),
 ])
 def test_hold_sentence_rounding_missing_fields_and_complete_length_cap(status, rank, flags, needle):
     bought = {"date": "2025-11-25", "rank": 3, "of": 60, "roe": 0.06125,
