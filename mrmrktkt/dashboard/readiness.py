@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import select, text
 
 from mrmrktkt.core.scheduler import ET, get_market_close, is_trading_day
-from mrmrktkt.dashboard import operator, today, v2_data
+from mrmrktkt.dashboard import today, v2_data
 from mrmrktkt.dashboard.console import clean_text
 from mrmrktkt.hunt.analyst_test_result import read_analyst_test, result_data_dir
 from mrmrktkt.sleeves.monitor import SleeveMonitor
@@ -32,6 +32,10 @@ from mrmrktkt.storage.readiness import COMPUTED_KEYS, GROUPS, item_dict
 window_days = 14
 DISCLAIMER = "These are facts about the bot and its paper record. They are not advice and do not predict profit."
 _GROUP_TITLES = ("The bot as a machine", "The paper record", "The evidence", "Your part")
+# These are the sentences the daily check wrote before records carried `required`.
+_LEGACY_NO_COMPARISON = "No connected account needed a comparison."
+_LEGACY_CRYPTO_ACCOUNT = "Crypto account:"
+_LEGACY_CRYPTO_MATCH = "Crypto account: records match"
 
 
 def _at(value):
@@ -90,7 +94,7 @@ def _checks(rows, days):
     return result
 
 
-def _comparison_gate(checks, key, title, history_days, current, *, days=None, rows=None, zone=None):
+def _comparison_gate(checks, key, title, history_days, current, *, days=None):
     results = {day: group[key]["ok"] for day, group in checks.items() if "ok" in group.get(key, {})}
     need = window_days
     if days is not None:
@@ -99,13 +103,21 @@ def _comparison_gate(checks, key, title, history_days, current, *, days=None, ro
             # Only an explicit None can excuse a day. A missing check remains due.
             if day not in results or results[day] is not None:
                 continue
-            required, _ = operator._required_accounts(rows["config"], day)
-            if not required:
+            check = checks[day][key]
+            if "required" in check:
+                if check["required"] == []:
+                    need -= 1
+                continue
+            detail = check.get("detail", "")
+            if not isinstance(detail, str):
+                continue
+            if detail == _LEGACY_NO_COMPARISON:
                 need -= 1
             elif not is_trading_day(datetime.combine(day, time(), ET)):
-                # Older checks could record None even when crypto matched on a closed market day.
-                check, _ = operator._reconciliation(rows, day, *operator._bounds(day, zone))
-                results[day] = check["ok"]
+                if _LEGACY_CRYPTO_MATCH in detail:
+                    results[day] = True
+                elif _LEGACY_CRYPTO_ACCOUNT not in detail:
+                    need -= 1
     passed = sum(ok is True for ok in results.values())
     failures = [day for day, ok in results.items() if ok is False]
     if failures:
@@ -518,7 +530,7 @@ async def readiness_response(state, *, now=None):
     items = [_comparison_gate(checks, "bot_up", "The bot stayed running", history_days, end_day),
              _daily_checks(checks, end_day, history_days),
              _comparison_gate(checks, "records_match", "Records match the accounts", history_days, end_day,
-                              days=days, rows=rows, zone=zone),
+                              days=days),
              await _backups(state, ledger, days, rows, checks, history_days, end_day),
              _problems(rows, checks, start, end, full_start, history_days),
              _hold_rebalances(rows, state.config.telegram, now), await _hold_record(rows, ledger, config, now, zone),

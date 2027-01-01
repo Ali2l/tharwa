@@ -293,8 +293,10 @@ def _reconciliation(rows, day: date, start, end):
     if stocks_enabled and "stocks" not in required:
         descriptions.insert(0, "Stock account: market closed, no comparison due")
     ok = False if False in found.values() else True if required and len(found) == len(required) else None
-    return _check("records_match", "The records match the accounts", ok,
-                  "; ".join(descriptions) + "." if descriptions else "No connected account needed a comparison."), found
+    check = _check("records_match", "The records match the accounts", ok,
+                   "; ".join(descriptions) + "." if descriptions else "No connected account needed a comparison.")
+    check["required"] = required
+    return check, found
 
 
 def _problems(rows, now):

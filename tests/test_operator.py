@@ -173,6 +173,7 @@ async def test_all_checks_pass_from_real_records_and_fallback_is_saved(operator_
     checks = _checks(result)
     assert set(checks) == {"bot_up", "jobs_ran", "records_match", "problems", "safety", "spend", "backup"}
     assert all(row["ok"] is True for row in checks.values()), result
+    assert "stocks" in checks["records_match"]["required"]
     assert result["note"]["author"] == "auto"
     assert "7" in result["note"]["text"] and len(result["note"]["text"]) <= 700
     async with operator_db.session() as session:
@@ -191,6 +192,7 @@ async def test_saturday_records_match_with_only_crypto_comparison(operator_db):
     result = await run_operator(state, day, now=datetime(2026, 11, 29, 4, 30, tzinfo=UTC), no_model=True)
     check = _checks(result)["records_match"]
     assert check["ok"] is True
+    assert check["required"] == ["crypto"]
     assert check["detail"] == "Stock account: market closed, no comparison due; Crypto account: records match."
 
 

@@ -258,8 +258,10 @@ async def test_two_day_bot_has_short_owner_friendly_readiness_details(readiness_
                   for key in CHECKS]
         session.add(_event("v2-operator", "daily_checks", "2026-11-25",
                            datetime(2026, 11, 26, 4, 30, tzinfo=UTC), checks))
+        comparison = {"key": "records_match", "ok": None,
+                      "detail": "Stock account: no comparison was saved; Crypto account: records match."}
         session.add(_event("v2-operator", "daily_checks", "2026-11-26",
-                           datetime(2026, 11, 27, 4, 30, tzinfo=UTC), [{"key": "records_match", "ok": None}]))
+                           datetime(2026, 11, 27, 4, 30, tzinfo=UTC), [comparison]))
         session.add(SleeveDaily(sleeve="hold", date="2026-11-25", value=617.76,
                                 cash=617.76, benchmark_index=100))
         # A schedule marker alone does not prove a completed rebalance report.
@@ -351,27 +353,50 @@ async def test_records_match_counts_unknown_days_only_when_stocks_traded(readine
                               + (" 1 day still needs a passing check." if missing else ""))
 
 
-@pytest.mark.parametrize("saved,passed,state_name", [(False, 13, "not_yet"), (True, 14, "done")])
-async def test_records_match_requires_saturday_crypto_comparison(readiness_db, saved, passed, state_name):
-    state = await _state(readiness_db, days_live=90, crypto_mode="alpaca_paper")
-    saturday = date(2026, 12, 26)
-    async with readiness_db.session() as session:
+async def _store_comparisons(db, unknown_day, **fields):
+    async with db.session() as session:
         for age in range(1, 15):
             day = NOW.astimezone(ZONE).date() - timedelta(days=age)
             check = {"key": "records_match", "ok": True}
-            if day == saturday:
-                check["ok"] = None
-                check["detail"] = "Stock account: no comparison was saved; Crypto account: records match."
+            if day == unknown_day:
+                check.update(ok=None, **fields)
             session.add(_event("v2-operator", "daily_checks", day.isoformat(), NOW, [check]))
-        if saved:
-            at = datetime.combine(saturday, time(0, 5), ZONE).astimezone(UTC)
-            session.add(_event("v2-crypto", "reconciliation", "crypto", at, {"account": "crypto", "ok": True}))
         await session.commit()
+
+
+async def test_records_match_keeps_legacy_trading_day_due_after_stocks_disabled(readiness_db):
+    state = await _state(readiness_db, days_live=90, hunting=False, crypto_mode="paper")
+    state.config.v2.hold.enabled = False
+    await _store_comparisons(readiness_db, date(2026, 12, 30),
+                             detail="Stock account: no comparison was saved; Crypto account: records match.")
+    item = _items(await readiness_response(state, now=NOW))["records_match"]
+    assert item["state"] == "not_yet"
+    assert item["progress"] == {"have": 13, "need": 14}
+
+
+@pytest.mark.parametrize("detail,passed,need,state_name", [
+    ("Stock account: no comparison was saved; Crypto account: records match.", 14, 14, "done"),
+    ("Stock account: no comparison was saved; Crypto account: no comparison was saved.", 13, 14, "not_yet"),
+    ("Stock account: no comparison was saved.", 13, 13, "done"),
+])
+async def test_records_match_uses_legacy_saturday_detail(readiness_db, detail, passed, need, state_name):
+    state = await _state(readiness_db, days_live=90, crypto_mode="paper")
+    await _store_comparisons(readiness_db, date(2026, 12, 26), detail=detail)
     item = _items(await readiness_response(state, now=NOW))["records_match"]
     assert item["state"] == state_name
-    assert item["progress"] == {"have": passed, "need": 14}
-    assert item["detail"] == (f"{passed} of 14 due days passed so far."
-                              + ("" if saved else " 1 day still needs a passing check."))
+    assert item["progress"] == {"have": passed, "need": need}
+    assert item["detail"] == (f"{passed} of {need} due days passed so far."
+                              + (" The stock market was closed on the other 1 day." if need == 13 else "")
+                              + (" 1 day still needs a passing check." if passed < need else ""))
+
+
+@pytest.mark.parametrize("required,need,state_name", [([], 13, "done"), (["crypto"], 14, "not_yet")])
+async def test_records_match_uses_stored_saturday_requirements(readiness_db, required, need, state_name):
+    state = await _state(readiness_db, days_live=90, crypto_mode="paper")
+    await _store_comparisons(readiness_db, date(2026, 12, 26), required=required)
+    item = _items(await readiness_response(state, now=NOW))["records_match"]
+    assert item["state"] == state_name
+    assert item["progress"] == {"have": 13, "need": need}
 
 
 @pytest.mark.parametrize("crypto_mode", ("alpaca_paper", "paper"))
