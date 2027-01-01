@@ -127,7 +127,7 @@ async def _hold(db, *, months=("2026-11-02", "2026-12-01")):
                                 "report": {"aborted_reason": None, "unfilled": [], "fills": []}}))
             session.add(_event("v2-hold", "rebalance_complete", day.strftime("%Y%m"),
                                at + timedelta(seconds=1)))
-        for day, value, comparison in (("2026-11-30", 600, 100), ("2026-12-15", 570, 102),
+        for day, value, comparison in (("2026-11-30", 620, 100), ("2026-12-15", 589, 102),
                                        ("2026-12-30", 660, 105)):
             session.add(SleeveDaily(sleeve="hold", date=day, value=value, cash=value,
                                     benchmark_index=comparison))
@@ -275,7 +275,8 @@ async def test_two_day_bot_has_short_owner_friendly_readiness_details(readiness_
     assert {key: item["detail"] for key, item in items.items()} == {
         "uptime": "No full day checked yet. The bot has 2 days of history.",
         "daily_checks": "All checks passed on 1 day so far (5 of 5 checks). The bot has 2 days of history.",
-        "records_match": "1 of 14 days passed so far. The bot has 2 days of history.",
+        "records_match": ("1 of 1 due days passed so far. The stock market was closed on the other 1 day."
+                          " The bot has 2 days of history."),
         "backups": "Backups exist for 2 days so far. The bot has 2 days of history.",
         "problems": "No problem stayed open for more than a day. The bot has 2 days of history.",
         "hold_rebalances": "None completed yet. The next one is on 1 Dec.",
@@ -312,7 +313,9 @@ async def test_every_gate_is_met_by_the_required_saved_facts(readiness_db):
     assert {key: item["state"] for key, item in items.items()} == dict.fromkeys(KEYS, "done")
     assert result["counts"] == {"done": 12, "not_yet": 0, "attention": 0}
     assert items["uptime"]["progress"] == {"have": 14, "need": 14}
+    # Every day has a saved pass, including the days when the stock market was closed.
     assert items["records_match"]["progress"] == {"have": 14, "need": 14}
+    assert items["records_match"]["detail"] == "14 of 14 due days passed so far."
     assert items["backups"]["progress"] == {"have": 14, "need": 14}
     assert items["hold_rebalances"]["progress"] == {"have": 2, "need": 2}
     assert items["daily_checks"]["progress"] == {"have": 14, "need": 14}
@@ -322,10 +325,29 @@ async def test_every_gate_is_met_by_the_required_saved_facts(readiness_db):
     assert "good" not in items["hunting_record"]["detail"].lower()
     assert "bad" not in items["hunting_record"]["detail"].lower()
     assert all(len(item["detail"]) <= 220 for item in items.values())
-    assert "+10.00%" in items["hold_record"]["detail"]
+    assert "return since launch: +10.00%" in items["hold_record"]["detail"]
     assert "worst drop so far: 5.0%" in items["hold_record"]["detail"]
+    assert ("Over the saved daily closes (30 Nov to 30 Dec) Hold returned +6.45% and the halal list +5.00%."
+            in items["hold_record"]["detail"])
     assert items["problems"]["detail"] == "No problem stayed open for more than a day in the last 14 days."
     assert items["safety"]["detail"] == "No strategy had a safety pause in the last 14 days."
+
+
+@pytest.mark.parametrize("missing,passed,state_name", [(None, 9, "done"), (date(2026, 12, 30), 8, "not_yet")])
+async def test_records_match_counts_unknown_days_only_when_stocks_traded(readiness_db, missing, passed, state_name):
+    state = await _state(readiness_db, days_live=90)
+    async with readiness_db.session() as session:
+        for age in range(1, 15):
+            day = NOW.astimezone(ZONE).date() - timedelta(days=age)
+            trading = is_trading_day(datetime.combine(day, time(), ET))
+            checks = [{"key": "records_match", "ok": True if trading and day != missing else None}]
+            session.add(_event("v2-operator", "daily_checks", day.isoformat(), NOW, checks))
+        await session.commit()
+    item = _items(await readiness_response(state, now=NOW))["records_match"]
+    assert item["state"] == state_name
+    assert item["progress"] == {"have": passed, "need": 9}
+    assert item["detail"] == (f"{passed} of 9 due days passed so far. The stock market was closed on the other 5 days."
+                              + (" 1 day still needs a passing check." if missing else ""))
 
 
 @pytest.mark.parametrize("key,check", [("uptime", "bot_up"), ("daily_checks", "jobs_ran"),

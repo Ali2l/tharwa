@@ -181,6 +181,19 @@ async def test_all_checks_pass_from_real_records_and_fallback_is_saved(operator_
     assert len(saved) == 1 and json.loads(saved[0].content_snippet) == result["checks"]
 
 
+async def test_saturday_records_match_with_only_crypto_comparison(operator_db):
+    day = date(2026, 11, 28)
+    state = await _seed_state(operator_db, day=day)
+    async with operator_db.session() as session:
+        await session.execute(delete(EventRecord).where(EventRecord.event_type == "reconciliation",
+                                                       EventRecord.headline == "stocks"))
+        await session.commit()
+    result = await run_operator(state, day, now=datetime(2026, 11, 29, 4, 30, tzinfo=UTC), no_model=True)
+    check = _checks(result)["records_match"]
+    assert check["ok"] is True
+    assert check["detail"] == "Stock account: market closed, no comparison due; Crypto account: records match."
+
+
 @pytest.mark.parametrize("failed_check", ["bot_up", "jobs_ran", "records_match", "problems", "safety", "spend", "backup"])
 async def test_each_check_detects_its_real_failure(operator_db, failed_check):
     state = await _seed_state(operator_db)
@@ -383,7 +396,7 @@ async def test_requests_are_fixed_deduplicated_and_close_only_with_recovery(oper
         assert fresh[first[key]["id"]]["done_via"] == "auto"
     assert fresh[first["mismatch:stocks"]["id"]]["status"] == "open"
 
-    recovered_day = DAY + timedelta(days=4)
+    recovered_day = DAY + timedelta(days=6)  # Monday, when the next stock comparison is due.
     at = datetime.combine(recovered_day, time(12), UTC)
     async with operator_db.session() as session:
         hold = await session.get(Sleeve, "hold")
@@ -394,7 +407,7 @@ async def test_requests_are_fixed_deduplicated_and_close_only_with_recovery(oper
         session.add(_event("v2-hold", "reconciliation", "stocks", at,
                            {"account": "stocks", "ok": True, "detail": "My records match the account."}))
         await session.commit()
-    await run_operator(state, recovered_day, now=NOW + timedelta(days=4), no_model=True)
+    await run_operator(state, recovered_day, now=NOW + timedelta(days=6), no_model=True)
     all_requests = {row["id"]: row for row in await console.list_requests(operator_db, status="all")}
     for row in first.values():
         assert all_requests[row["id"]]["status"] == "done"

@@ -90,22 +90,32 @@ def _checks(rows, days):
     return result
 
 
-def _comparison_gate(checks, key, title, history_days, current):
+def _comparison_gate(checks, key, title, history_days, current, *, trading_days=None):
     values = [(day, group[key]) for day, group in checks.items() if key in group]
     passed = sum(check.get("ok") is True for _, check in values)
     failures = [(day, check) for day, check in values if check.get("ok") is False]
+    need = window_days
+    if trading_days is not None:
+        # A saved pass or failure counts even when only crypto was due.
+        need = len(trading_days | {day for day, check in values if type(check.get("ok")) is bool})
     if failures:
         detail = f"{_count(len(failures), 'daily check')} failed, most recently {_format_day(max(day for day, _ in failures), current)}."
+    elif trading_days is not None:
+        detail = f"{passed} of {need} due days passed so far."
+        closed = min(history_days, window_days) - need
+        if closed:
+            detail += f" The stock market was closed on the other {_count(closed, 'day')}."
     else:
         detail = f"{passed} of {window_days} days passed so far." if passed else "No full day checked yet."
     if history_days < window_days:
         detail += " " + _history(history_days)
-    elif not failures and passed < window_days:
-        missing = window_days - passed
+    elif not failures and passed < need:
+        missing = need - passed
         detail += f" {_count(missing, 'day')} still {'needs' if missing == 1 else 'need'} a passing check."
+    done = history_days >= window_days and need > 0 and passed == need
     return _gate("uptime" if key == "bot_up" else key, title,
-                 "attention" if failures else "done" if passed == window_days else "not_yet",
-                 detail, passed, window_days)
+                 "attention" if failures else "done" if done else "not_yet",
+                 detail, passed, need)
 
 
 def _daily_checks(checks, end, history_days):
@@ -275,7 +285,13 @@ async def _hold_record(rows, ledger, config, now, zone):
     else:
         current = now.astimezone(zone).date()
         first_day, last_day = (_format_day(_day(row["date"]), current) for row in (history[0], history[-1]))
-        detail += f" The halal list returned {market:+.2f}% over saved closes ({first_day} to {last_day})."
+        first_saved_value = _number(history[0].get("value"))
+        if first_saved_value is not None and first_saved_value > 0 and latest is not None:
+            same = (latest / first_saved_value - 1) * 100
+            detail += (f" Over the saved daily closes ({first_day} to {last_day}) Hold returned {same:+.2f}%"
+                       f" and the halal list {market:+.2f}%.")
+        else:
+            detail += f" The halal list returned {market:+.2f}% over saved closes ({first_day} to {last_day})."
     return _gate("hold_record", "Hold's paper record", "done" if recorded_days >= 30 and len(history) >= 2 else "not_yet",
                  detail, recorded_days, 30)
 
@@ -491,7 +507,8 @@ async def readiness_response(state, *, now=None):
     checks = _checks(rows, days)
     items = [_comparison_gate(checks, "bot_up", "The bot stayed running", history_days, end_day),
              _daily_checks(checks, end_day, history_days),
-             _comparison_gate(checks, "records_match", "Records match the accounts", history_days, end_day),
+             _comparison_gate(checks, "records_match", "Records match the accounts", history_days, end_day,
+                              trading_days={day for day in days if is_trading_day(datetime.combine(day, time(), ET))}),
              await _backups(state, ledger, days, rows, checks, history_days, end_day),
              _problems(rows, checks, start, end, full_start, history_days),
              _hold_rebalances(rows, state.config.telegram, now), await _hold_record(rows, ledger, config, now, zone),

@@ -28,6 +28,7 @@ _NOT_SENT = object()
 _SUBMISSIONS: dict[tuple[str, str], set[object]] = {}
 _SUBMISSIONS_LOCK = threading.Lock()
 _ACCOUNT_SUMMARY_TIMEOUT = 10
+_ACCOUNT_SUMMARY_WAIT = 3
 _CLOSE_TIMEOUT = 4.8
 
 
@@ -193,12 +194,16 @@ class AlpacaCryptoBroker:
         self._summary = {"cash": None, "equity": None, "stale": True}
 
     async def read_account_summary(self):
-        """Return cached figures immediately and refresh only in the background."""
+        """Wait briefly for a shared refresh when account figures are missing or expired."""
         now = time.monotonic()
         if (not self._closed and (self._summary_task is None or self._summary_task.done())
                 and (self._summary_operation is None or self._summary_operation.done())
                 and (self._summary_checked is None or now - self._summary_checked >= 60)):
             self._summary_task = asyncio.create_task(self._refresh_account_summary())
+        if (not self._closed and self._summary_task is not None and not self._summary_task.done()
+                and (self._summary_updated is None or now - self._summary_updated >= 60)):
+            await asyncio.wait({asyncio.shield(self._summary_task)}, timeout=_ACCOUNT_SUMMARY_WAIT)
+            now = time.monotonic()
         return {**self._summary, "stale": (
             self._summary["stale"] or self._summary_updated is None
             or now - self._summary_updated >= 60)}

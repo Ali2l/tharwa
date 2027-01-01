@@ -1412,20 +1412,20 @@ async def test_account_summary_cache_deduplicates_reads_and_keeps_last_good_valu
     class AccountTrading(FakeTrading):
         calls = 0
         unavailable = False
+        cash = "100000"
 
         async def get_account(self):
             self.calls += 1
             await asyncio.sleep(0)
             if self.unavailable:
                 raise TimeoutError("private account details must not escape")
-            return SimpleNamespace(cash="100000", equity="100123.45", account_number="private")
+            return SimpleNamespace(cash=self.cash, equity="100123.45", account_number="private")
 
     trading = AccountTrading()
     broker = AlpacaCryptoBroker(tmp_path, trading_client=trading, quote_client=FakeQuotes())
     result = await asyncio.gather(*(broker.read_account_summary() for _ in range(3)))
-    assert result == [{"cash": None, "equity": None, "stale": True}] * 3
-    await broker._summary_task
     fresh = {"cash": 100000, "equity": 100123.45, "stale": False}
+    assert result == [fresh] * 3
     assert trading.calls == 1
     trading.unavailable = True
     assert await broker.read_account_summary() == fresh
@@ -1443,15 +1443,20 @@ async def test_account_summary_cache_deduplicates_reads_and_keeps_last_good_valu
     assert trading.calls == 3
     trading.unavailable = False
     broker._summary_checked -= 61
-    assert await broker.read_account_summary() == stale
-    await broker._summary_task
     assert await broker.read_account_summary() == fresh
 
+    # The first read after a quiet minute should already include the new balance.
+    trading.cash = "100050"
+    broker._summary_checked -= 61
+    broker._summary_updated -= 61
+    assert await broker.read_account_summary() == {**fresh, "cash": 100050}
 
-async def test_crypto_dashboard_returns_immediately_during_single_background_account_refresh(
+
+async def test_crypto_dashboard_returns_cached_figures_without_cancelling_slow_account_refresh(
         tmp_path, ledger, monkeypatch):
     from mrmrktkt.crypto_swing import alpaca
 
+    monkeypatch.setattr(alpaca, "_ACCOUNT_SUMMARY_WAIT", 0.01)
     release = threading.Event()
     started = asyncio.Event()
     loop = asyncio.get_running_loop()
@@ -1489,14 +1494,15 @@ async def test_crypto_dashboard_returns_immediately_during_single_background_acc
         assert (await v2_crypto(request))["account"]["cash"] == 100000
         assert (await v2_crypto(request))["account"]["stale"] is False
 
-        # Expired good figures are returned immediately, and the order path remains available.
+        # Expired figures are returned after the brief wait, and the order path remains available.
         release.clear()
         started.clear()
         trading.cash = "100050"
         broker._summary_checked -= 61
         broker._summary_updated -= 61
         views = await three_requests()
-        assert all(view["account"]["cash"] == 100000 and view["account"]["stale"] is True
+        assert all(view["account"]["cash"] == 100000 and view["account"]["equity"] == 100123.45
+                   and view["account"]["stale"] is True
                    for view in views)
         await asyncio.wait_for(started.wait(), 1)
         assert trading.calls == 2 and not broker._summary_task.done()
@@ -1603,13 +1609,14 @@ async def test_shutdown_closes_blocked_crypto_account_refresh(tmp_path, monkeypa
         bootstrap.crypto_swing_sleeve = SimpleNamespace(broker=broker)
         bootstrap.trading_control = SimpleNamespace(stop=stop_controls)
         try:
-            await broker.read_account_summary()
+            read = asyncio.create_task(broker.read_account_summary())
             await asyncio.wait_for(started.wait(), 1)
             refresh, worker = broker._summary_task, workers[0]
             assert worker.is_alive() and not refresh.done()
             before = time.monotonic()
             await asyncio.wait_for(bootstrap.shutdown(), 5)
             assert time.monotonic() - before < 5
+            assert (await read)["stale"]
             assert refresh.done() and broker._summary_operation.done() and not worker.is_alive()
             assert closed == {"summary", "orders", "reads", "quotes"}
             broker._summary_checked = None
@@ -1619,8 +1626,10 @@ async def test_shutdown_closes_blocked_crypto_account_refresh(tmp_path, monkeypa
             await asyncio.wait_for(broker.close(), 1)  # Closing twice is harmless.
 
             queued = AlpacaCryptoBroker(tmp_path, trading_client=FakeTrading(), quote_client=FakeQuotes())
-            await queued.read_account_summary()
+            read = asyncio.create_task(queued.read_account_summary())
+            await asyncio.sleep(0)
             await queued.close()  # Also close safely before the refresh gets its first turn.
+            assert (await read)["stale"]
             assert queued._summary_task.done() and queued._summary_thread is None
             await queued.read_account_summary()
             assert queued._summary_thread is None

@@ -24,7 +24,7 @@ from mrmrktkt.core.anthropic_client import (
     create_client,
     field,
 )
-from mrmrktkt.core.scheduler import ET
+from mrmrktkt.core.scheduler import ET, is_trading_day
 from mrmrktkt.dashboard import console, messages, today, v2_data
 from mrmrktkt.storage.backup import backup_status
 from mrmrktkt.storage.models import (
@@ -265,10 +265,11 @@ def _job_results(rows, scheduled, day, start, end, backup):
                   "No jobs were due that day."), results
 
 
-def _reconciliation(rows, start, end):
+def _reconciliation(rows, day: date, start, end):
     required = []
     cfg = rows["config"]
-    if cfg.get("hold", {}).get("enabled", True) or cfg.get("hunt", {}).get("enabled", False):
+    stocks_enabled = cfg.get("hold", {}).get("enabled", True) or cfg.get("hunt", {}).get("enabled", False)
+    if stocks_enabled and is_trading_day(datetime.combine(day, time(), ET)):
         required.append("stocks")
     crypto = cfg.get("crypto_swing", {})
     if crypto.get("enabled") and crypto.get("mode", "paper") != "paper":
@@ -285,6 +286,8 @@ def _reconciliation(rows, start, end):
                     ("records match" if found[name] else "records disagree") if name in found else
                     f"{'Stock' if name == 'stocks' else 'Crypto'} account: no comparison was saved"
                     for name in required]
+    if stocks_enabled and "stocks" not in required:
+        descriptions.insert(0, "Stock account: market closed, no comparison due")
     ok = False if False in found.values() else True if required and len(found) == len(required) else None
     return _check("records_match", "The records match the accounts", ok,
                   "; ".join(descriptions) + "." if descriptions else "No connected account needed a comparison."), found
@@ -524,7 +527,7 @@ async def run_operator(state, day: date | str, *, now=None, no_model=False, clie
     backup["day_at"] = await asyncio.to_thread(_backup_day_at, db, day)
     up, _gaps, affected = _uptime(rows, start, end, scheduled)
     jobs_check, jobs = _job_results(rows, scheduled, day, start, end, backup)
-    records_check, matches = _reconciliation(rows, start, end)
+    records_check, matches = _reconciliation(rows, day, start, end)
     problem_check, stale, known = _problems(rows, now)
     safety_check, paused, current = _safety(rows, now)
     last_backup = _utc(backup.get("last_at"))
