@@ -258,6 +258,8 @@ async def test_two_day_bot_has_short_owner_friendly_readiness_details(readiness_
                   for key in CHECKS]
         session.add(_event("v2-operator", "daily_checks", "2026-11-25",
                            datetime(2026, 11, 26, 4, 30, tzinfo=UTC), checks))
+        session.add(_event("v2-operator", "daily_checks", "2026-11-26",
+                           datetime(2026, 11, 27, 4, 30, tzinfo=UTC), [{"key": "records_match", "ok": None}]))
         session.add(SleeveDaily(sleeve="hold", date="2026-11-25", value=617.76,
                                 cash=617.76, benchmark_index=100))
         # A schedule marker alone does not prove a completed rebalance report.
@@ -275,8 +277,7 @@ async def test_two_day_bot_has_short_owner_friendly_readiness_details(readiness_
     assert {key: item["detail"] for key, item in items.items()} == {
         "uptime": "No full day checked yet. The bot has 2 days of history.",
         "daily_checks": "All checks passed on 1 day so far (5 of 5 checks). The bot has 2 days of history.",
-        "records_match": ("1 of 1 due days passed so far. The stock market was closed on the other 1 day."
-                          " The bot has 2 days of history."),
+        "records_match": "2 of 2 due days passed so far. The bot has 2 days of history.",
         "backups": "Backups exist for 2 days so far. The bot has 2 days of history.",
         "problems": "No problem stayed open for more than a day. The bot has 2 days of history.",
         "hold_rebalances": "None completed yet. The next one is on 1 Dec.",
@@ -371,6 +372,26 @@ async def test_records_match_requires_saturday_crypto_comparison(readiness_db, s
     assert item["progress"] == {"have": passed, "need": 14}
     assert item["detail"] == (f"{passed} of 14 due days passed so far."
                               + ("" if saved else " 1 day still needs a passing check."))
+
+
+@pytest.mark.parametrize("crypto_mode", ("alpaca_paper", "paper"))
+async def test_records_match_counts_saturday_without_daily_check(readiness_db, crypto_mode):
+    state = await _state(readiness_db, days_live=90, crypto_mode=crypto_mode)
+    async with readiness_db.session() as session:
+        for age in range(1, 15):
+            day = NOW.astimezone(ZONE).date() - timedelta(days=age)
+            if day == date(2026, 12, 26):
+                continue
+            trading = is_trading_day(datetime.combine(day, time(), ET))
+            ok = True if trading or crypto_mode == "alpaca_paper" else None
+            session.add(_event("v2-operator", "daily_checks", day.isoformat(), NOW,
+                               [{"key": "records_match", "ok": ok}]))
+        await session.commit()
+    item = _items(await readiness_response(state, now=NOW))["records_match"]
+    need = 14 if crypto_mode == "alpaca_paper" else 10
+    assert item["state"] == "not_yet"
+    assert item["progress"] == {"have": need - 1, "need": need}
+    assert item["detail"].endswith(" 1 day still needs a passing check.")
 
 
 @pytest.mark.parametrize("key,check", [("uptime", "bot_up"), ("daily_checks", "jobs_ran"),

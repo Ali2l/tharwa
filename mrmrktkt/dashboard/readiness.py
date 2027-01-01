@@ -90,28 +90,29 @@ def _checks(rows, days):
     return result
 
 
-def _comparison_gate(checks, key, title, history_days, current, *, trading_days=None, rows=None, zone=None):
+def _comparison_gate(checks, key, title, history_days, current, *, days=None, rows=None, zone=None):
     results = {day: group[key]["ok"] for day, group in checks.items() if "ok" in group.get(key, {})}
     need = window_days
-    if trading_days is not None:
-        need = len(trading_days)
-        for day in results.keys() - trading_days:
-            if type(results[day]) is bool:
-                need += 1
-            elif results[day] is None:
+    if days is not None:
+        need = len(days)
+        for day in days:
+            # Only an explicit None can excuse a day. A missing check remains due.
+            if day not in results or results[day] is not None:
+                continue
+            required, _ = operator._required_accounts(rows["config"], day)
+            if not required:
+                need -= 1
+            elif not is_trading_day(datetime.combine(day, time(), ET)):
                 # Older checks could record None even when crypto matched on a closed market day.
                 check, _ = operator._reconciliation(rows, day, *operator._bounds(day, zone))
                 results[day] = check["ok"]
-                required, _ = operator._required_accounts(rows["config"], day)
-                if required:
-                    need += 1
     passed = sum(ok is True for ok in results.values())
     failures = [day for day, ok in results.items() if ok is False]
     if failures:
         detail = f"{_count(len(failures), 'daily check')} failed, most recently {_format_day(max(failures), current)}."
-    elif trading_days is not None:
+    elif days is not None:
         detail = f"{passed} of {need} due days passed so far."
-        closed = min(history_days, window_days) - need
+        closed = len(days) - need
         if closed:
             detail += f" The stock market was closed on the other {_count(closed, 'day')}."
     else:
@@ -517,8 +518,7 @@ async def readiness_response(state, *, now=None):
     items = [_comparison_gate(checks, "bot_up", "The bot stayed running", history_days, end_day),
              _daily_checks(checks, end_day, history_days),
              _comparison_gate(checks, "records_match", "Records match the accounts", history_days, end_day,
-                              rows=rows, zone=zone,
-                              trading_days={day for day in days if is_trading_day(datetime.combine(day, time(), ET))}),
+                              days=days, rows=rows, zone=zone),
              await _backups(state, ledger, days, rows, checks, history_days, end_day),
              _problems(rows, checks, start, end, full_start, history_days),
              _hold_rebalances(rows, state.config.telegram, now), await _hold_record(rows, ledger, config, now, zone),
