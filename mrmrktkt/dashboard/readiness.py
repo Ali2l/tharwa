@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import select, text
 
 from mrmrktkt.core.scheduler import ET, get_market_close, is_trading_day
-from mrmrktkt.dashboard import today, v2_data
+from mrmrktkt.dashboard import operator, today, v2_data
 from mrmrktkt.dashboard.console import clean_text
 from mrmrktkt.hunt.analyst_test_result import read_analyst_test, result_data_dir
 from mrmrktkt.sleeves.monitor import SleeveMonitor
@@ -90,16 +90,25 @@ def _checks(rows, days):
     return result
 
 
-def _comparison_gate(checks, key, title, history_days, current, *, trading_days=None):
-    values = [(day, group[key]) for day, group in checks.items() if key in group]
-    passed = sum(check.get("ok") is True for _, check in values)
-    failures = [(day, check) for day, check in values if check.get("ok") is False]
+def _comparison_gate(checks, key, title, history_days, current, *, trading_days=None, rows=None, zone=None):
+    results = {day: group[key]["ok"] for day, group in checks.items() if "ok" in group.get(key, {})}
     need = window_days
     if trading_days is not None:
-        # A saved pass or failure counts even when only crypto was due.
-        need = len(trading_days | {day for day, check in values if type(check.get("ok")) is bool})
+        need = len(trading_days)
+        for day in results.keys() - trading_days:
+            if type(results[day]) is bool:
+                need += 1
+            elif results[day] is None:
+                # Older checks could record None even when crypto matched on a closed market day.
+                check, _ = operator._reconciliation(rows, day, *operator._bounds(day, zone))
+                results[day] = check["ok"]
+                required, _ = operator._required_accounts(rows["config"], day)
+                if required:
+                    need += 1
+    passed = sum(ok is True for ok in results.values())
+    failures = [day for day, ok in results.items() if ok is False]
     if failures:
-        detail = f"{_count(len(failures), 'daily check')} failed, most recently {_format_day(max(day for day, _ in failures), current)}."
+        detail = f"{_count(len(failures), 'daily check')} failed, most recently {_format_day(max(failures), current)}."
     elif trading_days is not None:
         detail = f"{passed} of {need} due days passed so far."
         closed = min(history_days, window_days) - need
@@ -508,6 +517,7 @@ async def readiness_response(state, *, now=None):
     items = [_comparison_gate(checks, "bot_up", "The bot stayed running", history_days, end_day),
              _daily_checks(checks, end_day, history_days),
              _comparison_gate(checks, "records_match", "Records match the accounts", history_days, end_day,
+                              rows=rows, zone=zone,
                               trading_days={day for day in days if is_trading_day(datetime.combine(day, time(), ET))}),
              await _backups(state, ledger, days, rows, checks, history_days, end_day),
              _problems(rows, checks, start, end, full_start, history_days),

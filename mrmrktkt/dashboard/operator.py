@@ -265,15 +265,19 @@ def _job_results(rows, scheduled, day, start, end, backup):
                   "No jobs were due that day."), results
 
 
-def _reconciliation(rows, day: date, start, end):
+def _required_accounts(cfg, day: date):
     required = []
-    cfg = rows["config"]
     stocks_enabled = cfg.get("hold", {}).get("enabled", True) or cfg.get("hunt", {}).get("enabled", False)
     if stocks_enabled and is_trading_day(datetime.combine(day, time(), ET)):
         required.append("stocks")
     crypto = cfg.get("crypto_swing", {})
     if crypto.get("enabled") and crypto.get("mode", "paper") != "paper":
         required.append("crypto")
+    return required, stocks_enabled
+
+
+def _reconciliation(rows, day: date, start, end):
+    required, stocks_enabled = _required_accounts(rows["config"], day)
     found = {}
     for event in rows["events"]:
         if (event["source"] in {"v2-hold", "v2-hunt", "v2-crypto"}

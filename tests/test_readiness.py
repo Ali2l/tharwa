@@ -335,7 +335,7 @@ async def test_every_gate_is_met_by_the_required_saved_facts(readiness_db):
 
 @pytest.mark.parametrize("missing,passed,state_name", [(None, 9, "done"), (date(2026, 12, 30), 8, "not_yet")])
 async def test_records_match_counts_unknown_days_only_when_stocks_traded(readiness_db, missing, passed, state_name):
-    state = await _state(readiness_db, days_live=90)
+    state = await _state(readiness_db, days_live=90, crypto_mode="paper")
     async with readiness_db.session() as session:
         for age in range(1, 15):
             day = NOW.astimezone(ZONE).date() - timedelta(days=age)
@@ -348,6 +348,29 @@ async def test_records_match_counts_unknown_days_only_when_stocks_traded(readine
     assert item["progress"] == {"have": passed, "need": 9}
     assert item["detail"] == (f"{passed} of 9 due days passed so far. The stock market was closed on the other 5 days."
                               + (" 1 day still needs a passing check." if missing else ""))
+
+
+@pytest.mark.parametrize("saved,passed,state_name", [(False, 13, "not_yet"), (True, 14, "done")])
+async def test_records_match_requires_saturday_crypto_comparison(readiness_db, saved, passed, state_name):
+    state = await _state(readiness_db, days_live=90, crypto_mode="alpaca_paper")
+    saturday = date(2026, 12, 26)
+    async with readiness_db.session() as session:
+        for age in range(1, 15):
+            day = NOW.astimezone(ZONE).date() - timedelta(days=age)
+            check = {"key": "records_match", "ok": True}
+            if day == saturday:
+                check["ok"] = None
+                check["detail"] = "Stock account: no comparison was saved; Crypto account: records match."
+            session.add(_event("v2-operator", "daily_checks", day.isoformat(), NOW, [check]))
+        if saved:
+            at = datetime.combine(saturday, time(0, 5), ZONE).astimezone(UTC)
+            session.add(_event("v2-crypto", "reconciliation", "crypto", at, {"account": "crypto", "ok": True}))
+        await session.commit()
+    item = _items(await readiness_response(state, now=NOW))["records_match"]
+    assert item["state"] == state_name
+    assert item["progress"] == {"have": passed, "need": 14}
+    assert item["detail"] == (f"{passed} of 14 due days passed so far."
+                              + ("" if saved else " 1 day still needs a passing check."))
 
 
 @pytest.mark.parametrize("key,check", [("uptime", "bot_up"), ("daily_checks", "jobs_ran"),
